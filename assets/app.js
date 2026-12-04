@@ -172,6 +172,10 @@
   function restorePos() {
     window.addEventListener("pagehide", savePos);
     document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("a[href]")) savePos(); }, true);
+    // 휴대폰에서 당겨서 새로고침하면 pagehide가 오지 않을 때가 있어, 글을 누를 때 저장한 아래쪽 자리로 되돌아갔다(12-05 사용자 신고).
+    // 스크롤이 멈출 때마다 지금 자리를 저장해 새로고침 직전의 자리가 남게 한다
+    var st = 0;
+    window.addEventListener("scroll", function () { clearTimeout(st); st = setTimeout(savePos, 150); }, { passive: true });
     var y = POS.saved.y;
     if (!y) return; // 뒤로 왔을 때는 주소의 #(이번 호 등)보다 보던 자리가 먼저
     var stop = false;
