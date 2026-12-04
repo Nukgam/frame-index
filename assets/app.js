@@ -547,7 +547,9 @@
     each(".filters .tabs", function (g) {
       g.addEventListener("click", function (ev) {
         var b = ev.target.closest("button"); if (!b) return;
-        st[g.dataset.key] = b.dataset.v; sync(); draw();
+        // 이미 켜진 태그를 다시 누르면 끈다(ALL로 돌아감, 위 칩도 사라짐)
+        var k = g.dataset.key;
+        st[k] = (b.dataset.v && st[k] === b.dataset.v) ? "" : b.dataset.v; sync(); draw();
       });
     });
     document.getElementById("afs").addEventListener("click", function (ev) {
