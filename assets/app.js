@@ -17,12 +17,17 @@
   }
   // **굵게** 만 허용하는 아주 작은 글 서식
   function txt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+  // 링크·그림 주소는 https:// 이거나 이 사이트 안의 주소만 쓴다(javascript: 같은 주소가 데이터에 섞여도 실행되지 않게)
+  function safe(u) {
+    u = String(u == null ? "" : u).trim();
+    return (/^https:\/\//i.test(u) || !/^([a-z][\w+.-]*:|\/\/)/i.test(u)) ? u : "#";
+  }
   function img(src) {
     if (!src) return "";
     var m = /^yt:([\w-]{11}):(\w+)$/.exec(src);
     if (m) return "https://i.ytimg.com/vi/" + m[1] + "/" + m[2] + ".jpg";
     if (src.charAt(0) === "/") return src.slice(1); // 실수로 붙인 앞 / 는 떼고 읽는다(check.html은 빨간 줄로 알림)
-    return src;
+    return safe(src);
   }
   function isYt(src) { return /^yt:/.test(src || ""); }
   // 제목이 길면 표지 글자를 한 단계 줄인다(일본어·한국어는 12자, 영문은 18자 넘으면)
@@ -38,7 +43,7 @@
   function issueLabel(id) { var i = issueById[id]; return i ? (i.label || i.date) : (id || ""); }
   function topicNames(ids) { return (ids || []).map(function (t) { return topicById[t] ? topicById[t].name : t; }); }
   function sec(id) { return sectionById[id] || { name: id, en: id }; }
-  function link(e) { return e.kind === "article" ? "article.html?id=" + encodeURIComponent(e.id) : e.url; }
+  function link(e) { return e.kind === "article" ? "article.html?id=" + encodeURIComponent(e.id) : safe(e.url); }
   function secs(t) { var p = String(t).split(":"); return p.length === 2 ? (+p[0]) * 60 + (+p[1]) : (+p[0]) * 3600 + (+p[1]) * 60 + (+p[2]); }
   function dot(d) { return String(d || "").replace(/-/g, "."); }
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
@@ -406,7 +411,7 @@
     var w = e.work || {};
     var frames = e.frames || [];
     var fmap = {}; frames.forEach(function (f) { fmap[f.id] = f; });
-    var ytId = w.youtube;
+    var ytId = /^[\w-]{11}$/.test(w.youtube || "") ? w.youtube : ""; // 유튜브 영상 ID 꼴(11자)만 플레이어로
     var heroSrc = (frames[0] && isYt(frames[0].src)) ? frames[0].src : (e.thumb || (frames[0] || {}).src);
     var t = tcls(e.title);
 
@@ -419,7 +424,7 @@
     var hud = [["MAKER", e.maker], ["FORMAT", w.format], ["RELEASE", w.released], ["LENGTH", w.length], ["ORIGINAL", w.lang], ["WRITTEN", e.written]].filter(function (r) { return r[1]; });
     h += '<dl class="hud">' + hud.map(function (r) {
       var v = esc(r[1]);
-      if (r[0] === "ORIGINAL" && w.url) v = '<a class="ext" href="' + esc(w.url) + '" target="_blank" rel="noopener noreferrer">' + v + "</a>";
+      if (r[0] === "ORIGINAL" && w.url) v = '<a class="ext" href="' + esc(safe(w.url)) + '" target="_blank" rel="noopener noreferrer">' + v + "</a>";
       return "<div><dt>" + r[0] + "</dt><dd>" + v + "</dd></div>";
     }).join("") + "</dl></div></section>";
 
@@ -440,7 +445,7 @@
     if (w.event) h += "<div><dt>행사</dt><dd>" + esc(w.event) + "</dd></div>";
     (e.credits || []).forEach(function (c) { h += "<div><dt>" + esc(c.role) + "</dt><dd>" + esc(c.name) + "</dd></div>"; });
     h += "</dl>";
-    if (e.sources && e.sources.length) h += '<div class="src">' + e.sources.map(function (s) { return '<a class="ext" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>"; }).join("") + "</div>";
+    if (e.sources && e.sources.length) h += '<div class="src">' + e.sources.map(function (s) { return '<a class="ext" href="' + esc(safe(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>"; }).join("") + "</div>";
     if (e.credit_check) h += '<p class="verify">' + txt(e.credit_check) + "</p>";
     h += '</aside><div class="main">';
     if (e.lead) h += '<p class="lead">' + txt(e.lead) + "</p>";
@@ -455,7 +460,7 @@
     if (e.timecodes && e.timecodes.length) {
       h += '<div class="h"><b>TIMECODE</b><span>확인 구간</span></div><ul class="tc">' + e.timecodes.map(function (tc) {
         var lab = tc.start + (tc.end ? "–" + tc.end : "");
-        var btn = ytId ? '<button type="button" data-t="' + secs(tc.start) + '">▶ ' + esc(lab) + "</button>" : '<a class="lab" href="' + esc(w.url) + '">' + esc(lab) + "</a>";
+        var btn = ytId ? '<button type="button" data-t="' + secs(tc.start) + '">▶ ' + esc(lab) + "</button>" : '<a class="lab" href="' + esc(safe(w.url)) + '">' + esc(lab) + "</a>";
         return "<li>" + btn + "<p>" + txt(tc.note) + "</p></li>";
       }).join("") + "</ul>";
     }
@@ -626,6 +631,9 @@
         if (!k || mine[k]) return; mine[k] = 1;
         if (seen[k]) bad(e, "'" + seen[k] + "'와 같은 원문입니다(영상 ID·주소 기준). 이미 추천한 것이면 새로 넣은 쪽을 뺍니다"); else seen[k] = e.id;
       });
+      var urls = [e.url, w.url, e.thumb].concat((e.sources || []).map(function (x) { return x.url; }), (e.frames || []).map(function (f) { return f.src; }));
+      urls.forEach(function (u) { if (u && !isYt(u) && safe(u) === "#") bad(e, "주소 '" + u + "'는 https:// 이나 사이트 안 주소가 아닙니다(화면에서는 막힘)"); });
+      if (w.youtube && !/^[\w-]{11}$/.test(w.youtube)) bad(e, "work.youtube '" + w.youtube + "'가 유튜브 영상 ID(11자) 꼴이 아닙니다");
       if (!issueById[e.issue]) bad(e, "issue '" + e.issue + "'가 issues 목록에 없습니다");
       if (!sectionById[e.section]) bad(e, "section '" + e.section + "'가 sections 목록에 없습니다");
       (e.topics || []).forEach(function (t) { if (!topicById[t]) bad(e, "topic '" + t + "'가 topics 목록에 없습니다"); });
@@ -684,7 +692,8 @@
     chrome();
     ({ home: home, article: article, archive: archive, check: check })[page]();
     toTop();
-    if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+    // 주소의 #은 id로만 찾는다(이상한 # 값이 들어와도 화면 전체가 멈추지 않게)
+    if (location.hash) { var t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {} if (t) t.scrollIntoView(); }
     restorePos();
   }).catch(function (err) {
     document.getElementById("main").innerHTML = '<div class="wrap page-head"><h1>불러오지 못했습니다</h1><p>글 목록(data/articles.json)을 읽지 못했습니다: ' + esc(err.message) + "<br>JSON 문법(쉼표·따옴표)을 먼저 확인하세요.</p></div>";
