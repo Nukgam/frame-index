@@ -103,6 +103,35 @@
       '<a class="big" href="index.html" aria-label="FRAME INDEX 메인으로"><span aria-hidden="true">FRAME <i>Index</i></span></a><div class="row"><span>' + esc(D.site.tagline) + "</span><span>LAST UPDATE " + esc(dot(D.site.updated)) + "</span></div></div>";
   }
 
+  // 뒤로 가기로 돌아오면 보던 자리로. 화면은 articles.json을 받은 뒤에 그려서 브라우저의 자동 복원은 맨 위로 떨어진다.
+  // 떠날 때 스크롤 위치와 쪽마다의 상태(슬라이드 번호·MORE·필터 펼침·이어 읽기 줄)를 sessionStorage에 두고, 뒤로·새로고침으로 왔을 때 다 그린 뒤 되돌린다
+  var POS = { extra: {}, saved: {}, rails: [] };
+  (function () {
+    var nav = "";
+    try { var n = performance.getEntriesByType("navigation")[0]; nav = n ? n.type : ""; } catch (e) {}
+    POS.key = function () { return "fi-pos:" + location.pathname + location.search; };
+    try { if (nav === "back_forward" || nav === "reload") POS.saved = JSON.parse(sessionStorage.getItem(POS.key()) || "null") || {}; } catch (e) {}
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  })();
+  function savePos() {
+    var o = { y: Math.round(window.scrollY) };
+    Object.keys(POS.extra).forEach(function (k) { o[k] = POS.extra[k]; });
+    POS.rails.forEach(function (r) { if (r[1].scrollLeft > 0) o[r[0]] = Math.round(r[1].scrollLeft); });
+    try { sessionStorage.setItem(POS.key(), JSON.stringify(o)); } catch (e) {}
+  }
+  function restorePos() {
+    window.addEventListener("pagehide", savePos);
+    document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("a[href]")) savePos(); }, true);
+    var y = POS.saved.y;
+    if (!y) return; // 뒤로 왔을 때는 주소의 #(이번 호 등)보다 보던 자리가 먼저
+    var stop = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) { window.addEventListener(t, function () { stop = true; }, { once: true, passive: true }); });
+    function go() { if (!stop) window.scrollTo(0, y); }
+    go(); requestAnimationFrame(go);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
+  }
+
   // 오른쪽 아래 '맨 위로' 버튼. 테두리가 읽은 만큼 차오른다
   function toTop() {
     var b = document.createElement("button");
@@ -134,9 +163,13 @@
       '<div class="rail-track" role="region" aria-label="' + esc(label) + '" tabindex="0">' + inner + "</div>" +
       '<button class="rbtn next" type="button" aria-label="' + esc(label) + ' 더 보기">' + ICON_R + "</button></div>";
   }
+  var railNo = 0;
   function initRails(root) {
     each(".rail", function (r) {
       var t = r.querySelector(".rail-track"), p = r.querySelector(".prev"), n = r.querySelector(".next");
+      var rk = "rail" + (railNo++);
+      if (POS.saved[rk]) t.scrollLeft = POS.saved[rk];
+      POS.rails.push([rk, t]);
       var cnt = r.parentNode.querySelector(".rcount");
       function gap() { return parseFloat(getComputedStyle(t).columnGap) || 0; }
       function step() { var c = t.firstElementChild; return c ? c.getBoundingClientRect().width + gap() : t.clientWidth; }
@@ -209,7 +242,7 @@
     function show(i, dir) {
       i = (i + N) % N;
       if (i === cur) return;
-      var old = cur; cur = i;
+      var old = cur; cur = i; POS.extra.slide = i;
       // 글 상자 안(제목·버튼)에 초점이 있었으면 새 글 상자의 제목으로 옮긴다(숨는 상자에 초점이 갇히지 않게)
       var had = old > -1 && cards[old].contains(document.activeElement);
       load(i); load(i + 1); load(i - 1);
@@ -230,7 +263,8 @@
       if (had) { var tl = cards[i].querySelector("h2 a"); if (tl) tl.focus({ preventScroll: true }); }
       if (live && old > -1) live.textContent = pad2(i + 1) + " / " + pad2(N) + " · " + titles[i];
     }
-    show(0, 0);
+    var s0 = POS.saved.slide;
+    show(s0 > 0 && s0 < N ? s0 : 0, 0);
     if (N < 2) return;
     each(".prev", function (b) { b.addEventListener("click", function () { show(cur - 1, -1); }); }, hero);
     each(".next", function (b) { b.addEventListener("click", function () { show(cur + 1, 1); }); }, hero);
@@ -517,9 +551,10 @@
       document.querySelector(".isel").value = st.issue;
     }
     // 글이 많아지면 24편씩 끊어 보이고 '더 보기'로 잇는다
-    var PAGE = 24, limit = PAGE;
+    var PAGE = 24, limit = Math.max(PAGE, POS.saved.more || 0);
     function draw(keep) {
       if (!keep) limit = PAGE;
+      POS.extra.more = limit;
       var t = st.text.trim().toLowerCase();
       var out = D.entries.filter(function (e) {
         return (!st.kind || e.kind === st.kind) && (!st.section || e.section === st.section) &&
@@ -542,8 +577,9 @@
     }
     tog.addEventListener("click", function () {
       var open = tog.getAttribute("aria-expanded") !== "true";
-      tog.setAttribute("aria-expanded", String(open)); panel.hidden = !open;
+      tog.setAttribute("aria-expanded", String(open)); panel.hidden = !open; POS.extra.open = open;
     });
+    if (POS.saved.open) { tog.setAttribute("aria-expanded", "true"); panel.hidden = false; POS.extra.open = true; }
     each(".filters .tabs", function (g) {
       g.addEventListener("click", function (ev) {
         var b = ev.target.closest("button"); if (!b) return;
@@ -565,7 +601,7 @@
     document.getElementById("list").addEventListener("click", function (ev) {
       if (ev.target.closest(".more button")) { limit += PAGE; draw(true); }
     });
-    draw();
+    draw(true);
   }
 
   /* ---------- 점검 ---------- */
@@ -649,6 +685,7 @@
     ({ home: home, article: article, archive: archive, check: check })[page]();
     toTop();
     if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+    restorePos();
   }).catch(function (err) {
     document.getElementById("main").innerHTML = '<div class="wrap page-head"><h1>불러오지 못했습니다</h1><p>글 목록(data/articles.json)을 읽지 못했습니다: ' + esc(err.message) + "<br>JSON 문법(쉼표·따옴표)을 먼저 확인하세요.</p></div>";
   });
