@@ -26,7 +26,8 @@ def image_url(src):
 
 def page(tpl, e):
     a = html.escape
-    title = e["title"] + (" (%s)" % e["title_ko"] if e.get("title_ko") else "")
+    ko = (e.get("title_ko") or "").split(" · ")[0]  # 번역만. ' · ' 뒤 언어 풀이는 공유 제목에 넣지 않는다
+    title = e["title"] + (" (%s)" % ko if ko else "")
     desc = e.get("deck") or "주간 MV 상영관 · 게임 PV 제작 노트"
     url = SITE + "a/%s.html" % e["id"]
     s = tpl.replace("<head>\n", '<head>\n<base href="../">\n', 1)
