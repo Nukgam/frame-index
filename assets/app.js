@@ -46,13 +46,15 @@
   // 분석 글(STUDY): 주간 호에 싣지 않고 따로 쓴 본문 글. issue를 비우고 written(쓴 날짜)만 둔다.
   // 옛 링크를 글로 바꾼 것은 issue를 그대로 두고 written을 더한다(EDITING 4절). 둘 다 '새로 쓴 글'로 함께 모인다
   function isStudy(e) { return e.kind === "article" && !e.issue; }
-  function edate(e) { return (issueById[e.issue] || {}).date || e.written || "0"; }
+  // 게시일(연재 당일): 이 사이트에 글로 실린 날. 옛 링크를 글로 바꾼 글은 바꾼 날(written), 주간 글은 호 날짜, 분석 글은 쓴 날.
+  // 카드·목록·정렬은 모두 이 날짜 하나를 기준으로 한다(사용자 12-05 "연재 당일 기준으로 하려고. 프로그램에서도 그렇고")
+  function edate(e) { return e.written || (issueById[e.issue] || {}).date || "0"; }
   function nArt(n) { return n + (n === 1 ? " ARTICLE" : " ARTICLES"); }
   function nLink(n) { return n + (n === 1 ? " LINK" : " LINKS"); }
-  // 글 한 편의 발행 표시: 주간 글은 호, 분석 글은 STUDY, 옛 링크를 글로 바꾼 글은 호 + 새로 쓴 날
+  // 글 한 편의 발행 표시는 게시일 하나: 주간 글은 호, 분석 글은 STUDY, 옛 링크를 글로 바꾼 글은 바꾼 날만(처음 링크로 실린 호는 본문 머리 표에)
   function edLabel(e) {
     if (isStudy(e)) return "STUDY · " + dot(e.written);
-    return dot(issueLabel(e.issue)) + " ISSUE" + (e.written ? " · WRITTEN " + dot(e.written).slice(5) : "");
+    return e.written ? dot(e.written) : dot(issueLabel(e.issue)) + " ISSUE";
   }
   function topicNames(ids) { return (ids || []).map(function (t) { return topicById[t] ? topicById[t].name : t; }); }
   function sec(id) { return sectionById[id] || { name: id, en: id }; }
@@ -101,7 +103,7 @@
       '<h3 class="' + t + '">' + esc(e.title) + "</h3>" +
       (e.title_ko ? '<p class="gloss">' + esc(e.title_ko) + "</p>" : "") +
       (e.deck ? '<p class="deck">' + esc(e.deck) + "</p>" : "") +
-      '<p class="by">' + esc(e.maker || "") + (showIssue ? '<span class="cdate">' + esc(isStudy(e) ? "STUDY " + dot(e.written) : dot(issueLabel(e.issue))) + "</span>" : "") + "</p></div></a>";
+      '<p class="by">' + esc(e.maker || "") + (showIssue ? '<span class="cdate">' + esc(isStudy(e) ? "STUDY " + dot(e.written) : dot(e.written || issueLabel(e.issue))) + "</span>" : "") + "</p></div></a>";
   }
   // 첫 화면 '더 읽을 글' 한 칸: 작은 그림 + 발행 표시 + 제목
   function mrHTML(e) {
@@ -516,14 +518,17 @@
       (docHero ? '<div class="afig" aria-hidden="true"><img src="' + esc(img(heroSrc)) + '" alt=""></div>' : "") + '<div class="wrap">';
     // 호 칩: 이번 호 글이면 첫 화면의 이번 호로, 지난 호 글이면 지난 호 쪽의 그 호로, 분석 글(STUDY)이면 전체 목록의 분석 글로
     var isCur = (currentIssue() || {}).id === e.issue;
+    // 옛 링크를 글로 바꾼 글은 게시일(바꾼 날)만 칩으로, 처음 실린 호는 아래 머리 표 ISSUE 줄로 조용히(사용자 12-05)
     var edChip = isStudy(e) ? '<a class="chip" href="archive.html?kind=study">STUDY · ' + esc(dot(e.written)) + "</a>"
+      : e.written ? '<span class="chip">' + esc(dot(e.written)) + "</span>"
       : '<a class="chip" href="' + (isCur ? "index.html#this" : "issues.html#is-" + esc(e.issue)) + '">' + esc(dot(issueLabel(e.issue))) + " ISSUE</a>";
     h += '<div class="kicker">' + edChip + chips(e) + "</div>";
     h += '<h1 class="ct ' + t + longCls(e.title) + '">' + esc(e.title) + "</h1>";
     if (e.title_ko) h += '<p class="gloss">' + esc(e.title_ko) + "</p>";
     h += '<p class="cd">' + esc(e.deck) + "</p>";
-    // ORIGINAL: 외국어 원문을 읽고 쓴 글이면 원문 언어와 원문 링크, WRITTEN: 옛 링크를 글로 바꾼 날(실린 호와 다를 때)
-    var hud = [["MAKER", e.maker], ["FORMAT", w.format], ["RELEASE", w.released], ["LENGTH", w.length], ["ORIGINAL", w.lang], ["WRITTEN", e.written]].filter(function (r) { return r[1]; });
+    // ORIGINAL: 외국어 원문을 읽고 쓴 글이면 원문 언어와 원문 링크. ISSUE: 옛 링크를 글로 바꾼 글이 처음 링크로 실린 호(게시일은 위 칩)
+    var firstIssue = !isStudy(e) && e.written && e.issue ? dot(issueLabel(e.issue)) + " 호 (링크로 처음 실림)" : "";
+    var hud = [["MAKER", e.maker], ["FORMAT", w.format], ["RELEASE", w.released], ["LENGTH", w.length], ["ORIGINAL", w.lang], ["ISSUE", firstIssue]].filter(function (r) { return r[1]; });
     h += '<dl class="hud">' + hud.map(function (r) {
       var v = esc(r[1]);
       if (r[0] === "ORIGINAL" && w.url) v = '<a class="ext" href="' + esc(safe(w.url)) + '" target="_blank" rel="noopener noreferrer">' + v + "</a>";
