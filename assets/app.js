@@ -81,7 +81,7 @@
     opts = opts || {};
     return '<a class="fr' + (isYt(f.src) ? "" : " contain") + '" href="' + esc(img(f.src)) + '" target="_blank" rel="noopener">' +
       '<img loading="lazy" src="' + esc(img(f.src)) + '" alt="' + esc(f.alt || "") + '">' +
-      (opts.tag === false ? "" : '<span class="tag"><b>' + esc(f.id || "") + "</b>" + esc(f.kind || "") + "</span>") + "</a>";
+      (opts.tag === false ? "" : '<span class="tag"><b>' + esc(f.id || "") + "</b></span>") + "</a>";
   }
   // 장면 그림(shots): 확인 구간·그림 없는 보는 점 아래에 붙는 공식 영상 장면(사용자 12-04 "설명만 주고 있는 것에 이미지").
   // 그림을 누르면 원본 크기로 열리고, 시각 단추는 그 장면부터 영상을 튼다
@@ -527,7 +527,7 @@
     if (e.title_ko) h += '<p class="gloss">' + esc(e.title_ko) + "</p>";
     h += '<p class="cd">' + esc(e.deck) + "</p>";
     // ORIGINAL: 외국어 원문을 읽고 쓴 글이면 원문 언어와 원문 링크. ISSUE: 옛 링크를 글로 바꾼 글이 처음 링크로 실린 호(게시일은 위 칩)
-    var firstIssue = !isStudy(e) && e.written && e.issue ? dot(issueLabel(e.issue)) + " 호 (링크로 처음 실림)" : "";
+    var firstIssue = !isStudy(e) && e.written && e.issue ? dot(issueLabel(e.issue)) : "";
     var hud = [["MAKER", e.maker], ["FORMAT", w.format], ["RELEASE", w.released], ["LENGTH", w.length], ["ORIGINAL", w.lang], ["ISSUE", firstIssue]].filter(function (r) { return r[1]; });
     h += '<dl class="hud">' + hud.map(function (r) {
       var v = esc(r[1]);
@@ -543,7 +543,8 @@
     if (frames.length && (ytId || restF.length)) {
       var fs = restF.slice(0, 4);
       if (fs.length) h += '<div class="frames n' + fs.length + '">' + fs.map(function (f) { return frHTML(f); }).join("") + "</div>";
-      h += '<div class="fbar"><p>' + (frames.some(function (f) { return f.kind === "자동 추출 프레임"; }) ? "자동 추출 프레임은 유튜브가 영상에서 뽑은 장면이라 정확한 시점을 알 수 없습니다. 시점이 필요한 장면은 아래 '확인 구간'에서 재생하세요." : "그림을 누르면 원본 크기로 열립니다.") + "</p>";
+      // 그림 출처·쓰는 법 안내 문장은 두지 않는다(사용자 12-05 "부연설명이 들어가면 … 사이트의 세련미가 떨어진다")
+      h += '<div class="fbar">';
       if (ytId) h += '<button class="watch" type="button" data-t="0">▶ PLAY THE MV</button>';
       h += '</div><div id="player"></div>';
     }
@@ -840,6 +841,9 @@
         if (how) out.push(["", e.id + ": 본문에 작업 경위 말('" + how[0] + "')이 있습니다. checked로 옮깁니다"]);
       }
       if (!(e.maker_said || []).length && !e.maker_said_note) bad(e, "제작진 발언도, 못 찾았다는 메모(maker_said_note)도 없습니다");
+      // 이름표 칸에는 이름·값만(EDITING 6절, 사용자 12-05 "부연설명이 들어가면 좀 짜쳐지거든"): 제목 번역 뒤 ' · 풀이', 발언자 '(… 요약)' 꼬리표
+      if (/ · /.test(e.title_ko || "")) out.push(["", e.id + ": 제목 번역(title_ko)에 풀이가 붙어 있습니다('" + e.title_ko + "'). 번역만 두고 풀이는 본문으로"]);
+      (e.maker_said || []).forEach(function (m) { if (/\((?:[^()]*)(?:요약|정리|번역)\)$/.test(m.who || "")) out.push(["", e.id + ": 발언자 이름표에 출처 꼬리표가 있습니다('" + m.who + "'). 출처는 said_from 한 줄로"]); });
       if (!(e.takeaways || []).length) bad(e, "takeaways 없음");
       // 가져올 점 그림(EDITING 5절 '가져올 점 그림'): {text, pics:[{src, alt, cap}]}, 그림은 media/take/<글id>/에만
       (e.takeaways || []).forEach(function (x, i) {
