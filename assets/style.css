@@ -277,7 +277,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;bac
 .player{aspect-ratio:16/9;background:#000;margin-top:12px;border:1px solid var(--ac)}
 .player iframe{width:100%;height:100%;border:0;display:block}
 .abody{display:grid;grid-template-columns:minmax(0,290px) minmax(0,var(--read));gap:clamp(28px,5vw,88px);padding:48px 0 20px;align-items:start;justify-content:center}
-.facts{position:sticky;top:24px;background:var(--bg2);border-top:3px solid var(--ac);padding:18px 20px 20px;font-size:.92rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.facts{position:sticky;top:var(--ftop,24px);background:var(--bg2);border-top:3px solid var(--ac);padding:18px 20px 20px;font-size:.92rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
 .facts h2{font:800 1rem var(--disp);letter-spacing:.18em;color:var(--ac);margin-bottom:12px}
 .facts dl{display:grid;gap:10px}
 .facts dt{font:700 .72rem var(--sans);color:var(--mute);letter-spacing:.02em}
@@ -498,7 +498,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;ba
 /* 꼬리 '메인으로': 깎은 모서리 없앰 */
 .fnav .fhome{clip-path:none}
 
-@media (max-width:1080px){.facts{position:relative}}
+@media (max-width:1080px){.facts{position:relative;top:auto}}
+/* 원래 대소문자를 지킬 제목(keep_case): 큰 레터링의 대문자 바꿈을 끈다 */
+.ct.keep,.card h3.keep,.mr h3.keep{text-transform:none}
 @media (max-width:720px){
   .sticker{width:100px;height:66px;top:-44px;right:2px}
   .cover-card .kicker{padding-right:88px}

@@ -40,6 +40,8 @@
     if (/^[\x20-\x7e‘’À-ſ]+$/.test(t)) return "";
     return "ko";
   }
+  // 제목 칸 클래스: 서체 + 원래 대소문자를 지킬 글(keep_case, 예: Mr.AFFECTiON)은 대문자 바꿈을 끈다
+  function tk(e) { return tcls(e.title) + (e.keep_case ? " keep" : ""); }
   function issueLabel(id) { var i = issueById[id]; return i ? (i.label || i.date) : (id || ""); }
   // 분석 글(STUDY): 주간 호에 싣지 않고 따로 쓴 본문 글. issue를 비우고 written(쓴 날짜)만 둔다.
   // 옛 링크를 글로 바꾼 것은 issue를 그대로 두고 written을 더한다(EDITING 4절). 둘 다 '새로 쓴 글'로 함께 모인다
@@ -81,7 +83,7 @@
   }
   function cardHTML(e, n, cover, showIssue) {
     var ext = e.kind === "link";
-    var t = tcls(e.title);
+    var t = tk(e);
     return '<a class="card' + (cover ? " cov" : "") + '" data-s="' + esc(e.section) + '" href="' + esc(link(e)) + '"' + acStyle(e) + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
       picHTML(e.thumb, e.title) +
       '<div class="body">' + (cover ? '<span class="covtag">COVER STORY</span>' : "") + (n ? '<span class="no">' + pad2(n) + "</span>" : "") +
@@ -95,7 +97,7 @@
   function mrHTML(e) {
     return '<a class="mr" href="' + esc(link(e)) + '"' + acStyle(e) + ">" + picHTML(e.thumb, e.title) +
       '<div class="mt"><p class="ml">' + esc(edLabel(e)) + "<span>" + esc(sec(e.section).en) + "</span></p>" +
-      '<h3 class="' + tcls(e.title) + '">' + esc(e.title) + "</h3>" +
+      '<h3 class="' + tk(e) + '">' + esc(e.title) + "</h3>" +
       (e.title_ko ? '<p class="gloss">' + esc(e.title_ko) + "</p>" : "") +
       (e.deck ? '<p class="deck">' + esc(e.deck) + "</p>" : "") + '<p class="by">' + esc(e.maker || "") + "</p></div></a>";
   }
@@ -247,7 +249,7 @@
   function heroCard(e, i) {
     var u = esc(link(e));
     var h = '<span class="sticker">' + (i === 0 ? "COVER<br>STORY" : "ISSUE<b>" + pad2(i + 1) + "</b>") + '</span><div class="kicker">' + chips(e) + "</div>";
-    h += '<h2 class="ct ' + tcls(e.title) + longCls(e.title) + '"><a href="' + u + '">' + esc(e.title) + "</a></h2>";
+    h += '<h2 class="ct ' + tk(e) + longCls(e.title) + '"><a href="' + u + '">' + esc(e.title) + "</a></h2>";
     if (e.title_ko) h += '<p class="gloss">' + esc(e.title_ko) + "</p>";
     h += '<p class="cd">' + esc(e.deck) + "</p>";
     if (e.lead) h += '<p class="cl">' + txt(e.lead) + "</p>";
@@ -489,8 +491,13 @@
     var frames = e.frames || [];
     var fmap = {}; frames.forEach(function (f) { fmap[f.id] = f; });
     var ytId = /^[\w-]{11}$/.test(w.youtube || "") ? w.youtube : ""; // 유튜브 영상 ID 꼴(11자)만 플레이어로
-    var heroSrc = (frames[0] && isYt(frames[0].src)) ? frames[0].src : (e.thumb || (frames[0] || {}).src);
-    var t = tcls(e.title);
+    // 머리 배경: 글의 hero(프레임 id) → 첫 그림이 공식 썸네일이면 목록 그림(thumb, 유튜브 장면일 때) → 첫 그림.
+    // 공식 썸네일에는 제목 글자가 박힌 것이 많아 큰 제목 뒤에 글자가 비쳐 보였다(12-04)
+    var hf = e.hero && fmap[e.hero], f0 = frames[0];
+    var heroSrc = hf ? hf.src
+      : (f0 && isYt(f0.src)) ? ((f0.kind === "공식 썸네일" && isYt(e.thumb)) ? e.thumb : f0.src)
+      : (e.thumb || (f0 || {}).src);
+    var t = tk(e);
 
     // 머리 그림: 유튜브 장면은 화면 가득. 강연 슬라이드·기사 그림 같은 자료는 흐리게 깔면 회색 안개가 되고 글자가 로고 뒤에 겹쳐서(12-04 검수 5번),
     // 밤 바탕 위 오른쪽에 붙인 자료처럼 한 장 둔다(좁은 화면에서는 아래 프레임판·보는 점이 보여 주므로 숨김)
@@ -577,6 +584,19 @@
     h += "</div>";
     main.innerHTML = h;
     initRails(main);
+
+    // 작품 정보 상자(PC에서 따라 내려옴): 화면보다 길면 아랫부분이 글 끝에서야 보였다(12-04).
+    // 긴 상자는 붙는 위치를 위로 올려, 따라 내려올 때 아랫단이 화면 안에 걸리게 한다
+    var facts = main.querySelector(".facts");
+    if (facts) {
+      var fitFacts = function () {
+        var vh = window.innerHeight, fh = facts.offsetHeight;
+        facts.style.setProperty("--ftop", (fh + 48 > vh ? vh - fh - 24 : 24) + "px");
+      };
+      fitFacts();
+      window.addEventListener("resize", fitFacts);
+      if (window.ResizeObserver) new ResizeObserver(fitFacts).observe(facts);
+    }
 
     // 영상: 누를 때만 불러온다(처음부터 유튜브를 띄우지 않음)
     each("[data-t]", function (b) {
