@@ -858,6 +858,9 @@
       // 일본어 이름의 한글 표기는 국내 관행(EDITING 6절, 사용자 12-05 "하츠네 미쿠를 '하쓰네 미쿠' 라고 적는거보고 좀 충격")
       var jw = JSON.stringify(e).match(/[가-힣]쓰[네시키코카타토]|하쓰네/);
       if (jw) out.push(["", e.id + ": 일본어 이름이 외래어 표기법 꼴('" + jw[0] + "')로 보입니다. 국내에서 쓰는 표기(츠, 첫소리 카·타·토)로"]);
+      // 인물은 생김새가 아니라 공식 이름으로(EDITING 6절). 실린 글은 모두 고쳤으니 전부 본다
+      var look = JSON.stringify(e).match(/(?:[가-힣]+ 머리|금발|은발|흑발|백발) (?:멤버|인물|캐릭터|소녀|소년)/);
+      if (look) out.push(["", e.id + ": 인물을 생김새('" + look[0] + "')로 부릅니다. 공식 자료로 누구인지 확인되면 이름으로, 안 되면 '인물'로"]);
       (e.maker_said || []).forEach(function (m) { if (/\((?:[^()]*)(?:요약|정리|번역)\)$/.test(m.who || "")) out.push(["", e.id + ": 발언자 이름표에 출처 꼬리표가 있습니다('" + m.who + "'). 출처는 said_from 한 줄로"]); });
       if (!(e.takeaways || []).length) bad(e, "takeaways 없음");
       // 가져올 점 그림(EDITING 5절 '가져올 점 그림'): {text, pics:[{src, alt, cap}]}, 그림은 media/take/<글id>/에만
