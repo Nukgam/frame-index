@@ -614,13 +614,23 @@
       if (window.ResizeObserver) new ResizeObserver(fitFacts).observe(facts);
     }
 
-    // 영상: 누를 때만 불러온다(처음부터 유튜브를 띄우지 않음)
+    // 영상: 누를 때만 불러온다(처음부터 유튜브를 띄우지 않음).
+    // 처음 한 번만 플레이어를 만들고 소리 끈 채 시작한다(앞 광고가 큰 소리로 터지지 않게, 12-04 사용자).
+    // 그다음 시각 단추는 플레이어를 다시 만들지 않고 시각만 옮긴다: 광고가 단추마다 다시 붙지 않고, 독자가 켠 소리도 그대로
+    var YT = "https://www.youtube-nocookie.com";
     each("[data-t]", function (b) {
       b.addEventListener("click", function () {
         var p = document.getElementById("player");
         if (!p) return;
-        p.className = "player";
-        p.innerHTML = '<iframe title="' + esc(e.title) + ' 영상" src="https://www.youtube-nocookie.com/embed/' + esc(ytId) + "?start=" + (+b.dataset.t) + '&autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        var t = +b.dataset.t || 0, f = p.querySelector("iframe");
+        if (f && f.contentWindow) {
+          ["seekTo", "playVideo"].forEach(function (fn) {
+            f.contentWindow.postMessage(JSON.stringify({ event: "command", func: fn, args: fn === "seekTo" ? [t, true] : [] }), YT);
+          });
+        } else {
+          p.className = "player";
+          p.innerHTML = '<iframe title="' + esc(e.title) + ' 영상" src="' + YT + "/embed/" + esc(ytId) + "?start=" + t + "&autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        }
         p.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     }, main);
