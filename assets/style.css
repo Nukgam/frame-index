@@ -438,7 +438,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;bac
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;background:url(../media/mark/grain.webp);opacity:.14}
 
 /* 표지 스티커: 노란 원 → 강조색으로 두 번 감은 동그라미, 글자는 노랑 */
-.sticker{background:none;box-shadow:none;border-radius:0;color:var(--yellow);width:132px;height:86px;right:6px;top:-52px;transform:rotate(-5deg)}
+.sticker{background:none;box-shadow:none;border-radius:0;color:var(--yellow);width:132px;height:86px;right:6px;top:-52px;transform:rotate(-5deg);align-content:center}
 .sticker::before{content:"";position:absolute;inset:-4px -8px;z-index:-1;background:var(--ac);--m:url(../media/mark/loop2-a.webp)}
 .cover-card .kicker{padding-right:120px}
 /* 글 상자 왼쪽 선: 같은 두께 직선 → 눌림이 변하는 손 획 */
