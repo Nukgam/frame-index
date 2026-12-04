@@ -103,6 +103,343 @@
   ],
   "entries": [
     {
+      "id": "fly-with-me",
+      "kind": "article",
+      "accent": "#59d8ff",
+      "written": "2026-12-04",
+      "section": "note",
+      "topics": [
+        "texture",
+        "color",
+        "process"
+      ],
+      "title": "Fly with me",
+      "title_ko": "",
+      "deck": "물리 기반 렌더에 After Effects로 살짝 얹은 만화풍",
+      "maker": "millennium parade × CGWORLD",
+      "thumb": "yt:fuXZMQAD9vU:maxres2",
+      "work": {
+        "format": "제작 취재 기사",
+        "released": "2020-09-04",
+        "url": "https://cgworld.jp/regular/202009-vfxanatomy-cgw265.html",
+        "youtube": "fuXZMQAD9vU",
+        "lang": "일본어 기사"
+      },
+      "credits": [
+        {
+          "role": "음악",
+          "name": "常田大希 (쓰네타 다이키)"
+        },
+        {
+          "role": "감독",
+          "name": "佐々木集 (사사키 슈) × 神戸雄平 (간베 유헤이)"
+        },
+        {
+          "role": "CG 슈퍼바이저",
+          "name": "齊藤篤 (사이토 아쓰시)"
+        },
+        {
+          "role": "CG 프로듀서",
+          "name": "川瀬基之 (가와세 모토유키)"
+        },
+        {
+          "role": "CG 리드 아티스트",
+          "name": "岩﨑朋之 (이와사키 도모유키) × 藤原源人 (후지와라 겐토)"
+        },
+        {
+          "role": "레이아웃·애니메이션",
+          "name": "OPTICAL FORCE (애니메이션 디렉터 Ten Hirota · Yu Ishino)"
+        },
+        {
+          "role": "합성",
+          "name": "StudioGOONEYS (Satomi Iwasubo · Yusuke Tanaka · Erika Tomioka)"
+        },
+        {
+          "role": "온라인 편집·컬러",
+          "name": "KHAKI (Takahiro Ota)"
+        },
+        {
+          "role": "모션 캡처 스튜디오",
+          "name": "Production I.G × SOLA DIGITAL ARTS"
+        },
+        {
+          "role": "기사",
+          "name": "CGWORLD vol.265 (2020년 9월호) · 글 福井隆弘"
+        }
+      ],
+      "credit_check": "2026-12-04 공식 MV 설명란의 CREDITS와 CGWORLD 기사 머리 크레딧·본문을 대조했습니다. 한자 이름은 기사, 읽는 법은 설명란의 영문 표기를 따랐습니다. 설명란에는 여기 적은 것 외에도 참여자 이름이 많이 있습니다.",
+      "lead": "millennium parade의 「Fly with me」는 넷플릭스 『攻殻機動隊 SAC_2045(공각기동대 SAC_2045)』 오프닝 곡의 풀 CG MV입니다(2020-04-29 공개). CGWORLD 'VFXアナトミー(VFX 해부)' 기사는 CG 인원만 26명이 넘은 이 작업을 공정별로 풉니다. 이 글은 그중 After Effects 합성 단계를 중심으로 읽었습니다. 윤곽선을 넣는 안도 있었지만, 3DCG는 물리 기반으로 렌더하고 AE에서 살짝 툰(만화풍) 느낌을 얹는 쪽으로 정리됐다고 합니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:fuXZMQAD9vU:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "안개 낀 황무지에서 검은 털옷을 두른 아기 얼굴 캐릭터 옆에 청록 와이어프레임 홀로그램과 붉은 카드가 떠 있는 장면"
+        },
+        {
+          "id": "F2",
+          "src": "yt:fuXZMQAD9vU:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "검은 배경 앞에서 붉게 빛나는 눈의 중절모 남자가 작은 카드를 들어 보이는 근접"
+        },
+        {
+          "id": "F3",
+          "src": "yt:fuXZMQAD9vU:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "흰 머리에 거울 고글을 쓴 인물이 카메라 같은 장치를 양손에 들고 혀를 내민 근접, 뒤로 흩어지는 빛 입자"
+        }
+      ],
+      "points": [
+        {
+          "title": "검은 화면에 모인 두 곳의 색",
+          "frame": "F2",
+          "body": "배경은 거의 검고 얼굴은 위쪽에서 오는 차가운 빛으로 윤곽만 떠 있습니다. 선명한 색은 붉은 눈과 손끝의 카드 빛에 모여 있습니다. 나머지를 어둡게 눌러 두어 작은 두 곳에 먼저 눈이 갑니다."
+        },
+        {
+          "title": "안개로 쌓은 공기층",
+          "frame": "F1",
+          "body": "안개가 화면 아래 절반을 덮고, 뒤로 갈수록 밝고 흐려집니다. 안개가 인물과 먼 배경 사이를 밝게 갈라 놓고, 청록 와이어프레임 선은 그 앞에서 가장 또렷하게 보입니다."
+        }
+      ],
+      "timecodes": [
+        {
+          "start": "2:06",
+          "end": "2:17",
+          "note": "노란 헬멧의 Popchop이 푸른 전선에 묶인 낮 장면 다음, 2:09 무렵 배경이 검게 꺼지고 Popchop이 조각나 흩어집니다. 조각은 뒤에서 오는 빛을 받아 가장자리만 밝고, 2:12 무렵 헬멧이 파편 사이를 떠다닙니다."
+        },
+        {
+          "start": "3:37",
+          "end": "3:43",
+          "note": "Fuzzable의 동그란 선글라스에 주황 반사가 비치다가 게임 화면과 글리치 컷이 끼어들고, 3:42 무렵 선글라스에 삼각형 로고가 떠오릅니다."
+        }
+      ],
+      "maker_said": [
+        {
+          "text": "윤곽선을 넣는 안도 후보였지만, 최종적으로 3DCG는 물리 기반으로 렌더하고 After Effects에서 조금 툰 요소가 느껴지게 마감하는 방향으로 정리했다.",
+          "who": "岩﨑朋之 CG 리드 아티스트 (CGWORLD 요약)"
+        },
+        {
+          "text": "AE 합성 순서: A 배경 렌더 → B 배경 음영 강조, Light Wrap(배경 빛을 인물 가장자리에 번지게 하는 처리) 등 적용, 공기감을 내는 연기 합성 → C 캐릭터 렌더 → D 캐릭터 음영과 고글·선글라스 반사 강조 → E B와 D 합성 → F 연기를 더하고 모션 블러·글로·색 보정.",
+          "who": "기사 브레이크다운 캡션 (CGWORLD 정리)"
+        },
+        {
+          "text": "슬럼가를 빽빽하게 두면 햇빛이 들지 않아 화면이 단조로워진다. 그래서 카메라 밖에 빛이 지나갈 길을 냈다. 정보량을 위해 화면 안에는 되도록 물건을 두고, 화면 밖 키 라이트 방향에는 빛을 가리는 물건을 두지 않도록 컷마다 배치를 고쳤다.",
+          "who": "기사 캡션 (CGWORLD 요약)"
+        },
+        {
+          "text": "Popchop 파괴 장면(본편 2:09)은 감독 神戸雄平의 디렉션으로 배경을 새까맣게 하고 역광으로 실루엣을 보이게 했다. 파괴는 Houdini로 시뮬레이션하고, 렌더 패스(AO·크립토매트·뎁스·노멀 등)를 나눠 합성한 뒤 색 보정으로 마감했다.",
+          "who": "藤原源人 CG 리드 아티스트·기사 캡션 (CGWORLD 요약)"
+        },
+        {
+          "text": "선글라스가 모니터라는 걸 알리려고, 얼굴이 다가올 때 노이즈가 지나간 직후 반사가 들어간 글리치 로고가 나오게 했다. 글리치에는 2진수 코드표 애니메이션을 끼워 넣었다.",
+          "who": "藤原源人 (CGWORLD 요약)"
+        },
+        {
+          "text": "본편집에서 PERIMETRON이 그라피티 같은 손그림을 몇 프레임씩 끼워 넣었다.",
+          "who": "기사 본문 (CGWORLD 요약)"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "3D나 실사 소스를 AE에서 마감할 때 배경과 인물을 따로 손보고 마지막에 합치는 순서(배경 음영·라이트 랩·연기 → 인물 음영·반사 → 합성 → 연기·블러·글로·색 보정)를 템플릿으로 만들어 두세요. 배경과 인물의 보정을 따로 끄고 켜며 음영·반사·연기가 화면을 어떻게 바꾸는지 비교할 수 있습니다.",
+        "공기 연기는 배경 단계에 한 번, 인물을 합친 뒤 맨 위에 한 번으로 나눠 깔아 보세요. 3D 카메라를 AE로 가져와 연기 소재를 그 공간에 놓으면 카메라가 움직여도 연기가 제자리에 붙고, 인물 앞뒤로 공기층이 생깁니다.",
+        "큰 사건 컷에서는 배경을 아예 꺼서 역광 실루엣만 남기는 선택지를 남겨 두세요. 밝은 장면이 이어지다 배경이 꺼지면 그 컷 하나로 분위기가 바뀝니다."
+      ],
+      "sources": [
+        {
+          "label": "CGWORLD VFXアナトミー 원문 (일본어)",
+          "url": "https://cgworld.jp/regular/202009-vfxanatomy-cgw265.html",
+          "type": "취재"
+        },
+        {
+          "label": "공식 MV (YouTube)",
+          "url": "https://www.youtube.com/watch?v=fuXZMQAD9vU",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "CGWORLD 기사 3쪽 본문·캡션 전체를 읽고 크레딧을 공식 설명란과 대조",
+          "2:06–2:17, 3:37–3:43: 소리를 끄고 재생해 기사가 적은 시각(2:09 파괴, 3:42 선글라스)과 실제 장면이 맞는지 확인",
+          "전체 흐름: 2초 간격 정지 화면 151장"
+        ],
+        "not": [
+          "기사의 합성 단계 그림(A~F)은 내려받지 않았습니다. 이 글의 그림은 유튜브 자동 추출 장면이고, F2·F1 설명은 스틸만 보고 한 관찰입니다",
+          "기사는 3:28 장면이 유튜브 썸네일로 쓰였다고 적었지만 2026-12-04 현재 썸네일은 회색 말풍선 그림으로 바뀌어 있습니다",
+          "AE 단계별 실제 이펙트 설정값은 기사에 없습니다"
+        ]
+      }
+    },
+    {
+      "id": "mr-affection",
+      "kind": "article",
+      "accent": "#9aa8ff",
+      "written": "2026-12-04",
+      "section": "note",
+      "topics": [
+        "process"
+      ],
+      "title": "Mr.AFFECTiON",
+      "title_ko": "",
+      "deck": "편집자가 첫 회의부터 붙은 3DCG 댄스 MV",
+      "maker": "Orange × CGWORLD",
+      "thumb": "yt:9JrUNy7qv2o:maxres3",
+      "work": {
+        "format": "제작 취재 연재 (6회 편집 편)",
+        "released": "2020-06-20",
+        "url": "https://cgworld.jp/regular/202006-idolish7-vol6.html",
+        "youtube": "9JrUNy7qv2o",
+        "lang": "일본어 기사"
+      },
+      "credits": [
+        {
+          "role": "제작",
+          "name": "オレンジ (Orange)"
+        },
+        {
+          "role": "감독",
+          "name": "山本健介 (야마모토 겐스케)"
+        },
+        {
+          "role": "제작 프로듀서",
+          "name": "半澤優樹 (읽는 법 확인 필요)"
+        },
+        {
+          "role": "CG 디렉터",
+          "name": "池谷茉衣子 (읽는 법 확인 필요)"
+        },
+        {
+          "role": "편집",
+          "name": "梅脇かおり (우메와키 가오리, TMA1)"
+        },
+        {
+          "role": "입 모양 작화",
+          "name": "宮崎瞳 (미야자키 히토미)"
+        },
+        {
+          "role": "기사",
+          "name": "CGWORLD 연재 6회 · 글 野澤慧"
+        }
+      ],
+      "credit_check": "2026-12-04 CGWORLD 연재 6회 본문의 직함과 이름을 옮겼습니다. 공식 MV 설명란에는 제작사(Orange)만 있고, 영상 끝 크레딧은 글자가 작아 읽지 못했습니다.",
+      "lead": "IDOLiSH7(아이돌리시 세븐)의 「Mr.AFFECTiON」은 Orange가 만든 3DCG 댄스 MV입니다(2019-12-17 공개). CGWORLD는 제작 뒷이야기를 7회로 연재했고, 이 글은 그중 6회 '편집' 편을 읽었습니다. 편집자 梅脇かおり(우메와키 가오리)는 첫 구상 회의부터 참여해 글 콘티에서 완성까지 같은 타임라인 위의 영상을 계속 갈아 끼웠습니다. 곡 길이가 바뀌었을 때의 대응과 '슬로 립' 기법도 나옵니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:9JrUNy7qv2o:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "붉은 헤드폰과 흰 털 옷깃을 단 인물의 옆모습, 눈 내리는 어두운 배경 위 자간이 넓은 Mr.AFFECTiON 글자"
+        },
+        {
+          "id": "F2",
+          "src": "yt:9JrUNy7qv2o:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "눈 덮인 산을 배경으로 노래하는 검은 머리 인물의 옆얼굴과 붉게 빛나는 헤드폰"
+        },
+        {
+          "id": "F3",
+          "src": "yt:9JrUNy7qv2o:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "흐린 보라 배경 앞에서 흰 셔츠 가슴께에 두 손을 모은 갈색 머리 인물"
+        },
+        {
+          "id": "F4",
+          "src": "yt:9JrUNy7qv2o:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "빛 입자 속에서 웃으며 노래하는 붉은 머리 인물의 근접"
+        }
+      ],
+      "points": [
+        {
+          "title": "흰 셔츠 구간과 의상 구간",
+          "frame": "F3",
+          "body": "2초 간격 정지 화면으로 보면 1:00 무렵부터 2:04까지 멤버들은 흰 셔츠 차림으로 흐린 보라·청록 공간에 있고, 2:06부터 헤드폰과 털 옷깃 의상으로 돌아옵니다. F3은 흰 셔츠 구간의 한 장면입니다. 배경을 흐린 보라 한 색으로 눌러 두어 손과 얼굴에 눈이 갑니다. 기사가 말한 '전반은 가라앉게, 후반은 폭발적으로'가 옷차림과 색으로 나뉘어 있습니다."
+        },
+        {
+          "title": "근접 노래 사이에 끼운 전신과 효과",
+          "frame": "F4",
+          "body": "의상 구간에서는 F4처럼 얼굴로 화면을 거의 채운 근접이 자주 나옵니다. 2:04–2:22를 재생해 보면 멤버별 노래 근접 사이에 도약하는 전신, 손, 불꽃 같은 효과 컷이 끼어 있습니다. 멤버가 바뀔 때마다 바탕색이 노랑 → 주황 → 청색 → 보라 → 불꽃 → 초록으로 넘어가서, 같은 근접이 이어져도 색이 컷을 갈라 줍니다."
+        }
+      ],
+      "timecodes": [
+        {
+          "start": "2:04",
+          "end": "2:22",
+          "note": "흰 셔츠 장면에서 한 명씩 의상으로 바뀌며 얼굴 근접으로 노래합니다. 기사가 '슬로 립'으로 만들었다고 설명한 구간이고, 기사에 실린 예시 그림 두 장과 같은 인물·의상입니다."
+        },
+        {
+          "start": "2:30",
+          "end": "2:36",
+          "note": "얼음 문 앞의 한 사람 둘레에 멤버 얼굴 창이 차례로 열린 뒤, 2:33 검은 바탕에 반짝임만 둔 두 사람 컷이 들어가고 2:35 일곱 명 무대로 넘어갑니다. 곡 길이가 바뀐 뒤 새로 넣었다는 투샷이 이 2:33 컷입니다(기사 비교 그림과 대조)."
+        }
+      ],
+      "maker_said": [
+        {
+          "text": "보통 편집은 제작 후반에 합류하지만 이번에는 최초 구상 단계부터 참여해 연출에도 조언했다. 어디까지가 '편집'의 영역인지 꽤 고민했다.",
+          "who": "梅脇かおり 편집 (CGWORLD 요약)"
+        },
+        {
+          "text": "'지금까지 없던 MV'라는 주문이었고 영상의 맛도 아이돌답지 않았다. 그래서 컷 배치는 '후렴(사비)에서 고조시킨다', '멜로디가 바뀌는 곳에서 장면을 바꾼다' 같은 정석을 일부러 택했다. 음악을 타는 기분 좋은 영상을 목표로 했다.",
+          "who": "梅脇かおり (CGWORLD 요약)"
+        },
+        {
+          "text": "글 콘티로 V콘티(영상 콘티)를 만들고 그림 콘티를 넣은 판으로 갈았다. 댄스 모션 캡처 뒤에는 수록 영상만 이은 가편집을 만들고, 그림 콘티보다 움직임이 복잡한 곳은 화면 왼쪽 위에 댄스 영상을 넣어 실제 움직임으로 컷 길이를 정했다. 길이가 정해지면 제작팀이 올리는 애니매틱스(움직임과 컷 길이를 확인하는 임시 영상)로 계속 바꿔 끼웠다. 이어 붙여 봐야 아는 것이 많아서 되도록 빨리 바꿨고, 완성 음원이 들어온 뒤 다시 편집했다.",
+          "who": "梅脇かおり·기사 본문 (CGWORLD 요약)"
+        },
+        {
+          "text": "작업 도중 마지막 후렴(라스트 사비) 앞에 브레이크가 추가돼 곡 길이가 바뀌었다. 가장 고조되는 컷을 마지막 후렴에 맞춰 두었는데 그림만 먼저 올라가게 됐다. 실사라면 여분 소재로 해결하지만 애니메이션은 여분이 없다. 컷 교체와 추가를 포함한 안을 여러 개 감독에게 냈고, 검은 배경에 효과로 화려함을 더한 두 사람 컷을 새로 넣었다.",
+          "who": "梅脇かおり·半澤優樹 (CGWORLD 요약)"
+        },
+        {
+          "text": "조정이 많을 것을 예상해 컷 앞뒤에 붙이는 조정용 프레임 '쿠션 프레임'을 넉넉히 만들어 달라고 미리 요청했다. 타이밍을 맞출 때 말고도 동작의 여운을 남기거나 얼굴을 충분히 보여 줄 때 쓴다. 쿠션 안의 좋은 표정을 끝내 넣지 못하고 자른 곳도 있다.",
+          "who": "梅脇かおり (CGWORLD 요약)"
+        },
+        {
+          "text": "VFX 일을 할 때는 12프레임쯤 되는 긴 쿠션을 당연히 붙였다. 애니메이션은 한 장 늘 때마다 제작비가 늘어 늘 빠듯하게 만든다.",
+          "who": "山本健介 감독 (CGWORLD 요약)"
+        },
+        {
+          "text": "슬로 립은 주변의 움직임은 느리게, 입은 가사 타이밍에 맞추는 방식이다. 실사 MV에서는 예전부터 쓰지만 애니메이션 MV에서는 거의 보이지 않는다. 멤버마다 몇 프레임에 어떤 입 모양인지 목록을 만들어 입 부분 작화를 따로 주문했다.",
+          "who": "기사 본문 (CGWORLD 요약)"
+        },
+        {
+          "text": "편집은 주로 Premiere Pro로 했다. After Effects와 주고받기 쉬워서다. 4분이 안 되는 영상 전체에 걸쳐 음악에 맞춰 타이밍을 만지고, 컷 길이를 자르고, 프레임을 솎아 움직임의 박자를 맞췄다.",
+          "who": "梅脇かおり (CGWORLD 요약)"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "애니메이션·모션 컷을 주문할 때 앞뒤로 여유 프레임(쿠션)을 붙여 달라고 미리 말해 두세요. 곡 길이나 컷 순서가 바뀌어도 편집에서 버틸 자리가 생기고, 동작 끝의 여운이나 표정을 더 보여 줄 수도 있습니다.",
+        "V콘티는 글 → 그림 → 레퍼런스 영상 → 애니매틱스 → 완성 컷 순서로 같은 타임라인 위에서 계속 갈아 끼우세요. 이어 붙여 봐야 의도와 다른 컷이 빨리 보입니다. 완성 음원이 들어오면 후렴 시작과 강조 컷 자리를 한 번 더 맞춥니다.",
+        "립싱크를 보여 줄 컷이 모자라다면 '슬로 립'을 계획해 보세요. 배경·머리카락·입자는 느리게 돌리고 입만 노래 타이밍에 맞추는 방식이라, 입 모양은 가사에 맞춰 따로 준비해야 합니다. 몇 프레임에 어떤 입인지 목록을 먼저 만들어 두면 작화를 맡기기 쉽습니다."
+      ],
+      "sources": [
+        {
+          "label": "CGWORLD 연재 6회 원문 (일본어)",
+          "url": "https://cgworld.jp/regular/202006-idolish7-vol6.html",
+          "type": "취재"
+        },
+        {
+          "label": "공식 MV (YouTube)",
+          "url": "https://www.youtube.com/watch?v=9JrUNy7qv2o",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "CGWORLD 연재 6회 본문 2쪽 전체를 읽고 기사 속 비교 그림 3장·슬로 립 예시 그림 2장을 직접 봄(내려받지 않음)",
+          "공개일·제작사: 공식 MV 설명란",
+          "2:04–2:22, 2:29–2:47: 소리를 끄고 재생해 장면 확인",
+          "옷차림·색 구분: 2초 간격 정지 화면 119장"
+        ],
+        "not": [
+          "연재 1~5회와 7회는 읽지 않았습니다",
+          "소리를 끄고 봐서 브레이크가 정확히 어디서 시작하는지, 입 모양이 가사와 맞는지는 확인하지 못했습니다",
+          "영상 끝 크레딧은 읽지 못했습니다. 半澤優樹·池谷茉衣子의 읽는 법도 확인하지 못했습니다"
+        ]
+      }
+    },
+    {
       "id": "press-play",
       "kind": "article",
       "accent": "#ff3b5f",
@@ -1234,15 +1571,186 @@
     },
     {
       "id": "l-yorushika-haru",
-      "kind": "link",
+      "kind": "article",
+      "accent": "#ff9f5a",
       "issue": "2026-11-27",
+      "written": "2026-12-04",
       "section": "note",
-      "topics": [],
+      "topics": [
+        "color",
+        "layout",
+        "process"
+      ],
       "title": "晴る",
       "title_ko": "개다 · 하늘이 갠다는 뜻",
-      "maker": "요루시카",
-      "url": "https://en.cgworld.jp/articles/yorushikas-haru-music-video/",
-      "note": ""
+      "deck": "배경에도 선을 그어 3D 인물과 한 공간으로",
+      "maker": "MORIE Inc. × CGWORLD",
+      "thumb": "yt:CkvWJNt77mU:maxresdefault",
+      "work": {
+        "format": "제작 취재 기사",
+        "released": "2026-11-24",
+        "url": "https://en.cgworld.jp/articles/yorushikas-haru-music-video/",
+        "youtube": "CkvWJNt77mU",
+        "lang": "영어 기사"
+      },
+      "credits": [
+        {
+          "role": "음악",
+          "name": "요루시카 (작사·작곡·편곡 n-buna, 보컬 suis)"
+        },
+        {
+          "role": "제작",
+          "name": "MORIE Inc."
+        },
+        {
+          "role": "감독",
+          "name": "森江康太 (모리에 고타)"
+        },
+        {
+          "role": "CG 디렉터",
+          "name": "Takahiro Shibano"
+        },
+        {
+          "role": "아트 디렉터",
+          "name": "Shuya Uchiyama"
+        },
+        {
+          "role": "캐릭터 디자인",
+          "name": "Takasemaru"
+        },
+        {
+          "role": "리깅",
+          "name": "Masato Tajima"
+        },
+        {
+          "role": "모델링",
+          "name": "Naoto Tomita · Marie Shirai · Kaito Araki"
+        },
+        {
+          "role": "캐릭터 애니메이터",
+          "name": "Ryo Nihara · Shuya Sugawara · Kento Sakai · Ayuko Kitaoka · Seiko Tamagawa · Rin Asahina"
+        },
+        {
+          "role": "온라인 편집",
+          "name": "Masaki Mizuno (khaki)"
+        },
+        {
+          "role": "기사",
+          "name": "CGWORLD vol.310 (2024년 6월호) 영어판 · 글 Hideki Watanabe"
+        }
+      ],
+      "credit_check": "2026-12-04 공식 MV 설명란의 MV Credit과 CGWORLD 영어판 기사 크레딧을 대조했습니다. 둘은 같습니다. 기사 본문에만 나오는 'Animation Director Ryo Tanbara'는 크레딧에 없는 이름이라 싣지 않았습니다.",
+      "lead": "요루시카 「晴る(개다)」 MV를 만든 MORIE Inc.를 CGWORLD가 취재한 기사입니다. 2024년 6월호에 실렸고 영어판이 2026-11-24에 올라왔습니다. 감독 森江康太(모리에 고타)는 손그림 배경 위에서 3D 인물이 떠 보이는 문제를 배경에도 윤곽선을 넣는 방식으로 풀었다고 말합니다. 큰 동작 없이 감정을 전하는 '間(마, 동작 사이의 간격)'의 연기도 함께 다룹니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:CkvWJNt77mU:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "맑은 하늘 아래 풀밭 길에서 아이를 안은 아버지의 뒷모습과 왼쪽의 나무 한 그루"
+        },
+        {
+          "id": "F2",
+          "src": "yt:CkvWJNt77mU:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "노을빛 속에서 소년이 나무 우편함 문에 손을 대고 위를 올려다보는 장면"
+        },
+        {
+          "id": "F3",
+          "src": "yt:CkvWJNt77mU:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "비 내리는 돌벽 앞에서 모자를 쓴 아버지가 고개를 숙인 회청색 장면"
+        },
+        {
+          "id": "F4",
+          "src": "yt:CkvWJNt77mU:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "붉은빛이 드는 나무 기둥 옆에서 몸을 숙인 소년의 근접"
+        }
+      ],
+      "points": [
+        {
+          "title": "선이 있는 소품, 선이 없는 먼 배경",
+          "frame": "F2",
+          "body": "소년이 손을 댄 나무 우편함 모서리에 인물 윤곽과 비슷한 어두운 선이 있습니다. 뒤쪽 나뭇가지와 하늘은 선 없이 흐리게 칠해져 있습니다. 가까운 소품까지 선으로 묶어 두어 소년과 우편함이 같은 층에 있는 것처럼 읽힙니다."
+        },
+        {
+          "title": "노을과 비, 맑은 들판을 오가는 색",
+          "frame": "F3",
+          "body": "2초 간격 정지 화면으로 전체를 훑으면 0:12–1:34는 노을 주황, 1:36–3:02는 대부분 비 오는 회청색입니다. 3:04부터는 맑은 들판과 비 오는 장면이 몇 초 단위로 번갈아 붙습니다. F3의 아버지는 얼굴 피부까지 회청색으로 눌려 있고, F4의 소년은 옷과 얼굴이 같은 붉은빛을 받습니다. 인물 색을 장면의 빛 쪽으로 크게 끌어당긴 화면입니다."
+        }
+      ],
+      "timecodes": [
+        {
+          "start": "3:02",
+          "end": "3:36",
+          "note": "비 맞는 아버지 얼굴과 맑은 길·들판 컷이 짧게 번갈아 붙습니다. 3:13 잎마다 윤곽선이 있는 앞쪽 나뭇가지, 3:19 아이를 안아 올린 아버지가 바다 쪽 들판을 내려다보는 넓은 컷이 나오고, 3:27–3:30 어두운 비 속 모자와 벽이 한 번 더 끼어든 뒤 3:32 넓은 들판과 세로 제목 '晴る(개다)'로 갑니다."
+        }
+      ],
+      "maker_said": [
+        {
+          "text": "보통 애니메이션은 손그림 배경 위에 손그림 인물을 얹어서 인물에만 선이 있다. 그러면 3D 인물이 배경 위에 떠 보인다. 그래서 3D로 장면을 짤 때 인물과 배경 모두에 선을 넣고, 2D 배경 그림도 평평한 뒷그림으로 두지 않고 선까지 포함해 하나의 공간으로 묶었다.",
+          "who": "森江康太 감독 (CGWORLD 요약)"
+        },
+        {
+          "text": "80년대 일본 시티팝 일러스트(스즈키 에이진·나가이 히로시·와타세 세이조)처럼 화면 전체가 한 덩어리로 맞는 균형을 CG로 재현하려 했다. CG는 카메라를 공간 안에서 움직일 수 있고, 배경에 선을 넣으니 인물이 공간 안으로 자연스럽게 들어왔다. 피사계 심도 흐림 같은 실사 카메라 기법도 썼다.",
+          "who": "森江康太 감독 (CGWORLD 요약)"
+        },
+        {
+          "text": "카메라가 계속 움직여 평평한 배경 그림만으로는 안 됐다. 2D 배경을 3D 형태에 투영하고(카메라 매핑) 3D 모델을 더한 뒤 손으로 리터치했다. 컷마다 시험 합성을 만들어 정보가 넘치거나 비는 곳을 맞췄다.",
+          "who": "Takahiro Shibano CG 디렉터 (CGWORLD 요약)"
+        },
+        {
+          "text": "줄거리가 정해진 뒤 주요 조명 상황과 장면마다 아트보드를 만들어 배경팀과 인물 룩 개발이 함께 썼다. 맑은 장면은 빛과 그림자 경계에 선명한 강조색을 넣고, 노을 장면은 어두운 톤으로 아름다움 밑에 거친 느낌을 깔았다.",
+          "who": "Shuya Uchiyama 아트 디렉터·기사 캡션 (CGWORLD 요약)"
+        },
+        {
+          "text": "인물의 최종 룩은 감독이 시험 렌더를 Photoshop에서 직접 리터치해 조명과 선을 정했다. 팀은 그 룩을 기준으로 모델과 텍스처를 다듬었다.",
+          "who": "기사 본문 (CGWORLD 요약)"
+        },
+        {
+          "text": "CG 애니메이션은 보통 움직임을 더해 완성도를 올리지만 이번에는 반대로 꼭 필요한 것만 남겼다. 비를 올려다보는 소년 컷은 거의 멈춰 있고 눈의 방향, 눈꺼풀의 작은 떨림, 숨만 움직인다.",
+          "who": "애니메이션 팀 (기사 본문 표기 'Animation Director Ryo Tanbara', CGWORLD 요약)"
+        },
+        {
+          "text": "종달새는 날갯짓이 기계처럼 반복돼 보이지 않도록 500프레임 분량의 움직임 라이브러리를 키프레임으로 만들었다. 처음 계획은 100프레임이었다. 여러 마리가 나오는 긴 컷에서는 시작 시점을 어긋나게 해 따로 나는 새처럼 보이게 했다.",
+          "who": "Shuya Sugawara 캐릭터 애니메이터·기사 캡션 (CGWORLD 요약)"
+        },
+        {
+          "text": "일정이 빠듯해 사내 스크립트 세 가지(모델 점검·룩 개발·렌더)에 기댔다. 룩 개발 도구로 손그림풍 'Pencil' 윤곽선의 굵기를 여러 캐릭터 에셋에 한꺼번에 조정했다.",
+          "who": "기사 본문·캡션 (CGWORLD 요약)"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "그림 배경 위에 3D나 다른 소스의 인물을 얹을 때, 인물에만 있는 선을 배경의 가까운 모서리(소품·건물·앞쪽 나뭇가지)에도 조금 그어 보세요. AE에서는 선을 배경과 다른 레이어로 두면 컷마다 양을 조절할 수 있습니다.",
+        "장면을 만들기 전에 조명 상황(노을·비·맑음)마다 색 기준 그림을 한 장씩 정해 두세요. 인물은 짧은 시험 렌더 위에 원하는 선과 빛을 먼저 그려 보고, 그 그림을 보정 기준으로 삼으면 컷 사이 색이 덜 흔들립니다.",
+        "조용히 감정을 드러내는 컷에서는 눈의 방향과 숨처럼 작은 움직임만 남긴 버전도 만들어 비교해 보세요."
+      ],
+      "sources": [
+        {
+          "label": "CGWORLD 영어판 원문",
+          "url": "https://en.cgworld.jp/articles/yorushikas-haru-music-video/",
+          "type": "취재"
+        },
+        {
+          "label": "공식 MV (YouTube)",
+          "url": "https://www.youtube.com/watch?v=CkvWJNt77mU",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "기사 본문·캡션 전체를 읽고 크레딧을 공식 설명란과 대조(같음)",
+          "3:02–3:38: 소리를 끄고 재생해 장면 확인",
+          "색 구분: 2초 간격 정지 화면 140장"
+        ],
+        "not": [
+          "기사는 이 곡을 'Frieren second season' 오프닝이라 쓰지만 공식 설명란은 '第2クール(2쿨)' 오프닝입니다. 이 글은 공식 표기를 따랐습니다",
+          "기사 본문의 'Animation Director Ryo Tanbara'와 크레딧의 'Character Animator Ryo Nihara'가 같은 사람인지 확인하지 못했습니다",
+          "기사가 가장 어려웠다고 한 '언덕을 오르는 컷'이 영상 어디인지 확인하지 못했습니다",
+          "기사 속 아트보드·콘티 그림은 내려받지 않았습니다"
+        ]
+      }
     },
     {
       "id": "l-peanutskun-pq",
@@ -1258,15 +1766,194 @@
     },
     {
       "id": "l-kda-firestarter",
-      "kind": "link",
+      "kind": "article",
+      "accent": "#ff7a45",
       "issue": "2026-11-13",
+      "written": "2026-12-04",
       "section": "mv",
-      "topics": [],
+      "topics": [
+        "color",
+        "layout",
+        "composition"
+      ],
       "title": "FIRESTARTER",
       "title_ko": "",
-      "maker": "K/DA",
-      "url": "https://www.youtube.com/watch?v=Mmw-PpWhKFg",
-      "note": ""
+      "deck": "조명이 무대 장치가 되는 런웨이 MV",
+      "maker": "K/DA (Riot Games × Fortiche)",
+      "thumb": "yt:Mmw-PpWhKFg:maxres1",
+      "work": {
+        "format": "게임 IP 애니메이션 MV",
+        "released": "2026-10-19",
+        "length": "3:27",
+        "url": "https://www.youtube.com/watch?v=Mmw-PpWhKFg",
+        "youtube": "Mmw-PpWhKFg",
+        "lang": "프랑스어 메이킹 인터뷰"
+      },
+      "credits": [
+        {
+          "role": "영상 제작",
+          "name": "Fortiche (Riot Games와 협업)"
+        },
+        {
+          "role": "크리에이티브 디렉터",
+          "name": "Marietta Ren (Fortiche)"
+        },
+        {
+          "role": "스토리보드",
+          "name": "Benjamin Warnitz · Joséphine Meis"
+        },
+        {
+          "role": "애니메이션 슈퍼바이저",
+          "name": "Rémy Terreaux"
+        },
+        {
+          "role": "리드 애니메이터",
+          "name": "Martial André"
+        },
+        {
+          "role": "FX 슈퍼바이저",
+          "name": "Adam Bachiri · Aurélien Ressencourt"
+        },
+        {
+          "role": "안무",
+          "name": "Sean Bankhead · Martine Mbock"
+        },
+        {
+          "role": "K-pop 컨설턴트",
+          "name": "Adrien Veschambre"
+        },
+        {
+          "role": "보컬",
+          "name": "MIYEON · SOYEON (i-dle), Sophie Powers, Mimi Webb"
+        }
+      ],
+      "credit_check": "2026-12-04 공식 MV 설명란(Fortiche 협업·안무 Sean Bankhead·보컬), Fortiche 공식 포트폴리오 페이지, Fortiche 공식 채널 메이킹 영상 네 편의 설명란과 대조했습니다. 제작진 개인 이름과 직함은 메이킹 영상 설명란에서만 확인했습니다.",
+      "lead": "League of Legends의 가상 그룹 K/DA가 오랜만에 낸 신곡 MV로, Riot Games와 Fortiche가 함께 만들었습니다. Fortiche는 메이킹 인터뷰에서 무대를 패션쇼 런웨이 하나로 단순하게 두고, 조명으로 인물이 드러나는 범위와 화면 구성을 바꿨다고 말합니다. 네 멤버가 차례로 스포트라이트를 받고 색은 불꽃 주황에서 분홍·보라로 옮겨 갑니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:Mmw-PpWhKFg:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "붉은 조명을 받은 네 멤버의 얼굴과 OFFICIAL MUSIC VIDEO, FIRESTARTER 세리프 제목"
+        },
+        {
+          "id": "F2",
+          "src": "yt:Mmw-PpWhKFg:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "위아래 검은 띠 안, 어두운 배경에서 따뜻한 빛을 받은 붉은 머리 멤버의 근접과 둥글게 흐려진 뒤쪽 불빛"
+        },
+        {
+          "id": "F3",
+          "src": "yt:Mmw-PpWhKFg:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "보라·분홍 연기 속에 선 금발 멤버"
+        },
+        {
+          "id": "F4",
+          "src": "yt:Mmw-PpWhKFg:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "보랏빛 조명 속 붉은 머리 멤버와 손끝의 반짝임"
+        }
+      ],
+      "points": [
+        {
+          "title": "빛이 닿는 곳만 무대",
+          "frame": "F2",
+          "body": "배경은 거의 검고 빛은 얼굴과 옷깃에만 닿습니다. 뒤의 불빛은 크게 흐려 둥근 점으로만 남았습니다. 0:28 무렵 원형 스포트라이트 장면에서도 한 사람만 밝히고 나머지 셋은 실루엣으로 둡니다. 빛의 모양이 컷의 주인을 정합니다."
+        },
+        {
+          "title": "솔로가 바뀌면 색이 넘어간다",
+          "frame": "F3",
+          "body": "F3은 보라·분홍 연기 안에 금발 멤버를 세운 장면입니다. 2초 간격 정지 화면으로 전체를 보면 0:58–1:30은 불꽃 주황이고 1:32 무렵 분홍이 터집니다. 1:42 금발 멤버의 솔로가 시작되며 보라로, 1:56 보드 장면부터 붉은 분홍으로 넘어갑니다. 위아래 검은 띠를 둔 넓은 화면이 끝까지 유지돼 색 변화가 더 크게 읽힙니다."
+        }
+      ],
+      "timecodes": [
+        {
+          "start": "0:24",
+          "end": "0:36",
+          "note": "런웨이 바닥 높이에서 구두를 올려다보던 카메라가 어두운 앞쪽을 스치고 지나가면, 원형 스포트라이트 안에서 붉은 챙 모자 멤버 한 사람만 밝고 나머지 셋은 실루엣입니다. 0:35 무렵 검은 머리 멤버가 앞으로 걸어 나오며 주인공이 바뀝니다."
+        },
+        {
+          "start": "1:42",
+          "end": "1:57",
+          "note": "금발 멤버의 솔로입니다. 1:44 무렵 몸은 노랑·주황, 주변은 보라로 바뀌어 열화상 카메라로 본 듯한 색이 됩니다. 1:56에는 다른 멤버가 분홍 불꽃 자국을 끌며 보드를 타고 지나갑니다."
+        }
+      ],
+      "maker_said": [
+        {
+          "text": "세트는 단순하게, 런웨이 하나로 정했다. 멤버가 걷고, 조명이 이미지를 조각하고 배경과 구도를 만든다.",
+          "who": "Fortiche 메이킹 「From Concept to Showcase」 (프랑스어 자동 자막 요약)"
+        },
+        {
+          "text": "그룹 전체의 정체성을 잡으면서 멤버마다 자기 스포트라이트 순간을 줬다. 악보처럼 좋은 순간을 골라 어떤 때는 춤에, 어떤 때는 표정 연기에 초점을 둔다.",
+          "who": "Fortiche 메이킹 「From Concept to Showcase」 (프랑스어 자동 자막 요약)"
+        },
+        {
+          "text": "Kai'Sa 구간은 몸이 타오르는 듯, 열화상 카메라로 보는 듯하게 만들고 싶었다. 전문 안무가가 댄서와 찍어 준 레퍼런스를 바탕으로 포즈를 그렸다. Akali의 스케이트보드는 '움직이지 않고 나아가며 포즈를 잡는다'는 농담에서 시작해 그대로 남았다.",
+          "who": "Fortiche 메이킹 「From Concept to Showcase」 (프랑스어 자동 자막 요약)"
+        },
+        {
+          "text": "원 테이크(plan-séquence)를 시도했다. 이미지의 주인은 멤버들이라 카메라는 따라가고 곁에 있을 뿐이다. 클립 전체를 악보처럼 보고 인물·특수효과·조명을 모두 음악에 맞췄다.",
+          "who": "Fortiche 메이킹 「From Concept to Showcase」 (프랑스어 자동 자막 요약)"
+        },
+        {
+          "text": "멤버마다 걷는 방식을 다르게 했고, 옷은 성격에 맞춰 조각처럼 디자인해 실루엣이 분명하게 읽히게 했다. 마지막 부분에는 K-pop 콘서트의 경기장 같은 분위기를 담았다.",
+          "who": "Fortiche 메이킹 「They are back」 (프랑스어 자동 자막 요약)"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "배경을 그리기 전에 어두운 단색 무대 위에서 조명 모양(원형 스포트·빛기둥)만으로 컷을 나눠 보세요. 한 사람만 밝히고 나머지를 실루엣으로 두면 그 컷의 주인이 바로 정해집니다.",
+        "솔로 구간마다 중심색을 정하고 멤버가 바뀌는 자리에서 색도 바꿔 보세요. 카메라가 끊기지 않고 이어져도 구간이 바뀐 것이 보입니다. 같은 솔로 안에서도 강조할 순간에는 다른 색을 섞을 수 있습니다.",
+        "어두운 전경이 화면을 거의 덮는 순간은 컷을 숨겨 잇기 좋은 자리입니다. AE에서 검은 전경 레이어가 화면을 덮는 프레임에 다음 컷을 붙여 보세요."
+      ],
+      "sources": [
+        {
+          "label": "공식 MV (YouTube)",
+          "url": "https://www.youtube.com/watch?v=Mmw-PpWhKFg",
+          "type": "공식"
+        },
+        {
+          "label": "Fortiche 포트폴리오 (영어)",
+          "url": "https://forticheprod.com/portfolio/k-da-firestarter/",
+          "type": "공식"
+        },
+        {
+          "label": "Fortiche 메이킹 「From Concept to Showcase」 (프랑스어)",
+          "url": "https://www.youtube.com/watch?v=0VVpF3Ctmm8",
+          "type": "인터뷰"
+        },
+        {
+          "label": "Fortiche 메이킹 「They are back」 (프랑스어)",
+          "url": "https://www.youtube.com/watch?v=27fq6GQLL8c",
+          "type": "인터뷰"
+        },
+        {
+          "label": "Fortiche 메이킹 「Icons in motion」 (설명란 크레딧)",
+          "url": "https://www.youtube.com/watch?v=TwFFoTXxsI8",
+          "type": "공식"
+        },
+        {
+          "label": "Fortiche 메이킹 「Clip That Starts The Fire」 (설명란 크레딧)",
+          "url": "https://www.youtube.com/watch?v=dSAueGomdvM",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "공개일·길이·제작 협업·안무·보컬: 공식 설명란",
+          "제작진 이름·직함: Fortiche 메이킹 영상 네 편의 설명란",
+          "메이킹 두 편의 프랑스어 자동 자막 전체를 읽고 요약",
+          "0:24–0:36, 1:41–2:00: 소리를 끄고 재생해 장면 확인",
+          "색 흐름: 2초 간격 정지 화면 105장"
+        ],
+        "not": [
+          "자동 자막이라 발언자가 누구인지 구분하지 못했습니다(출연: Marietta Ren·Benjamin Warnitz·Joséphine Meis, 「They are back」은 Marietta Ren·Adrien Veschambre)",
+          "안무·FX 메이킹 두 편(「Icons in motion」「Clip That Starts The Fire」)은 자막이 없어 설명란만 읽었습니다",
+          "제작진이 말한 원 테이크가 영상 전체에서 끊김 없이 이어지는지는 확인하지 못했습니다. 0:24–0:36은 끊김 없이 이어져 보였습니다",
+          "멤버 이름은 제작진이 직접 말한 Kai'Sa·Akali 구간에만 썼습니다. 길이는 유튜브 표시 3:27, Fortiche 페이지 3'26입니다"
+        ]
+      }
     },
     {
       "id": "l-lasengle-2",
@@ -1342,15 +2029,180 @@
     },
     {
       "id": "l-ghoststride",
-      "kind": "link",
+      "kind": "article",
+      "accent": "#b6ff3b",
       "issue": "2026-10-23",
+      "written": "2026-12-04",
       "section": "note",
-      "topics": [],
+      "topics": [
+        "texture",
+        "process",
+        "color"
+      ],
       "title": "Ghost Stride",
       "title_ko": "",
-      "maker": "dardostudios (ArtStation)",
-      "url": "https://dardostudios.artstation.com/projects/XaJroL",
-      "note": ""
+      "deck": "언리얼 작업과 합성을 나눠 만든 양식화 단편",
+      "maker": "Dardo Studios",
+      "thumb": "yt:II1cuT6eZjc:maxres1",
+      "work": {
+        "format": "제작사 기술 공개 자료",
+        "released": "2026-10-13",
+        "length": "2:30",
+        "url": "https://dardostudios.artstation.com/projects/XaJroL",
+        "youtube": "II1cuT6eZjc",
+        "lang": "영어 자료"
+      },
+      "credits": [
+        {
+          "role": "크리에이티브 디렉션",
+          "name": "Daniel Orive"
+        },
+        {
+          "role": "아트 디렉션",
+          "name": "Daniel Orive · Ed Laag"
+        },
+        {
+          "role": "콘셉트·스토리보드",
+          "name": "Ayran Oberto · Daniel Orive · Ed Laag · Marcos Eduardo"
+        },
+        {
+          "role": "캐릭터 아트",
+          "name": "Elina Karimova · Paulina Perez"
+        },
+        {
+          "role": "환경 아트",
+          "name": "Claire Vaury · Sacha Veyrier · Thomas De Lacroix"
+        },
+        {
+          "role": "애니메이션",
+          "name": "Jesse Baumgartner"
+        },
+        {
+          "role": "테크니컬 아트",
+          "name": "Andrew Miller · Dean Boadana-Krone · Thomas De Lacroix"
+        },
+        {
+          "role": "2D FX",
+          "name": "Alessandro de Oliveira · Daria Verzilina · Marcos Vinicio"
+        },
+        {
+          "role": "라이팅",
+          "name": "Chad Greene"
+        },
+        {
+          "role": "합성·VFX·편집",
+          "name": "Dean Boadana-Krone"
+        },
+        {
+          "role": "사운드·음악",
+          "name": "Clovis Vilela · Fernando Pepe · Mateus Polati"
+        }
+      ],
+      "credit_check": "2026-12-04 공식 단편의 유튜브 설명란 크레딧을 옮기고 ArtStation 글의 크레딧과 대조했습니다. ArtStation은 Chad Greene을 Tech Artist로, Thomas De Lacroix를 'Thomas Delacroix'로 적습니다. 이 글은 유튜브 설명란을 따랐습니다.",
+      "lead": "Dardo Studios가 만든 2분 30초 단편입니다. 귀갓길의 Ghost가 자기 두려움을 무기로 쓰는 그림자에게 쫓깁니다. 제작사는 애니메이션·리깅·3D 작업을 언리얼 엔진 안에서 하고 2D FX·페인트오버·컴포지팅으로 양식화된 룩을 마감했다고 밝힙니다. ArtStation 자료는 무엇을 엔진에서 끝내고 무엇을 합성으로 넘겼는지를 짧게 정리합니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:II1cuT6eZjc:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "붓 획 같은 흰 GHOST STRIDE 글자와 파란 후드·초록 고글 인물, 왼쪽 아래 Dardo 로고"
+        },
+        {
+          "id": "F2",
+          "src": "yt:II1cuT6eZjc:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "검은 얼굴에 초록 고글만 빛나는 후드 인물의 근접, 모자와 후드 가장자리의 분홍·초록 색 테두리"
+        },
+        {
+          "id": "F3",
+          "src": "yt:II1cuT6eZjc:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "초록 조명 복도에서 몸을 낮춘 후드 인물과 움직임 번짐"
+        },
+        {
+          "id": "F4",
+          "src": "yt:II1cuT6eZjc:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "푸른 후드 인물이 장갑 낀 손을 내민 근접, 붉은 가면 장비와 붉은 색 테두리"
+        }
+      ],
+      "points": [
+        {
+          "title": "얼굴 대신 고글, 실루엣에는 색 테두리",
+          "frame": "F2",
+          "body": "얼굴 안쪽은 거의 검정으로 비워 두고 빛나는 초록 고글 두 점만 남겼습니다. 모자 챙과 후드 가장자리에는 분홍·초록 색 테두리가 가늘게 붙어 검은 형태가 어두운 배경에서 떨어집니다. ArtStation 자료에 'Character Rim Light Shader'라는 항목이 따로 있습니다."
+        },
+        {
+          "title": "초록에서 붉은빛, 청보라로",
+          "frame": "F4",
+          "body": "F4에서는 푸른 후드 가장자리와 가면 장비에 붉은빛이 걸립니다. 2초 간격 정지 화면으로 전체를 보면 0:16–1:22는 초록·청록, 1:24–1:46은 붉은빛, 1:48–1:58은 청보라입니다. 조명 색이 바뀌는 자리마다 추격의 단계도 나뉘어 보입니다."
+        }
+      ],
+      "timecodes": [
+        {
+          "start": "0:09",
+          "end": "0:13",
+          "note": "초록 불빛 계단과 붉은 세로 간판이 있는 골목에 흰 붓 획이 날아들어 GHOST STRIDE 글자로 모입니다. 글자 가장자리에는 색이 살짝 어긋나 있습니다."
+        },
+        {
+          "start": "1:23",
+          "end": "1:27",
+          "note": "인물 얼굴과 손에 붉은빛이 들어오고, 이어지는 계단 공간 전체가 붉게 바뀝니다."
+        },
+        {
+          "start": "1:57",
+          "end": "2:04",
+          "note": "그림자 괴물이 달 앞을 지나간 뒤 젖은 밤거리 컷에서 흑백 잉크 덩어리가 화면을 덮고, 소용돌이를 거쳐 Dardo 로고 모양으로 모입니다."
+        }
+      ],
+      "maker_said": [
+        {
+          "text": "Control Rig(언리얼의 리깅 도구)에 크게 기대 캐릭터 디자인·환경·샷이 바뀔 때마다 언리얼 안에서 바로 고쳤다. 최종 캐릭터 아트가 끝나는 대로 리그 부품을 더하거나 뺐고, 그래서 캐릭터 아티스트가 텍스처를 마무리하는 동안 애니메이션을 시작할 수 있었다. 제작이 유동적이어서 유연성을 가장 중요하게 봤다.",
+          "who": "Dardo Studios (ArtStation 요약)"
+        },
+        {
+          "text": "건물은 PCG(규칙에 따라 자동으로 배치·생성하는 기능)로 만들어 크기를 조절하고 에어컨 실외기·빨래 같은 디테일을 무작위로 붙였다. 도시는 다양하게 보이면서도 최종 룩은 통제할 수 있었고 수작업이 줄었다.",
+          "who": "Dardo Studios (ArtStation 요약)"
+        },
+        {
+          "text": "비와 물튀김 같은 효과를 Niagara(언리얼의 효과 도구)와 커스텀 셰이더로 양식화해 영화의 그래픽 스타일에 맞췄다. 셰이더와 포스트 프로세스로 엔진 안에서 룩을 얼마나 낼 수 있는지 실험해, 엔진에서 할 일과 컴포지팅에서 할 일의 균형을 찾았다.",
+          "who": "Dardo Studios (ArtStation 요약)"
+        },
+        {
+          "text": "주로 언리얼 엔진으로 만들었다. 애니메이션·리깅·3D 작업은 엔진 안에서 하고, 2D FX·페인트오버·컴포지팅으로 최종 양식화 룩을 만들었다.",
+          "who": "Dardo Studios (유튜브 설명란 요약)"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "양식화 룩을 만들 때 비·빛번짐 같은 효과를 원본 렌더 단계와 합성 단계에서 각각 짧은 시험 컷으로 만들어 보고, 고치기 편한 쪽을 고르세요. 정한 분담은 '앞단에서 끝낼 것'과 '합성에서 얹을 것'으로 표에 적어 둡니다.",
+        "배경을 반복 소품(실외기·빨래·간판)으로 채울 때는 변형 몇 가지를 먼저 만들어 무작위로 배치하고, 최종 화면에서 눈에 걸리는 것만 손으로 고치세요.",
+        "얼굴을 그리지 않는 인물이라면 빛나는 점(고글·눈) 하나를 시선의 기준으로 정하고, 가장자리에 색 테두리를 붙여 어두운 배경에서 실루엣을 떼어 보세요."
+      ],
+      "sources": [
+        {
+          "label": "Dardo Studios ArtStation (영어)",
+          "url": "https://dardostudios.artstation.com/projects/XaJroL",
+          "type": "공식"
+        },
+        {
+          "label": "공식 단편 (YouTube)",
+          "url": "https://www.youtube.com/watch?v=II1cuT6eZjc",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "제작 방식: ArtStation 글 전문과 유튜브 설명란 대조",
+          "크레딧: 유튜브 설명란, ArtStation 크레딧과 대조",
+          "0:09–0:13, 1:23–1:27, 1:57–2:04: 소리를 끄고 재생해 장면 확인",
+          "색 구분: 2초 간격 정지 화면 76장"
+        ],
+        "not": [
+          "ArtStation에 실린 브레이크다운 영상(Tech Art Breakdown, Character Rigging and Posing, Character Rim Light Shader)은 재생하지 않았습니다",
+          "ArtStation 글의 게시일은 확인하지 못했습니다. work.released는 단편 공개일입니다"
+        ]
+      }
     },
     {
       "id": "l-spirited-away",
