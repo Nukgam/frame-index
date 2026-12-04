@@ -1,0 +1,1209 @@
+{
+  "site": {
+    "name": "FRAME INDEX",
+    "tagline": "주간 MV 상영관 · 게임 PV 제작 노트",
+    "strap": "WEEKLY MOTION JOURNAL",
+    "updated": "2026-12-04"
+  },
+  "topics": [
+    {
+      "id": "type",
+      "name": "타이포그래피",
+      "hint": "가사·자막·제목 글자를 어떻게 놓고 움직이나",
+      "en": "TYPOGRAPHY"
+    },
+    {
+      "id": "composition",
+      "name": "구도",
+      "hint": "크롭·분할·크기 차이로 화면을 짜는 법",
+      "en": "COMPOSITION"
+    },
+    {
+      "id": "color",
+      "name": "색과 빛",
+      "hint": "색 기준·명도·보정",
+      "en": "COLOR & LIGHT"
+    },
+    {
+      "id": "layout",
+      "name": "카메라·레이아웃",
+      "hint": "카메라 위치와 화면 밖 공간",
+      "en": "CAMERA / LAYOUT"
+    },
+    {
+      "id": "texture",
+      "name": "효과·질감",
+      "hint": "색수차·입자·노이즈 같은 마감",
+      "en": "FX & TEXTURE"
+    },
+    {
+      "id": "process",
+      "name": "제작 과정",
+      "hint": "제작진이 밝힌 공정·일정·도구",
+      "en": "PROCESS"
+    }
+  ],
+  "sections": [
+    {
+      "id": "mv",
+      "name": "MV 상영관",
+      "hint": "완성 MV를 장면 단위로 본다",
+      "en": "MV THEATER"
+    },
+    {
+      "id": "note",
+      "name": "제작 노트",
+      "hint": "강연·인터뷰·제작 공개 자료를 읽는다",
+      "en": "MAKING NOTES"
+    }
+  ],
+  "issues": [
+    {
+      "id": "2026-12-04",
+      "date": "2026-12-04",
+      "cover": "press-play",
+      "note": "MV 세 편과 CGWORLD 취재 세 편. 한 장의 그림을 영상으로 늘리는 방법이 이번 호의 공통 질문입니다."
+    },
+    {
+      "id": "2026-11-27",
+      "date": "2026-11-27",
+      "note": ""
+    },
+    {
+      "id": "2026-11-13",
+      "date": "2026-11-13",
+      "note": ""
+    },
+    {
+      "id": "2026-11-06",
+      "date": "2026-11-06",
+      "note": ""
+    },
+    {
+      "id": "2026-10-30",
+      "date": "2026-10-30",
+      "note": ""
+    },
+    {
+      "id": "2026-10-23",
+      "date": "2026-10-23",
+      "note": ""
+    },
+    {
+      "id": "2026-10-16",
+      "date": "2026-10-16",
+      "note": ""
+    },
+    {
+      "id": "early",
+      "date": null,
+      "label": "초기 MV 추천 기록",
+      "note": "날짜를 매기기 전에 모아 둔 추천 목록입니다."
+    }
+  ],
+  "entries": [
+    {
+      "id": "press-play",
+      "kind": "article",
+      "accent": "#ff3b5f",
+      "issue": "2026-12-04",
+      "section": "mv",
+      "topics": [
+        "type",
+        "color"
+      ],
+      "title": "PRESS PLAY",
+      "title_ko": "",
+      "deck": "글자가 가수 앞을 지나갈 때",
+      "maker": "HONK THE HORN",
+      "thumb": "yt:64z6jJLkk7c:maxres2",
+      "work": {
+        "format": "오리지널곡 MV",
+        "released": "2026-11-30",
+        "length": "3:08",
+        "url": "https://www.youtube.com/watch?v=64z6jJLkk7c",
+        "youtube": "64z6jJLkk7c"
+      },
+      "credits": [
+        {
+          "role": "MC",
+          "name": "HONK THE HORN (MOCO · BAMBI)"
+        },
+        {
+          "role": "작사·작곡·편곡",
+          "name": "Jun Takigawa"
+        },
+        {
+          "role": "일러스트",
+          "name": "A4/えーじ"
+        },
+        {
+          "role": "영상",
+          "name": "U"
+        },
+        {
+          "role": "소속",
+          "name": "RK Music"
+        }
+      ],
+      "credit_check": "2026-12-04 공식 MV 설명란과 대조했습니다. 멤버 이름은 설명란에 걸린 두 사람의 공식 X 계정, 소속은 설명란의 RK Music 공식 굿즈 스토어 링크를 근거로 적었습니다.",
+      "lead": "일러스트 한 장과 청록색 글자가 앞뒤 자리를 바꿔 가며 화면을 짭니다. 글자는 인물 뒤에서 배경이 되기도 하고 몸 앞을 가로질러 막처럼 덮기도 합니다. 그래서 같은 그림이 컷마다 다른 무게로 읽힙니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:64z6jJLkk7c:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "두 인물이 붉은 바탕 앞에서 사과를 든 PRESS PLAY 공식 썸네일"
+        },
+        {
+          "id": "F2",
+          "src": "yt:64z6jJLkk7c:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "붉은 망점 바탕 위의 흰 머리 인물과 청록색 필기체 글자"
+        },
+        {
+          "id": "F3",
+          "src": "yt:64z6jJLkk7c:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "붉은 배경과 청록색 문자를 겹친 PRESS PLAY의 장면"
+        },
+        {
+          "id": "F4",
+          "src": "yt:64z6jJLkk7c:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "어두워진 인물 위에 붉은 타이틀을 배치한 장면"
+        }
+      ],
+      "points": [
+        {
+          "title": "색과 글자의 앞뒤",
+          "frame": "F3",
+          "body": "적색·검정 바탕에 밝은 청록색 문자를 크게 얹었습니다. 글자 일부는 인물 뒤로 들어가고 일부는 몸 앞을 지나가서 일러스트와 타이포가 한 겹의 화면으로 묶입니다. 글자 색을 청록 하나로 고정해 두었기 때문에 앞뒤가 바뀌어도 어느 것이 글자인지 헷갈리지 않습니다."
+        },
+        {
+          "title": "명도와 서체 대비",
+          "frame": "F4",
+          "body": "이번에는 인물을 어둡게 눌러 두고 붉은 타이틀을 앞세웁니다. 굵은 세리프와 길게 흐르는 장식 획을 겹쳐서 한 단어 안에서도 진한 곳과 성긴 곳이 생깁니다. 인물 레이어의 밝기만 내려도 이 컷의 주인공이 그림에서 글자로 넘어갑니다."
+        }
+      ],
+      "timecodes": [
+        {
+          "start": "0:54",
+          "end": "1:10",
+          "note": "단색 실루엣 → 인물과 가사 → 글자만 채운 화면 → 얼굴 근접. 화면 크기가 네 번 바뀝니다."
+        }
+      ],
+      "maker_said": [],
+      "maker_said_note": "영상 담당 U의 제작 코멘트나 인터뷰는 2026-12-04 기준으로 찾지 못했습니다.",
+      "takeaways": [
+        "인물 레이어의 명도를 낮춘 버전과 실루엣 버전을 하나씩 더 만들어 두세요. 같은 그림으로 가사 중심 컷과 인물 중심 컷을 나눠 쓸 수 있습니다.",
+        "글자에 쓸 색을 하나로 정하고 바탕은 다른 두 색으로 묶으면 글자가 인물 앞뒤를 오가도 읽힘이 흔들리지 않습니다."
+      ],
+      "sources": [
+        {
+          "label": "공식 MV (YouTube)",
+          "url": "https://www.youtube.com/watch?v=64z6jJLkk7c",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "크레딧·공개일·길이: 공식 설명란과 대조",
+          "F3·F4 장면 관찰: 프레임을 직접 보고 확인"
+        ],
+        "not": [
+          "0:54–1:10 구간 설명은 원래 기사(GPT 조사)의 관찰이며 이번에 재생해 다시 보지 않았습니다",
+          "원래 기사가 근거로 든 발매 페이지와 U의 포트폴리오는 이번에 다시 열어 보지 않았습니다"
+        ]
+      }
+    },
+    {
+      "id": "to-you",
+      "kind": "article",
+      "accent": "#9b6bff",
+      "issue": "2026-12-04",
+      "section": "mv",
+      "topics": [
+        "composition"
+      ],
+      "title": "TO YOU",
+      "title_ko": "",
+      "deck": "둘로 나눈 화면이 하나의 듀오가 되는 법",
+      "maker": "FAC2RS",
+      "thumb": "yt:rllVSxmXwSA:maxres1",
+      "work": {
+        "format": "오리지널곡 MV",
+        "released": "2026-11-28",
+        "length": "3:09",
+        "url": "https://www.youtube.com/watch?v=rllVSxmXwSA",
+        "youtube": "rllVSxmXwSA"
+      },
+      "credits": [
+        {
+          "role": "보컬·안무",
+          "name": "FAC2RS (Lueur Facteur · Robuste Facteur)"
+        },
+        {
+          "role": "작사·작곡·편곡",
+          "name": "corin."
+        },
+        {
+          "role": "일러스트",
+          "name": "小路さこ"
+        },
+        {
+          "role": "영상",
+          "name": "Shuuya (KΛSANE)"
+        },
+        {
+          "role": "영상 보조",
+          "name": "Tranquillo (KΛSANE)"
+        },
+        {
+          "role": "소속",
+          "name": "니지산지"
+        }
+      ],
+      "credit_check": "2026-12-04 공식 MV 설명란과 대조했습니다. 두 멤버의 로마자 표기는 설명란에 걸린 공식 X 계정 이름을 따랐습니다.",
+      "lead": "니지산지 소속 쌍둥이 유닛 FAC2RS의 신곡입니다. 설명란을 보면 같은 곡을 두 사람이 각자 부른 솔로 버전도 따로 배포됩니다. MV는 화면을 둘로 갈랐다가 한 테두리로 다시 묶는 방식으로, 따로이면서 한 쌍인 두 사람을 보여 줍니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:rllVSxmXwSA:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "두 인물과 TO YOU 제목이 들어간 공식 썸네일"
+        },
+        {
+          "id": "F2",
+          "src": "yt:rllVSxmXwSA:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "인물의 다리를 크게 전경에 배치한 TO YOU 장면"
+        },
+        {
+          "id": "F3",
+          "src": "yt:rllVSxmXwSA:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "두 인물을 나란히 나눈 TO YOU 장면"
+        },
+        {
+          "id": "F4",
+          "src": "yt:rllVSxmXwSA:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "두 인물 사이에 가사가 놓인 TO YOU 장면"
+        }
+      ],
+      "points": [
+        {
+          "title": "과감한 크롭",
+          "frame": "F2",
+          "body": "오른쪽 전경에 다리를 크게 두고 얼굴은 왼쪽 위로 밀었습니다. 인물 전체를 보여 주지 않아도 앞뒤 거리가 강하게 읽힙니다. 분홍 체인과 검은 장식이 화면 가장자리를 조여서 잘린 몸이 프레임 밖으로 새어 나가지 않습니다. 가운데 걸린 가사 '白黒(흑백)'도 두 사람의 흰 옷과 검은 옷을 가리킵니다."
+        },
+        {
+          "title": "분할과 반복",
+          "frame": "F3",
+          "body": "세로 경계로 두 사람을 나누고 비슷한 자세와 흑백 의상을 짝지어 놓았습니다. 양쪽이 보라·분홍 테두리를 함께 써서 나뉜 화면이 한 장의 그림처럼 묶입니다."
+        }
+      ],
+      "timecodes": [
+        {
+          "start": "0:56",
+          "end": "1:08",
+          "note": "인물 실루엣의 크기와 배경색이 바뀐 뒤, 얼굴 근접과 큰 기하학적 문자로 넘어갑니다."
+        },
+        {
+          "start": "2:18",
+          "end": "2:22",
+          "note": "제목을 반복해 늘어놓거나 크게 잘라 화면을 채웁니다."
+        }
+      ],
+      "maker_said": [],
+      "maker_said_note": "영상 담당 Shuuya(KΛSANE)의 제작 코멘트는 2026-12-04 기준으로 찾지 못했습니다.",
+      "takeaways": [
+        "듀오 PV라면 단독 근접 · 좌우 분할 · 두 사람 실루엣, 이 세 구도를 먼저 정해 두세요. 테두리와 강조색은 세 구도 모두에서 같게 둡니다.",
+        "인물을 자를 때는 잘린 쪽 가장자리에 장식(체인·띠)을 둘러서 시선이 화면 밖으로 빠지지 않게 막습니다."
+      ],
+      "sources": [
+        {
+          "label": "공식 MV (YouTube)",
+          "url": "https://www.youtube.com/watch?v=rllVSxmXwSA",
+          "type": "공식"
+        },
+        {
+          "label": "TO YOU 음원 링크 (니지산지 레코즈)",
+          "url": "https://nijisanjirecords.lnk.to/to_you",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "크레딧·공개일·길이·솔로 버전 배포: 공식 설명란과 대조",
+          "F2·F3 장면 관찰: 프레임을 직접 보고 확인"
+        ],
+        "not": [
+          "두 구간(0:56–1:08, 2:18–2:22) 설명은 원래 기사(GPT 조사)의 관찰이며 이번에 재생해 다시 보지 않았습니다",
+          "원래 기사가 근거로 든 운영사의 제작진 발표는 이번에 찾아보지 않았습니다"
+        ]
+      }
+    },
+    {
+      "id": "tokimeki",
+      "kind": "article",
+      "accent": "#6cc6ff",
+      "issue": "2026-12-04",
+      "section": "mv",
+      "topics": [
+        "color",
+        "type"
+      ],
+      "title": "ときめきドリップ",
+      "title_ko": "설렘 드립 · 드립은 커피를 내리는 그 드립",
+      "deck": "빛의 온도로 실내와 바깥을 잇다",
+      "maker": "悠針れい (유바리 레이)",
+      "thumb": "yt:PCs8UeFC_00:maxres1",
+      "work": {
+        "format": "오리지널곡 MV",
+        "released": "2026-11-23",
+        "length": "3:43",
+        "url": "https://www.youtube.com/watch?v=PCs8UeFC_00",
+        "youtube": "PCs8UeFC_00"
+      },
+      "credits": [
+        {
+          "role": "보컬",
+          "name": "悠針れい (유바리 레이)"
+        },
+        {
+          "role": "작사·작곡·편곡",
+          "name": "Kijibato"
+        },
+        {
+          "role": "기타·베이스",
+          "name": "Yusho Sunagawa"
+        },
+        {
+          "role": "녹음·믹스",
+          "name": "アキモトユウスケ"
+        },
+        {
+          "role": "일러스트",
+          "name": "KUIKUI💀"
+        },
+        {
+          "role": "영상",
+          "name": "あぶったさーもん"
+        },
+        {
+          "role": "로고",
+          "name": "ミナトデザイン"
+        },
+        {
+          "role": "소속",
+          "name": "개인세(個人勢) VTuber"
+        }
+      ],
+      "credit_check": "2026-12-04 공식 MV 설명란과 대조했습니다. 음원은 2026-12-06 배포 예정이라고 설명란에 적혀 있습니다.",
+      "lead": "유바리 레이는 설명란에서 자신을 찻집 'Laid-Back'의 고용 마스터라고 소개합니다. 제목의 '드립'도 커피 드립이고 화면 속 가사에는 喫茶店(찻집), レコード(레코드) 같은 단어가 나옵니다. MV는 따뜻한 실내와 푸른 바깥, 두 가지 빛을 번갈아 쓰면서 가게 안팎의 하루를 오갑니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:PCs8UeFC_00:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "하늘을 배경으로 웃는 인물과 손글씨풍 제목 로고"
+        },
+        {
+          "id": "F2",
+          "src": "yt:PCs8UeFC_00:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "옅은 청색 빛과 여백 속 인물, 왼쪽에 '喫茶店' 가사"
+        },
+        {
+          "id": "F3",
+          "src": "yt:PCs8UeFC_00:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "같은 구도에 'レコード' 가사가 들어간 장면"
+        },
+        {
+          "id": "F4",
+          "src": "yt:PCs8UeFC_00:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "야외 풍경 앞에서 몸을 기울인 인물과 '毎日に' 가사"
+        }
+      ],
+      "points": [
+        {
+          "title": "밝은 색 안의 분리",
+          "frame": "F2",
+          "body": "하늘과 피부를 같은 밝은 톤으로 묶되 보라색 머리카락이 얼굴의 경계를 남깁니다. 왼쪽 여백에는 작은 글자 'の'와 큰 단어 '喫茶店(찻집)'을 나눠 놓아서 표정을 가리지 않습니다. F3은 같은 구도에서 가사만 'レコード(레코드)'로 바뀝니다. 그림을 고정하고 단어만 갈아 끼우는 컷입니다."
+        },
+        {
+          "title": "구도와 글자 크기",
+          "frame": "F4",
+          "body": "인물의 몸이 그리는 대각선을 뒤쪽 나무와 난간의 수평선이 받쳐 줍니다. 가사는 'こなすだけの(해내기만 하는)'가 왼쪽 위, '毎日に(매일에)'가 오른쪽 아래로 흩어집니다. 왼쪽 글자는 화면 가장자리에서 잘려서 풍경이 프레임 밖까지 이어지는 느낌을 줍니다."
+        }
+      ],
+      "timecodes": [
+        {
+          "start": "0:54",
+          "end": "1:02",
+          "note": "열린 문 → 하얀 화면 → 야외 원경 → 인물 근접 순서로 넘어갑니다."
+        },
+        {
+          "start": "2:06",
+          "end": "2:14",
+          "note": "따뜻한 실내의 레코드 장면과 푸른 야외 장면을 나란히 비교하기 좋은 구간입니다."
+        }
+      ],
+      "maker_said": [],
+      "maker_said_note": "원래 기사에는 '영상 제작자가 직접 참여 사실을 공개했다'는 문장이 있었습니다. 하지만 이번에 그 게시물을 찾지 못해 본문에서 뺐습니다.",
+      "takeaways": [
+        "일상 곡이라면 따뜻한 실내와 푸른 야외, 이 두 가지를 색 기준으로 먼저 잡아 보세요. 장소와 촬영 거리만 바꿔도 장면의 호흡이 갈립니다.",
+        "그림 한 장을 오래 써야 할 때는 F2·F3처럼 구도를 고정하고 가사 단어만 바꾸는 컷을 섞으면 같은 그림이 지루하지 않게 이어집니다."
+      ],
+      "sources": [
+        {
+          "label": "공식 MV (YouTube)",
+          "url": "https://www.youtube.com/watch?v=PCs8UeFC_00",
+          "type": "공식"
+        },
+        {
+          "label": "음원 배포 링크",
+          "url": "https://big-up.style/FnwJZEzE8C",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "크레딧·공개일·길이·음원 배포일·찻집 콘셉트: 공식 설명란과 대조",
+          "F2·F3·F4 장면과 가사 글자: 프레임을 직접 보고 확인"
+        ],
+        "not": [
+          "두 구간(0:54–1:02, 2:06–2:14) 설명은 원래 기사(GPT 조사)의 관찰이며 이번에 재생해 다시 보지 않았습니다"
+        ]
+      }
+    },
+    {
+      "id": "crypton",
+      "kind": "article",
+      "accent": "#2fd8c8",
+      "issue": "2026-12-04",
+      "section": "note",
+      "topics": [
+        "color",
+        "texture",
+        "process"
+      ],
+      "title": "크립톤의 보컬로이드 MV 제작법",
+      "title_ko": "",
+      "deck": "한 장의 그림에서 피부색 보정까지",
+      "maker": "크립톤 퓨처 미디어 × CGWORLD",
+      "thumb": "/media/miku-skin.jpg",
+      "work": {
+        "format": "강연 취재 기사",
+        "event": "あにつく2026 (2026-10-03, 도쿄 아키하바라 UDX)",
+        "released": "2026-12-02",
+        "url": "https://cgworld.jp/article/2611-anitsuc04-crypton.html"
+      },
+      "credits": [
+        {
+          "role": "발표",
+          "name": "土屋沙樹 (크립톤 디자인팀)"
+        },
+        {
+          "role": "발표",
+          "name": "石川秀樹 (크립톤 디자인팀 매니저)"
+        },
+        {
+          "role": "세션",
+          "name": "初音ミクたち“ボカロMV”制作におけるRed Giantの活用 (하쓰네 미쿠들의 '보카로 MV' 제작에서 Red Giant 활용)"
+        },
+        {
+          "role": "기사",
+          "name": "CGWORLD · 글 遠藤大礎"
+        }
+      ],
+      "credit_check": "2026-12-04 CGWORLD 원문 전체(약 4,300자)를 읽고 대조했습니다.",
+      "lead": "크립톤은 하쓰네 미쿠 같은 버추얼 싱어의 공식 MV를 사내에서 직접 기획·제작합니다. 강연에 따르면 한 해 40~50편이고 실제 작업은 대부분 디자인팀의 土屋 씨 한 사람이 맡습니다. 받는 소재는 다른 매체에 쓴 그림 한 장인 경우가 많습니다. 이 팀은 그렇게 정해진 재료로 곡의 세계를 만듭니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "/media/miku-skin.jpg",
+          "kind": "강연 슬라이드",
+          "alt": "크립톤 강연의 Colorista V 보정 전후 비교"
+        },
+        {
+          "id": "F2",
+          "src": "/media/miku-rgb.jpg",
+          "kind": "강연 슬라이드",
+          "alt": "크립톤 강연 슬라이드: Chromatic Aberration 적용 전후 비교, 'My Best' 표시"
+        }
+      ],
+      "points": [
+        {
+          "title": "피부만 따로 보는 보정",
+          "frame": "F1",
+          "body": "왼쪽(OFF)과 오른쪽(ON)의 얼굴·팔을 비교해 보세요. 오른쪽 피부가 더 따뜻합니다. 강연에서는 3DCG 모델을 배경에 놓기만 하면 색이 맞지 않고 특히 미쿠는 청록 머리 때문에 피부까지 창백해 보이는 일이 있다고 설명했습니다. 그래서 Colorista V로 배경 색은 크게 건드리지 않고 피부색만 고칩니다."
+        },
+        {
+          "title": "윤곽을 살짝 어긋나게",
+          "frame": "F2",
+          "body": "왼쪽(적용 전)과 오른쪽(적용 후)의 세로 글자 '答えを!'와 배경 선 가장자리를 보세요. 오른쪽은 색이 조금씩 어긋나 있습니다. 색수차(빨강·초록·파랑의 위치를 살짝 다르게 해 렌즈로 찍은 듯한 번짐을 만드는 효과)입니다. 슬라이드에 'My Best'라고 붙어 있듯, 土屋 씨가 가장 좋아한다고 꼽은 플러그인이 Chromatic Aberration입니다. 디지털 소재는 윤곽이 너무 또렷해지기 쉬워서 마감의 '숨은 맛'으로 여러 작품에 쓴다고 합니다."
+        }
+      ],
+      "timecodes": [],
+      "maker_said": [
+        {
+          "text": "MV 한 편의 실제 제작 기간은 2~4주이고, 여러 편을 동시에 진행하기도 한다. 일정이 빠듯하면 1주 만에 끝내기도 한다.",
+          "who": "강연 내용 (CGWORLD 요약)"
+        },
+        {
+          "text": "먼저 소재의 어느 부분을 어떻게 쓸지 정해 파츠를 나누고, 필요하면 움직임을 붙인다. 그 위에 빛·입자·노이즈 같은 효과를 얹어 곡과 영상을 엮는다.",
+          "who": "土屋沙樹"
+        },
+        {
+          "text": "보카로 곡은 빠르고 가사 양이 많아서 글자 자체가 연출의 중심이 되기도 한다. 그래서 서체 선택·배색·레이아웃에 공을 들인다. 편집은 주로 After Effects.",
+          "who": "강연 내용 (CGWORLD 요약)"
+        },
+        {
+          "text": "자주 쓰는 Red Giant 플러그인: Trapcode Form(격자 입자를 변형·확산), Heatwave(공기 일렁임), Chromatic Aberration(색수차), Starglow(밝은 부분에서 별빛 줄기), Luster(글자·로고에 금속 광택), Halftone Dither(망점·레트로 PC 질감), Analog(브라운관 주사선·노이즈), Colorista V(색 보정), Maxon Studio(프리셋 템플릿).",
+          "who": "강연 슬라이드·설명 (CGWORLD 정리)"
+        },
+        {
+          "text": "평면 그림이라도 입자·왜곡·글로를 카메라 움직임과 맞물리면 깊이와 공기를 만들 수 있다.",
+          "who": "土屋沙樹"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "캐릭터 PV의 전체 색감을 만지기 전에 피부만 따로 확인하는 보정 단계를 하나 넣으세요. 머리·의상 색이 강할수록 피부가 그 색에 끌려갑니다.",
+        "색수차는 글자가 흐려지기 직전까지만 올리고 효과를 끈 화면과 번갈아 보며 정하세요.",
+        "그림 한 장으로 MV를 만들 때는 어디를 파츠로 나눌지를 움직임보다 먼저 정합니다. 나눈 파츠가 곧 쓸 수 있는 카메라 움직임의 범위가 됩니다."
+      ],
+      "sources": [
+        {
+          "label": "CGWORLD 원문 (일본어)",
+          "url": "https://cgworld.jp/article/2611-anitsuc04-crypton.html",
+          "type": "취재"
+        },
+        {
+          "label": "あにつく2026 행사 페이지",
+          "url": "https://www.too.com/atsuc/y2026/",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "발표자·행사·기사 날짜·제작 편수·기간·플러그인 목록: CGWORLD 원문과 대조",
+          "F2 슬라이드: 'My Best' 표시와 일러스트 적용 전후 비교, 그림 크레딧(Art by 葵山わさび)을 이미지에서 직접 확인"
+        ],
+        "not": [
+          "슬라이드 속 예시 MV가 어느 곡인지는 확인하지 못했습니다"
+        ]
+      }
+    },
+    {
+      "id": "gooneys",
+      "kind": "article",
+      "accent": "#ffae2e",
+      "issue": "2026-12-04",
+      "section": "note",
+      "topics": [
+        "layout",
+        "composition",
+        "process"
+      ],
+      "title": "액션을 잘 보이게 만드는 구도",
+      "title_ko": "",
+      "deck": "화면 밖의 움직임까지 설계하는 법",
+      "maker": "StudioGOONEYS × CGWORLD",
+      "thumb": "/media/go5.png",
+      "work": {
+        "format": "강연 취재 기사",
+        "event": "あにつく2026 (2026-10-03, 도쿄 아키하바라 UDX)",
+        "released": "2026-11-30",
+        "url": "https://cgworld.jp/article/2610-anitsuc03-gooneys.html"
+      },
+      "credits": [
+        {
+          "role": "발표",
+          "name": "斎藤瑞季 (StudioGOONEYS 대표)"
+        },
+        {
+          "role": "실연 진행",
+          "name": "大西陸 (StudioGOONEYS 제작 진행)"
+        },
+        {
+          "role": "세션",
+          "name": "レイアウトで魅せるアニメーション演出セミナー (레이아웃으로 보여 주는 애니메이션 연출 세미나)"
+        },
+        {
+          "role": "기사",
+          "name": "CGWORLD · 글 真狩祐志"
+        }
+      ],
+      "credit_check": "2026-12-04 CGWORLD 원문 전체(약 3,300자)를 읽고 대조했습니다.",
+      "lead": "StudioGOONEYS는 3DCG 애니메이터를 '작은 감독'이라고 부릅니다. 콘티에는 카메라와 연기의 세부가 다 적혀 있지 않으니 그 빈칸을 애니메이터가 레이아웃(캐릭터·배경·카메라의 화면 배치)으로 채워야 한다는 뜻입니다. 강연은 그 빈칸을 채우는 세 가지 기준을 내놓습니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "/media/go5.png",
+          "kind": "강연 슬라이드",
+          "alt": "액션 장면의 화면 구성을 설명하는 StudioGOONEYS 강연 슬라이드"
+        }
+      ],
+      "points": [
+        {
+          "title": "경로를 보여 줄 컷, 표정을 보여 줄 컷",
+          "frame": "F1",
+          "body": "완성 장면 예시를 모은 설명 슬라이드입니다(콘티나 러프는 아닙니다). 왼쪽 두 장면은 인물·기체와 효과가 넓게 퍼져 있고 오른쪽은 얼굴을 크게 잡습니다. 같은 액션이라도 움직임의 경로를 보여 줄 컷과 표정을 보여 줄 컷은 화면에 담을 정보가 다릅니다."
+        },
+        {
+          "title": "액팅 레이아웃과 액션 레이아웃",
+          "frame": "",
+          "body": "강연은 레이아웃을 두 갈래로 나눕니다. 연기와 이야기를 전하는 액팅 레이아웃은 실사 촬영처럼 카메라와 배우가 따로 움직여도 성립하기 쉽습니다. 움직임과 박력이 중심인 액션 레이아웃은 카메라와 캐릭터의 움직임이 맞물려야 힘이 납니다. 斎藤 씨는 액션 쪽이 3DCG가 잘하는 영역이고 셀 애니메이션풍 연기가 3DCG의 약한 쪽이라고 정리했습니다."
+        }
+      ],
+      "timecodes": [],
+      "maker_said": [
+        {
+          "text": "실연을 돌아보며 꼽은 세 가지: 컷마다 테마를 정할 것, 카메라 바깥을 의식할 것, 포지티브 스페이스와 네거티브 스페이스(대상과 빈 공간)의 줄다리기.",
+          "who": "斎藤瑞季"
+        },
+        {
+          "text": "콘티대로만 만든 영상과 애니메이터가 연출을 더한 영상을 나란히 틀었다. 콘티대로 만들었는데도 클라이언트에게 '뭔가 다르다, 뭔가 부족하다'는 말을 듣는 일이 생긴다.",
+          "who": "강연 내용 (CGWORLD 요약)"
+        },
+        {
+          "text": "얼굴 클로즈업도 애니메이터의 연출이 들어가지 않으면 '그냥 크게 잡은 것'이 된다.",
+          "who": "斎藤瑞季"
+        },
+        {
+          "text": "좋아하는 작품을 분해할 수 있게 되면 그 안에서 어떤 연기가 가능한지 생각할 수 있다. '내가 감독이 된다'는 생각으로 보여 주는 법을 많이 발견해 달라.",
+          "who": "斎藤瑞季"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "캐릭터 PV의 컷마다 '돌진 방향', '타격 순간', '표정'처럼 주목할 대상 하나를 먼저 적고 그다음에 카메라를 정하세요.",
+        "같은 동작으로 전체 경로를 보여 주는 컷과 얼굴에 붙는 컷을 하나씩 만들어 비교해 보세요. 효과를 넣기 전에 구도만으로 전달력이 달라지는지 확인하는 연습입니다.",
+        "콘티를 받으면 카메라 바깥에서 무엇이 들어오고 나가는지를 한 줄씩 적어 두세요. 강연이 말한 '카메라 바깥 의식'을 작업 단계로 옮긴 것입니다."
+      ],
+      "sources": [
+        {
+          "label": "CGWORLD 원문 (일본어)",
+          "url": "https://cgworld.jp/article/2610-anitsuc03-gooneys.html",
+          "type": "취재"
+        },
+        {
+          "label": "StudioGOONEYS",
+          "url": "https://gooneys.co.jp",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "발표자·직함·세 가지 기준·실연 내용: CGWORLD 원문과 대조"
+        ],
+        "not": [
+          "강연 영상은 공개되어 있지 않아 실연 장면은 보지 못했습니다"
+        ]
+      }
+    },
+    {
+      "id": "type",
+      "kind": "article",
+      "accent": "#7df0b2",
+      "issue": "2026-12-04",
+      "section": "note",
+      "topics": [
+        "type"
+      ],
+      "title": "가사의 표정을 바꾸는 글자 속 여백",
+      "title_ko": "",
+      "deck": "다섯 가지 둥근 고딕으로 읽는 한 문장",
+      "maker": "Font Garage × CGWORLD",
+      "thumb": "/media/fonts.jpg",
+      "work": {
+        "format": "인터뷰 기사",
+        "event": "모리사와 2026년도 신서체 (2026-10-14 Morisawa Fonts 공급 시작, 35패밀리 89폰트)",
+        "released": "2026-11-30",
+        "url": "https://cgworld.jp/special-feature/2026.html"
+      },
+      "credits": [
+        {
+          "role": "인터뷰",
+          "name": "森博史 (폰트 판매 사이트 Font Garage)"
+        },
+        {
+          "role": "기사",
+          "name": "CGWORLD 편집부"
+        }
+      ],
+      "credit_check": "2026-12-04 CGWORLD 원문 전체(약 8,200자)를 읽고 대조했습니다.",
+      "lead": "森 씨는 요즘 자막이 '설명하는 글자'에서 '보여 주는 글자'로 옮겨 갔다고 봅니다. 예전 자막은 상황을 담담하게 전하는 각고딕·둥근고딕이 주류였습니다. 지금 리릭 비디오와 방송 그래픽에서는 글자를 화면에 크게 내세워 가사·연출과 함께 움직입니다. 이 인터뷰는 그런 화면에 모리사와 신서체를 어떻게 쓸지 고릅니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "/media/fonts.jpg",
+          "kind": "기사 비교 이미지",
+          "alt": "같은 일본어 문장을 다섯 가지 둥근 고딕 서체로 비교한 견본"
+        }
+      ],
+      "points": [
+        {
+          "title": "같은 둥근 고딕, 다른 면적",
+          "frame": "F1",
+          "body": "서체 견본입니다(특정 MV 화면은 아닙니다). 아래 가운데 'ゆらら丸ゴ'와 오른쪽 'ナール'을 비교해 보세요. 같은 문장인데 글자 폭과 속공간, 줄 전체의 밀도가 다릅니다. 森 씨 설명으로는 ゆらら丸ゴ가 네모 틀(가상 보디)은 그대로 두고 그 안의 여백을 넉넉히 짠 서체이고, ナール은 틀을 꽉 채우는 큰 글자면(字面)이 특징입니다."
+        },
+        {
+          "title": "둥근데 귀엽지만은 않은",
+          "frame": "",
+          "body": "欅丸ゴシック Oldstyle(케야키 마루고딕 올드스타일)는 획 끝과 모서리에 먹이 고인 듯한 번짐이 있고 사선이 들어가 있어서 둥근 고딕인데도 명조처럼 보이는 구석이 있습니다. 편집부 주석에 따르면 2023년 欅明朝 Oldstyle과 같은 금속활자 골격을 써서 그렇습니다. 귀여움이 지나치면 곤란한 회상 장면이나 레트로 톤에 쓸 만한 선택지입니다."
+        },
+        {
+          "title": "자막에서 가는 가로획이 깜빡이는 문제",
+          "frame": "",
+          "body": "명조체를 화면 자막에 올리면 가는 가로획이 깜빡여 읽기 어려워집니다. 그래서 자막용 서체는 가로획을 굵게 만드는 것이 정석입니다. 写研의 本蘭明朝(혼란 명조)는 이 점을 반영해 4K 화면에서도 깜빡이지 않게 만든 명조로 소개됩니다(L~H 7굵기)."
+        }
+      ],
+      "timecodes": [],
+      "maker_said": [
+        {
+          "text": "앞으로 자주 찾을 키워드는 '레트로 느낌'과 '정서적인 뉘앙스'. 감성이 묻어나는 서체가 많아졌다.",
+          "who": "森博史"
+        },
+        {
+          "text": "ゆらら丸ゴ는 세로로 조금 길고 가나에 손글씨 같은 친근함이 있다. 방송 화면이나 인디 게임을 포함한 게임 UI에서 돋보일 서체(EL~B 5굵기).",
+          "who": "森博史"
+        },
+        {
+          "text": "ナール은 TV 자막, 특히 특촬물에서 많이 쓰였다. 2026년도에 L/M/DB가 더해져 5굵기가 됐다.",
+          "who": "森博史"
+        },
+        {
+          "text": "추천 조합 세 가지. 왕도·시네마틱: 키비주얼 本蘭明朝 + 메뉴 UI TBUDゴシック. 근미래·SF: 로고 ソラーレ + HUD G2サンセリフ. 레트로·내러티브: 자막 欅丸ゴシック Oldstyle + 버튼 UI ナール.",
+          "who": "森博史"
+        },
+        {
+          "text": "영상 자막·방송, 그리고 이미지로 만든 글자를 게임 안에 띄우는 것은 일반 라이선스로 된다. 게임 엔진에 폰트를 넣어 프로그램으로 표시하려면 제조사와 별도 계약이 필요하다. Select8·Select24 플랜에는 写研 서체가 빠져 있다.",
+          "who": "森博史"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "가사 한 줄을 같은 크기로 서체 여러 개에 넣고 정지 화면뿐 아니라 실제 노출 시간으로 재생해서 비교하세요.",
+        "같은 가사 모션을 두고 서체만 바꿔 '친근한 캐릭터 소개'와 '회상 장면' 두 버전을 만들어 보세요.",
+        "일본어 서체 사례입니다. 한글 작업에는 비교 방법(틀 안의 여백, 가로획 굵기, 노출 시간)을 가져오세요.",
+        "인터뷰가 예로 든 타이포 MV: ヨルシカ「火星人(화성인)」, 星野源「Star」, YOASOBI「UNDEAD」."
+      ],
+      "sources": [
+        {
+          "label": "CGWORLD 원문 (일본어)",
+          "url": "https://cgworld.jp/special-feature/2026.html",
+          "type": "인터뷰"
+        },
+        {
+          "label": "모리사와 2026년도 신서체 특설 페이지",
+          "url": "https://new.morisawafonts.com/2026/",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "서체 설명·조합표·라이선스 주의: CGWORLD 원문과 대조"
+        ],
+        "not": [
+          "F1 견본의 서체 배치(어느 칸이 어느 서체인지)는 이번에 이미지 원본을 확대해 다시 확인하지 않았습니다"
+        ]
+      }
+    },
+    {
+      "id": "just-dance",
+      "kind": "article",
+      "accent": "#ff4fd8",
+      "issue": "2026-10-30",
+      "section": "note",
+      "topics": [
+        "type"
+      ],
+      "title": "Just Dance",
+      "title_ko": "",
+      "deck": "표정 옆에서 함께 반응하는 타이포",
+      "maker": "Santi Roig / Ubisoft · Un Œil Sur Tout",
+      "thumb": "/media/archive-0.webp",
+      "work": {
+        "format": "게임 홍보 시네마틱 · 애니메이터 브레이크다운",
+        "released": "2026",
+        "url": "https://vimeo.com/1235869581"
+      },
+      "credits": [
+        {
+          "role": "작품",
+          "name": "Just Dance: Decades of Hits 홍보 시네마틱"
+        },
+        {
+          "role": "클라이언트",
+          "name": "Ubisoft"
+        },
+        {
+          "role": "제작",
+          "name": "Un Œil Sur Tout (프랑스)"
+        },
+        {
+          "role": "러프 캐릭터 애니메이션",
+          "name": "Santi Roig"
+        },
+        {
+          "role": "클린업·중간 그림·후반",
+          "name": "Un Œil Sur Tout"
+        },
+        {
+          "role": "음악",
+          "name": "SUPERSONIC · LYRA GYGAVOLT (Bailey Flores)"
+        }
+      ],
+      "credit_check": "2026-12-04 Santi Roig의 Vimeo 설명란과 대조했습니다. 링크된 영상은 Santi Roig 본인의 브레이크다운(러프와 완성 장면 비교)이고, 완성 시네마틱은 따로 공개되어 있습니다.",
+      "lead": "Ubisoft 'Just Dance: Decades of Hits' 홍보 시네마틱에서 놀란 얼굴 옆에 'DAD!?' 글자가 색면과 함께 튀어나오는 장면입니다. 링크한 영상은 러프 애니메이션을 맡은 Santi Roig가 자기 작업 구간을 러프와 완성으로 나란히 보여 주는 브레이크다운이라서 움직임이 어떻게 다듬어졌는지도 함께 볼 수 있습니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "/media/archive-0.webp",
+          "kind": "완성 스틸",
+          "alt": "Just Dance 완성 스틸, 놀란 인물 옆의 DAD!? 글자"
+        }
+      ],
+      "points": [
+        {
+          "title": "글자와 색면을 한 덩어리로",
+          "frame": "F1",
+          "body": "오른쪽의 'DAD!?' 글자와 그 뒤의 물방울 모양 색면을 보세요. 글자만 놓지 않고 여러 방향으로 뻗는 색면을 붙여서, 놀란 반응을 한 덩어리로 만들었습니다. 어두운 모니터 배경과 밝은 얼굴·글자도 분명하게 갈라져 있습니다."
+        }
+      ],
+      "timecodes": [],
+      "maker_said": [],
+      "maker_said_note": "Santi Roig의 역할은 러프 캐릭터 애니메이션이고 'DAD!?' 글자 연출을 누가 맡았는지는 공개된 크레딧에 나오지 않습니다. 위 관찰은 완성 스틸을 보고 쓴 것이며 제작진의 설명이 아닙니다.",
+      "takeaways": [
+        "캐릭터 대사 한 단어를 골라 표정 · 글자 기울기 · 뒤쪽 도형이 퍼지는 방향을 한 세트로 설계해 보세요.",
+        "브레이크다운 영상에서 러프와 완성의 차이(키 포즈가 얼마나 살아남는지)를 함께 보면 글자가 붙는 타이밍을 어디에 맞췄는지 짐작하기 쉽습니다."
+      ],
+      "sources": [
+        {
+          "label": "Santi Roig 브레이크다운 (Vimeo)",
+          "url": "https://vimeo.com/1235869581",
+          "type": "공식"
+        },
+        {
+          "label": "완성 시네마틱 (Vimeo)",
+          "url": "https://vimeo.com/1235314842",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "작품명·역할 분담·음악: Vimeo 설명란과 대조"
+        ],
+        "not": [
+          "완성 시네마틱은 이번에 재생해 보지 않았습니다"
+        ]
+      }
+    },
+    {
+      "id": "queens",
+      "kind": "article",
+      "accent": "#33e0d0",
+      "issue": "2026-10-30",
+      "section": "note",
+      "topics": [
+        "color",
+        "composition"
+      ],
+      "title": "Queens of Mischief",
+      "title_ko": "장난꾸러기 여왕들",
+      "deck": "차가운 공간 안에서 네 명을 읽히게",
+      "maker": "BLIND-SPOT 3DCG / BlushCrunch Studio",
+      "thumb": "/media/archive-1.png",
+      "work": {
+        "format": "게임 연동 뮤직비디오",
+        "released": "2026-10-17",
+        "url": "https://www.blind-spot.dev/portfolio/queens-of-mischief"
+      },
+      "credits": [
+        {
+          "role": "클라이언트·원작",
+          "name": "BlushCrunch Studio · Dandy's World"
+        },
+        {
+          "role": "감독·프로듀서·애니메이션·조명·렌더·편집",
+          "name": "Jackson Seal"
+        },
+        {
+          "role": "공동 프로듀서·조명·렌더",
+          "name": "Nicholas Sayavong"
+        },
+        {
+          "role": "배경·조명·렌더·합성·VFX·타이포그래피",
+          "name": "Will K."
+        },
+        {
+          "role": "테크니컬 아티스트·캐릭터 애니메이션·레이아웃",
+          "name": "Lance Haug"
+        },
+        {
+          "role": "캐릭터 애니메이션·레이아웃",
+          "name": "Cristian Castillo · Tyler M."
+        },
+        {
+          "role": "3D 에셋",
+          "name": "BlushCrunch Studio"
+        }
+      ],
+      "credit_check": "2026-12-04 BLIND-SPOT 3DCG 포트폴리오 페이지와 대조했습니다. 추가 스태프와 협력 팀(GLRP) 이름은 원문 페이지에 더 있습니다.",
+      "lead": "게임 'Dandy's World'의 2026년 핼러윈 게임 내 이벤트와 맞물려 공개된 뮤직비디오입니다. 포트폴리오 설명에 따르면 데뷔 공연이 취소된 뒤 몇 년이 지나, 핼러윈 캐릭터들이 다시 모여 새 노래와 쇼를 연다는 이야기입니다. 이벤트 일정에 맞춰 납품해야 해서 두 팀이 긴밀하게 협업했다고 적혀 있습니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "/media/archive-1.png",
+          "kind": "완성 스틸",
+          "alt": "청록 복도 속 네 캐릭터를 낮은 시점에서 올려다본 장면"
+        }
+      ],
+      "points": [
+        {
+          "title": "공통 바탕색과 테두리빛",
+          "frame": "F1",
+          "body": "복도는 청록색으로 묶고 캐릭터의 분홍·주황·보라는 그대로 남겼습니다. 몸 가장자리에 밝은 청록 테두리빛(림 라이트)이 돌아서 어두운 벽과 실루엣이 갈라집니다. 바닥 가까이에서 올려다보는 구도는 네 인물을 더 당당하게 보이게 합니다."
+        }
+      ],
+      "timecodes": [],
+      "maker_said": [
+        {
+          "text": "MV는 Dandy's World의 게임 내 2026년 핼러윈 이벤트와 강하게 엮여 있어서 개발·납품 시점이 중요했다. 두 팀이 캐릭터를 충실히 재현하고 시즌 콘텐츠와 이어지는 서사를 만들려고 긴밀히 협업했다.",
+          "who": "BLIND-SPOT 3DCG 포트폴리오 설명"
+        }
+      ],
+      "maker_said_note": "",
+      "takeaways": [
+        "네 캐릭터를 각자 다른 조명으로 꾸미기 전에 공통 바탕색과 테두리빛부터 맞추세요. 그 위에 캐릭터 고유색을 남기면 통일감과 구분을 함께 얻습니다.",
+        "크레딧을 보면 타이포그래피를 배경·합성 담당(Will K.)이 함께 맡았습니다. 소규모 팀이라면 글자도 합성 단계에서 화면 빛과 함께 다뤄 볼 만합니다."
+      ],
+      "sources": [
+        {
+          "label": "BLIND-SPOT 3DCG 포트폴리오",
+          "url": "https://www.blind-spot.dev/portfolio/queens-of-mischief",
+          "type": "공식"
+        }
+      ],
+      "checked": {
+        "done": [
+          "클라이언트·연도·크레딧·제작 배경: 포트폴리오 페이지와 대조"
+        ],
+        "not": [
+          "MV 영상 본편 링크는 포트폴리오 페이지 본문에서 찾지 못했습니다"
+        ]
+      }
+    },
+    {
+      "id": "l-fubuki-hifine",
+      "kind": "link",
+      "issue": "early",
+      "section": "mv",
+      "topics": [],
+      "title": "Hi Fine FOX!!",
+      "title_ko": "",
+      "maker": "白上フブキ (시라카미 후부키)",
+      "url": "https://youtu.be/8zV8C5ZBdp0",
+      "note": ""
+    },
+    {
+      "id": "l-kurokami-callboy",
+      "kind": "link",
+      "issue": "early",
+      "section": "mv",
+      "topics": [],
+      "title": "コールボーイ",
+      "title_ko": "콜 보이",
+      "maker": "黒上フブキ (쿠로카미 후부키)",
+      "url": "https://youtu.be/yi2KjoZBYsU",
+      "note": ""
+    },
+    {
+      "id": "l-ssombo-overme",
+      "kind": "link",
+      "issue": "early",
+      "section": "mv",
+      "topics": [],
+      "title": "Over Me",
+      "title_ko": "",
+      "maker": "SSOMbo",
+      "url": "https://youtu.be/gg6WiPwd25M",
+      "note": ""
+    },
+    {
+      "id": "l-yorushika-haru",
+      "kind": "link",
+      "issue": "2026-11-27",
+      "section": "note",
+      "topics": [],
+      "title": "晴る",
+      "title_ko": "개다 · 하늘이 갠다는 뜻",
+      "maker": "요루시카",
+      "url": "https://en.cgworld.jp/articles/yorushikas-haru-music-video/",
+      "note": ""
+    },
+    {
+      "id": "l-peanutskun-pq",
+      "kind": "link",
+      "issue": "2026-11-27",
+      "section": "note",
+      "topics": [],
+      "title": "PQ",
+      "title_ko": "",
+      "maker": "피너츠군",
+      "url": "https://en.cgworld.jp/articles/pq-walking-the-real-time-tightrope/",
+      "note": ""
+    },
+    {
+      "id": "l-kda-firestarter",
+      "kind": "link",
+      "issue": "2026-11-13",
+      "section": "mv",
+      "topics": [],
+      "title": "FIRESTARTER",
+      "title_ko": "",
+      "maker": "K/DA",
+      "url": "https://www.youtube.com/watch?v=Mmw-PpWhKFg",
+      "note": ""
+    },
+    {
+      "id": "l-lasengle-2",
+      "kind": "link",
+      "issue": "2026-11-13",
+      "section": "note",
+      "topics": [],
+      "title": "셀 애니메이션풍 캐릭터 ②",
+      "title_ko": "",
+      "maker": "라센글",
+      "url": "https://cgworld.jp/special-feature/202611-lasengle.html",
+      "note": ""
+    },
+    {
+      "id": "l-frostpunk",
+      "kind": "link",
+      "issue": "2026-11-13",
+      "section": "note",
+      "topics": [],
+      "title": "Frostpunk · 트레일러 강연",
+      "title_ko": "",
+      "maker": "",
+      "url": "",
+      "note": "링크 없음 — 원래 기록에 주소가 없습니다."
+    },
+    {
+      "id": "l-rakuen",
+      "kind": "link",
+      "issue": "2026-11-06",
+      "section": "note",
+      "topics": [],
+      "title": "거대 메카의 16초 변형",
+      "title_ko": "",
+      "maker": "낙원추방",
+      "url": "https://cgworld.jp/article/202611-rakuen-1.html",
+      "note": ""
+    },
+    {
+      "id": "l-acecombat8",
+      "kind": "link",
+      "issue": "2026-11-06",
+      "section": "note",
+      "topics": [],
+      "title": "ACE COMBAT 8",
+      "title_ko": "",
+      "maker": "flapper3",
+      "url": "https://campaign.borndigital.jp/game-week/vol1/",
+      "note": ""
+    },
+    {
+      "id": "l-bluey",
+      "kind": "link",
+      "issue": "2026-10-30",
+      "section": "note",
+      "topics": [],
+      "title": "Bluey’s Happy Snaps",
+      "title_ko": "",
+      "maker": "Bluey",
+      "url": "https://www.bluey.tv/blog/announcing-blueys-happy-snaps/",
+      "note": ""
+    },
+    {
+      "id": "l-valorant",
+      "kind": "link",
+      "issue": "2026-10-23",
+      "section": "mv",
+      "topics": [],
+      "title": "Through the Cracks",
+      "title_ko": "",
+      "maker": "VALORANT",
+      "url": "https://www.youtube.com/watch?v=3kMr6JCbppI",
+      "note": ""
+    },
+    {
+      "id": "l-ghoststride",
+      "kind": "link",
+      "issue": "2026-10-23",
+      "section": "note",
+      "topics": [],
+      "title": "Ghost Stride",
+      "title_ko": "",
+      "maker": "dardostudios (ArtStation)",
+      "url": "https://dardostudios.artstation.com/projects/XaJroL",
+      "note": ""
+    },
+    {
+      "id": "l-spirited-away",
+      "kind": "link",
+      "issue": "2026-10-23",
+      "section": "note",
+      "topics": [],
+      "title": "센과 치히로의 행방불명",
+      "title_ko": "",
+      "maker": "",
+      "url": "",
+      "note": "링크 없음 — 원래 기록에 주소가 없습니다."
+    },
+    {
+      "id": "l-ilife-meromera",
+      "kind": "link",
+      "issue": "2026-10-16",
+      "section": "note",
+      "topics": [],
+      "title": "メロメラ",
+      "title_ko": "메로메라 · 뜻 확인 필요",
+      "maker": "iLiFE!",
+      "url": "https://cgworld.jp/article/202609-iLiFE-KASSEN.html",
+      "note": ""
+    },
+    {
+      "id": "l-clevatess2",
+      "kind": "link",
+      "issue": "2026-10-16",
+      "section": "note",
+      "topics": [],
+      "title": "클레바테스 II",
+      "title_ko": "",
+      "maker": "Lay-duce",
+      "url": "https://lay-duce.co.jp/1799/",
+      "note": ""
+    },
+    {
+      "id": "l-lasengle-1",
+      "kind": "link",
+      "issue": "2026-10-16",
+      "section": "note",
+      "topics": [],
+      "title": "셀 애니메이션풍 캐릭터 ①",
+      "title_ko": "",
+      "maker": "라센글",
+      "url": "https://cgworld.jp/special-feature/202610-lasengle.html",
+      "note": ""
+    }
+  ]
+}
