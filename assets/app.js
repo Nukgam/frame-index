@@ -827,6 +827,8 @@
       // 독자 글 흐름(EDITING 6절 머리): 12-05 이후 글만 본다. 12-04까지 실린 14편은 그대로 두기로 했다(사용자 12-04 "다 고치지 말고 그냥 다음부터")
       if (edate(e) > "2026-12-04") {
         if ((e.lead || "").length > 130) out.push(["", e.id + ": 요약(lead)이 " + e.lead.length + "자입니다. 무엇·왜 두 문장(100자 안팎)으로 줄이고 배경은 context로"]);
+        // 영상 내용 소개(EDITING 6절, 사용자 12-04 "뮤비가 무슨 내용인지도 모르는데 기술 설명부터 들어가니까 이해가 안가더라고")
+        if (e.work && e.work.youtube && !(e.context || "").trim()) out.push(["", e.id + ": 영상이 무슨 내용인지(곡의 쓰임·화면에서 일어나는 일) 소개하는 context가 없습니다"]);
         var body = [e.lead, e.context].concat((e.points || []).map(function (p) { return p.body; }), (e.timecodes || []).map(function (t) { return t.note; }), (e.takeaways || []).map(function (x) { return typeof x === "string" ? x : (x && x.text) || ""; })).join("\n");
         if (/(^|[^A-Za-z0-9])F[1-4](?![0-9])/.test(body)) out.push(["", e.id + ": 본문이 그림을 번호(F1~F4)로 부릅니다. '위 그림', '이 장면'처럼 씁니다"]);
         var how = body.match(/2초 간격|정지 화면으로|설명란을 보면|이 글은 그중|대조\)|아닙니다\)/);
