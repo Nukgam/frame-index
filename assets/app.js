@@ -899,6 +899,7 @@
 
   // 본문 칸은 글마다 data/a/<글id>.json에 따로 둔다(목록 파일이 해마다 수 MB로 커져 모든 쪽이 무거워지지 않게, 사용자 12-05 "네 추천대로").
   // 첫 화면·주제별·지난 호·전체 목록은 목록 파일만, 기사 쪽은 그 글 하나, 점검 쪽은 모든 글의 본문을 받아 목록 칸에 합친다
+  // 이 줄은 제작 프로그램(작업실) 발행기가 그대로 읽는 계약이다: 이름을 바꾸거나 여러 줄로 나누지 않는다. 바꾸면 작업실에 알린다
   var BODY_KEYS = ["context", "work", "sources", "points", "timecodes", "maker_said", "said_from", "maker_said_note", "takeaways", "checked", "credit_check"];
   var BODY_MISS = [], LIST_BODY = [], PAGE_MISS = [];
   // 점검 쪽: 글마다 공유 쪽(a/<글id>.html)이 있는지. 없으면 python tools/pages.py
