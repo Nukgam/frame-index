@@ -25,6 +25,8 @@
     return src;
   }
   function isYt(src) { return /^yt:/.test(src || ""); }
+  // 제목이 길면 표지 글자를 한 단계 줄인다(일본어·한국어는 12자, 영문은 18자 넘으면)
+  function longCls(t) { t = t || ""; return t.length > (/^[\x00-\x7F]*$/.test(t) ? 18 : 12) ? " long" : ""; }
   function ac(e) { return e.accent || SECTION_AC[e.section] || "#ff3d8b"; }
   function acStyle(e) { return ' style="--ac:' + esc(ac(e)) + '"'; }
   // 제목 글자에 맞는 서체: 라틴 문자만이면 큰 레터링, 일본어면 일본어 고딕, 그 밖은 한국어
@@ -69,6 +71,13 @@
       (e.deck ? '<p class="deck">' + esc(e.deck) + "</p>" : "") +
       '<p class="by">' + esc(e.maker || "") + "</p></div></a>";
   }
+  // 지난 호·이번 호 링크 목록의 한 줄(본문 글은 ARTICLE, 바깥 원문은 LINK)
+  function liHTML(e) {
+    var ext = e.kind === "link";
+    var href = e.kind === "article" || e.url ? link(e) : "";
+    var inner = '<span class="kind' + (ext ? "" : " art") + '">' + (ext ? "LINK" : "ARTICLE") + "</span><b" + (ext && href ? ' class="ext"' : "") + ">" + esc(e.title) + (e.title_ko ? " (" + esc(e.title_ko) + ")" : "") + "</b><small>" + esc([e.maker, e.deck || e.note].filter(Boolean).join(" · ")) + "</small>";
+    return '<li data-s="' + esc(e.section) + '"' + acStyle(e) + ">" + (href ? '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + inner + "</a>" : "<span>" + inner + "</span>") + "</li>";
+  }
   function lrowHTML(e) {
     var ext = e.kind === "link";
     var href = link(e);
@@ -107,9 +116,11 @@
     // 첫 화면 배경: 호의 hero(프레임 id) → F3 → 첫 프레임 → 썸네일
     var heroId = cur.hero || "F3";
     var bg = (cover.frames || []).filter(function (f) { return f.id === heroId; })[0] || frames[0] || { src: cover.thumb };
-    var ct = tcls(cover.title);
+    var ct = tcls(cover.title) + longCls(cover.title);
+    // 표지 배경이 유튜브 장면이 아니면(강연 슬라이드 등) 흐리고 어둡게 깔아 글자와 부딪치지 않게 한다
+    var flat = !isYt(bg.src);
 
-    var h = '<section class="hero"' + acStyle(cover) + '><div class="hero-bg"><img src="' + esc(img(bg.src)) + '" alt=""></div>';
+    var h = '<section class="hero' + (flat ? " flat" : "") + '"' + acStyle(cover) + '><div class="hero-bg"><img src="' + esc(img(bg.src)) + '" alt=""></div>';
     h += '<p class="vlabel">WEEKLY MOTION JOURNAL — <b>' + esc(dot(cur.date)) + "</b> ISSUE</p>";
     h += '<div class="wrap hero-in"><h1 class="mast" aria-label="FRAME INDEX"><span class="m1">FRAME</span><span class="m2">Index</span></h1>';
     h += '<div class="cover-card"><span class="sticker">COVER<br>STORY</span><div class="kicker">' + chips(cover) + "</div>";
@@ -131,7 +142,12 @@
     h += '<div class="tabs" role="group" aria-label="이번 호 분류"><button data-f="" aria-pressed="true">ALL<small>전체</small></button>' +
       D.sections.map(function (s) { return '<button data-f="' + esc(s.id) + '" aria-pressed="false">' + esc(s.en) + "<small>" + esc(s.name) + "</small></button>"; }).join("") + "</div></div>";
     if (cur.note) h += '<p class="issue-note">' + txt(cur.note) + "</p>";
-    h += '<div class="posters" id="cur-rows">' + rest.map(function (e, i) { return cardHTML(e, i + 2); }).join("") + "</div></div></section>";
+    // 본문 글은 포스터 카드, 링크 추천은 그림이 없으니 아래 납작한 목록으로
+    var restArts = rest.filter(function (e) { return e.kind === "article"; });
+    var restLinks = rest.filter(function (e) { return e.kind !== "article"; });
+    if (restArts.length) h += '<div class="posters" id="cur-rows">' + restArts.map(function (e, i) { return cardHTML(e, i + 2); }).join("") + "</div>";
+    if (restLinks.length) h += '<div class="links" id="cur-links"><p class="links-h"><b>LINKS</b>링크 추천 · 바깥 원문으로 갑니다</p><ul>' + restLinks.map(liHTML).join("") + "</ul></div>";
+    h += "</div></section>";
 
     // 주제별
     h += '<section class="sec" id="topics"><div class="wrap"><div class="sh"><span class="ghost" aria-hidden="true">TOPICS</span><h2>주제로 모아 보기</h2><p>본문이 있는 글만 셉니다. 누르면 전체 목록이 그 주제로 걸러집니다.</p></div><div class="topics">';
@@ -152,28 +168,25 @@
     }).join("");
     h += "</div></div></section>";
 
-    // 지난 호
-    var back = issues.slice(1).concat(D.issues.filter(function (i) { return !i.date; }));
+    // 지난 호: 첫 화면에는 최근 BACK_MAX개만. 나머지(날짜 없는 초기 기록 포함)는 전체 목록의 호 필터로
+    var BACK_MAX = 6;
+    var older = issues.slice(1).concat(D.issues.filter(function (i) { return !i.date; }));
+    var back = older.slice(0, BACK_MAX), hiddenN = older.length - back.length;
     h += '<section class="sec" id="back"><div class="wrap"><div class="sh"><span class="ghost" aria-hidden="true">BACK ISSUES</span><h2>지난 호</h2><p><span class="kind art" style="display:inline">ARTICLE</span> 이 사이트에서 읽는 글 &nbsp; <span class="kind" style="display:inline">LINK</span> 바깥 원문으로 가는 추천</p></div><div class="issues">';
     h += back.map(function (i) {
       var es = D.entries.filter(function (e) { return e.issue === i.id; });
       var dt = i.date ? '<p class="date">' + esc(i.date.slice(5).replace("-", ".")) + "<small>" + esc(i.date.slice(0, 4)) + " · " + es.length + " ENTRIES</small></p>"
         : '<p class="date word">' + esc(i.label) + "<small>" + es.length + " ENTRIES</small></p>";
-      return '<div class="issue">' + dt + "<ul>" + es.map(function (e) {
-        var ext = e.kind === "link";
-        var href = e.kind === "article" || e.url ? link(e) : "";
-        var inner = '<span class="kind' + (ext ? "" : " art") + '">' + (ext ? "LINK" : "ARTICLE") + "</span><b" + (ext && href ? ' class="ext"' : "") + ">" + esc(e.title) + (e.title_ko ? " (" + esc(e.title_ko) + ")" : "") + "</b><small>" + esc([e.maker, e.deck || e.note].filter(Boolean).join(" · ")) + "</small>";
-        return "<li" + acStyle(e) + ">" + (href ? '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + inner + "</a>" : "<span>" + inner + "</span>") + "</li>";
-      }).join("") + "</ul></div>";
+      return '<div class="issue">' + dt + "<ul>" + es.map(liHTML).join("") + "</ul></div>";
     }).join("");
-    h += '</div><p class="count"><a href="archive.html">ALL ENTRIES — 전체 목록에서 찾기 →</a></p></div></section>';
+    h += '</div><p class="count"><a href="archive.html">' + (hiddenN ? "지난 호 " + hiddenN + "개 더 · " : "") + "ALL ENTRIES — 전체 목록에서 찾기 →</a></p></div></section>";
 
     document.getElementById("main").innerHTML = h;
     var btns = document.querySelectorAll("[data-f]");
     each("[data-f]", function (b) {
       b.addEventListener("click", function () {
         each("[data-f]", function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        each("#cur-rows .card", function (r) { r.hidden = !!b.dataset.f && r.dataset.s !== b.dataset.f; });
+        each("#cur-rows .card, #cur-links li", function (r) { r.hidden = !!b.dataset.f && r.dataset.s !== b.dataset.f; });
       });
     });
     document.title = D.site.name + " · " + dot(cur.date) + " ISSUE";
@@ -199,7 +212,7 @@
 
     var h = '<section class="ahero"><div class="hero-bg"><img src="' + esc(img(heroSrc)) + '" alt=""' + (isYt(heroSrc) ? "" : ' style="object-fit:cover;filter:blur(2px) brightness(.7)"') + '></div><div class="wrap">';
     h += '<div class="kicker"><a class="chip" href="index.html#' + (issueLabel(e.issue) === (D.issues[0] || {}).id ? "this" : "back") + '">' + esc(dot(issueLabel(e.issue))) + " ISSUE</a>" + chips(e) + "</div>";
-    h += '<h1 class="ct ' + t + '">' + esc(e.title) + "</h1>";
+    h += '<h1 class="ct ' + t + longCls(e.title) + '">' + esc(e.title) + "</h1>";
     if (e.title_ko) h += '<p class="gloss">' + esc(e.title_ko) + "</p>";
     h += '<p class="cd">' + esc(e.deck) + "</p>";
     var hud = [["MAKER", e.maker], ["FORMAT", w.format], ["RELEASE", w.released], ["LENGTH", w.length]].filter(function (r) { return r[1]; });
@@ -321,16 +334,38 @@
   }
 
   /* ---------- 점검 ---------- */
+  function lum(hex) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
   function check() {
-    var out = [], ids = {};
+    var out = [], ids = {}, seen = {};
     function bad(e, m) { out.push(["bad", (e ? e.id + ": " : "") + m]); }
+    // 같은 영상·원문을 두 번 추천하지 않게: 유튜브는 영상 ID, 그 밖은 주소(앞 https://www.·끝 /·# 뒤 제외)로 견준다
+    function srcKey(u) {
+      if (!u) return "";
+      var m = /(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/.exec(u);
+      return m ? "yt:" + m[1] : u.replace(/^https?:\/\/(www\.)?/i, "").replace(/#.*$/, "").replace(/\/$/, "").toLowerCase();
+    }
     D.entries.forEach(function (e) {
       if (ids[e.id]) bad(e, "id가 겹칩니다"); ids[e.id] = 1;
+      var w = e.work || {}, mine = {};
+      (e.kind === "link" ? [e.url] : [w.youtube ? "https://youtu.be/" + w.youtube : "", w.url]).forEach(function (u) {
+        var k = srcKey(u);
+        if (!k || mine[k]) return; mine[k] = 1;
+        if (seen[k]) bad(e, "'" + seen[k] + "'와 같은 원문입니다(영상 ID·주소 기준). 이미 추천한 것이면 새로 넣은 쪽을 뺍니다"); else seen[k] = e.id;
+      });
       if (!issueById[e.issue]) bad(e, "issue '" + e.issue + "'가 issues 목록에 없습니다");
       if (!sectionById[e.section]) bad(e, "section '" + e.section + "'가 sections 목록에 없습니다");
       (e.topics || []).forEach(function (t) { if (!topicById[t]) bad(e, "topic '" + t + "'가 topics 목록에 없습니다"); });
       if (/[぀-ヿ]/.test(e.title) && !e.title_ko) bad(e, "일본어 제목에 한국어 뜻(title_ko)이 없습니다");
       if (e.accent && !/^#[0-9a-fA-F]{6}$/.test(e.accent)) bad(e, "accent는 #RRGGBB 형식이어야 합니다");
+      else if (e.accent) {
+        // 밤 바탕 위 강조색이라 밝기(상대 휘도)가 낮으면 태그 글자·외곽선이 묻힌다
+        var L = lum(e.accent);
+        if (L < 0.08) bad(e, "accent " + e.accent + "가 너무 어둡습니다(밝기 " + L.toFixed(2) + ", 0.2 이상 권장)");
+        else if (L < 0.18) out.push(["", e.id + ": accent " + e.accent + "가 조금 어둡습니다(밝기 " + L.toFixed(2) + ", 0.2 이상 권장)"]);
+      }
       if (e.kind === "link") { if (!e.url) out.push(["", e.id + ": 링크 주소 없음(원래 기록에 없던 것이면 괜찮음)"]); if (!e.note) out.push(["", e.id + ": 한 줄 소개(note) 비어 있음"]); return; }
       if (!e.accent) out.push(["", e.id + ": accent(강조색) 없음 — 분류 기본색을 씁니다"]);
       ["title", "deck", "maker", "lead", "thumb", "credit_check"].forEach(function (k) { if (!e[k]) bad(e, k + " 비어 있음"); });
@@ -347,7 +382,14 @@
       if (!(e.sources || []).length) bad(e, "sources 없음");
       if (!e.checked || !(e.checked.done || []).length) bad(e, "checked.done(무엇을 대조했나) 없음");
     });
-    D.issues.forEach(function (i) { if (i.cover && !byId[i.cover]) out.push(["bad", "issue " + i.id + ": cover '" + i.cover + "' 글이 없습니다"]); });
+    D.issues.forEach(function (i) {
+      if (!i.cover) return;
+      var c = byId[i.cover];
+      if (!c) { out.push(["bad", "issue " + i.id + ": cover '" + i.cover + "' 글이 없습니다"]); return; }
+      if (c.kind !== "article") out.push(["bad", "issue " + i.id + ": cover는 본문 글(kind article)이어야 합니다"]);
+      if (i.hero && !(c.frames || []).some(function (f) { return f.id === i.hero; })) out.push(["bad", "issue " + i.id + ": hero '" + i.hero + "'가 표지 글의 frames에 없습니다"]);
+      if (!(c.frames || []).some(function (f) { return isYt(f.src); })) out.push(["", "issue " + i.id + ": 표지 글에 유튜브 장면이 없어 첫 화면 배경이 흐린 그림으로 깔립니다. 가능하면 MV 글을 표지로"]);
+    });
     var arts = D.entries.filter(function (e) { return e.kind === "article"; }).length;
     var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">EDITOR CHECK</span><h1>데이터 점검</h1><p>articles.json을 읽어 빠진 칸을 찾습니다. 빨간 줄이 0개여야 올립니다.</p></header>';
     h += '<p class="count">' + D.entries.length + " ENTRIES (ARTICLE " + arts + ") · 빨간 줄 " + out.filter(function (o) { return o[0] === "bad"; }).length + "개 · 참고 줄 " + out.filter(function (o) { return o[0] !== "bad"; }).length + "개</p>";
