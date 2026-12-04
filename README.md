@@ -4,7 +4,7 @@
 
 사이트: https://nukgam.github.io/frame-index/
 
-- 글은 모두 `data/articles.json` 한 파일에 있고, 화면은 `assets/app.js`가 그립니다.
+- 글 목록은 `data/articles.json`, 글마다 본문은 `data/a/<글id>.json`에 있고, 화면은 `assets/app.js`가 그립니다. 글 주소 `a/<글id>.html`은 `python tools/pages.py`가 만듭니다.
 - 편집 방법과 칸 설명은 [EDITING.md](EDITING.md)에 있습니다.
 - 편집은 저장소 주인만 합니다. 방문자는 사이트를 읽기만 합니다.
 

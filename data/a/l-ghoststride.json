@@ -1,0 +1,147 @@
+{
+  "id": "l-ghoststride",
+  "work": {
+    "format": "제작사 기술 공개 자료",
+    "released": "2026-10-13",
+    "length": "2:30",
+    "url": "https://dardostudios.artstation.com/projects/XaJroL",
+    "youtube": "II1cuT6eZjc",
+    "lang": "영어 자료"
+  },
+  "credit_check": "2026-12-04 공식 단편의 유튜브 설명란 크레딧을 옮기고 ArtStation 글의 크레딧과 대조했습니다. ArtStation은 Chad Greene을 Tech Artist로, Thomas De Lacroix를 'Thomas Delacroix'로 적습니다. 이 글은 유튜브 설명란을 따랐습니다.",
+  "points": [
+    {
+      "title": "얼굴 대신 고글, 실루엣에는 색 테두리",
+      "frame": "F2",
+      "body": "얼굴 안쪽은 거의 검정으로 비워 두고 빛나는 초록 고글 두 점만 남겼습니다. 모자 챙과 후드 가장자리에는 분홍·초록 색 테두리가 가늘게 붙어 검은 형태가 어두운 배경에서 떨어집니다. ArtStation 자료에 'Character Rim Light Shader'라는 항목이 따로 있습니다."
+    },
+    {
+      "title": "초록에서 붉은빛, 청보라로",
+      "frame": "F4",
+      "body": "F4에서는 푸른 후드 가장자리와 가면 장비에 붉은빛이 걸립니다. 2초 간격 정지 화면으로 전체를 보면 0:16–1:22는 초록·청록, 1:24–1:46은 붉은빛, 1:48–1:58은 청보라입니다. 조명 색이 바뀌는 자리마다 추격의 단계도 나뉘어 보입니다."
+    }
+  ],
+  "timecodes": [
+    {
+      "start": "0:09",
+      "end": "0:13",
+      "note": "초록 불빛 계단과 붉은 세로 간판이 있는 골목에 흰 붓 획이 날아들어 GHOST STRIDE 글자로 모입니다. 글자 가장자리에는 색이 살짝 어긋나 있습니다.",
+      "shots": [
+        {
+          "t": "0:09",
+          "src": "media/shots/l-ghoststride/0009_6.webp",
+          "alt": "초록 불빛 계단과 붉은 세로 간판이 있는 비 오는 골목"
+        },
+        {
+          "t": "0:11",
+          "src": "media/shots/l-ghoststride/0011_7.webp",
+          "alt": "골목 위로 흰 붓 획이 날아드는 순간"
+        },
+        {
+          "t": "0:12",
+          "src": "media/shots/l-ghoststride/0012_2.webp",
+          "alt": "붓 획이 글자로 모이는 중간"
+        },
+        {
+          "t": "0:12",
+          "src": "media/shots/l-ghoststride/0012_6.webp",
+          "alt": "다 모인 GHOST STRIDE 글자"
+        }
+      ]
+    },
+    {
+      "start": "1:23",
+      "end": "1:27",
+      "note": "인물 얼굴과 손에 붉은빛이 들어오고, 이어지는 계단 공간 전체가 붉게 바뀝니다.",
+      "shots": [
+        {
+          "t": "1:23",
+          "src": "media/shots/l-ghoststride/0123_6.webp",
+          "alt": "얼굴과 손에 붉은빛이 든 인물"
+        },
+        {
+          "t": "1:25",
+          "src": "media/shots/l-ghoststride/0125_0.webp",
+          "alt": "붉게 바뀐 계단 공간"
+        }
+      ]
+    },
+    {
+      "start": "1:57",
+      "end": "2:04",
+      "note": "그림자 괴물이 달 앞을 지나간 뒤 젖은 밤거리 컷에서 흑백 잉크 덩어리가 화면을 덮고, 소용돌이를 거쳐 Dardo 로고 모양으로 모입니다.",
+      "shots": [
+        {
+          "t": "1:57",
+          "src": "media/shots/l-ghoststride/0157_8.webp",
+          "alt": "달 앞을 지나가는 그림자 괴물"
+        },
+        {
+          "t": "1:59",
+          "src": "media/shots/l-ghoststride/0159_3.webp",
+          "alt": "젖은 밤거리 위로 덮쳐 오는 흑백 잉크 덩어리"
+        },
+        {
+          "t": "2:01",
+          "src": "media/shots/l-ghoststride/0201_7.webp",
+          "alt": "화면을 덮은 잉크 소용돌이"
+        },
+        {
+          "t": "2:02",
+          "src": "media/shots/l-ghoststride/0202_7.webp",
+          "alt": "검은 화면에 모인 Dardo 로고"
+        }
+      ]
+    }
+  ],
+  "maker_said": [
+    {
+      "text": "Control Rig(언리얼의 리깅 도구)에 크게 기대 캐릭터 디자인·환경·샷이 바뀔 때마다 언리얼 안에서 바로 고쳤다. 최종 캐릭터 아트가 끝나는 대로 리그 부품을 더하거나 뺐고, 그래서 캐릭터 아티스트가 텍스처를 마무리하는 동안 애니메이션을 시작할 수 있었다. 제작이 유동적이어서 유연성을 가장 중요하게 봤다.",
+      "who": "Dardo Studios"
+    },
+    {
+      "text": "건물은 PCG(규칙에 따라 자동으로 배치·생성하는 기능)로 만들어 크기를 조절하고 에어컨 실외기·빨래 같은 디테일을 무작위로 붙였다. 도시는 다양하게 보이면서도 최종 룩은 통제할 수 있었고 수작업이 줄었다.",
+      "who": "Dardo Studios"
+    },
+    {
+      "text": "비와 물튀김 같은 효과를 Niagara(언리얼의 효과 도구)와 커스텀 셰이더로 양식화해 영화의 그래픽 스타일에 맞췄다. 셰이더와 포스트 프로세스로 엔진 안에서 룩을 얼마나 낼 수 있는지 실험해, 엔진에서 할 일과 컴포지팅에서 할 일의 균형을 찾았다.",
+      "who": "Dardo Studios"
+    },
+    {
+      "text": "주로 언리얼 엔진으로 만들었다. 애니메이션·리깅·3D 작업은 엔진 안에서 하고, 2D FX·페인트오버·컴포지팅으로 최종 양식화 룩을 만들었다.",
+      "who": "Dardo Studios"
+    }
+  ],
+  "maker_said_note": "",
+  "takeaways": [
+    "양식화 룩을 만들 때 비·빛번짐 같은 효과를 원본 렌더 단계와 합성 단계에서 각각 짧은 시험 컷으로 만들어 보고, 고치기 편한 쪽을 고르세요. 정한 분담은 '앞단에서 끝낼 것'과 '합성에서 얹을 것'으로 표에 적어 둡니다.",
+    "배경을 반복 소품(실외기·빨래·간판)으로 채울 때는 변형 몇 가지를 먼저 만들어 무작위로 배치하고, 최종 화면에서 눈에 걸리는 것만 손으로 고치세요.",
+    "얼굴을 그리지 않는 인물이라면 빛나는 점(고글·눈) 하나를 시선의 기준으로 정하고, 가장자리에 색 테두리를 붙여 어두운 배경에서 실루엣을 떼어 보세요."
+  ],
+  "sources": [
+    {
+      "label": "Dardo Studios ArtStation (영어)",
+      "url": "https://dardostudios.artstation.com/projects/XaJroL",
+      "type": "공식"
+    },
+    {
+      "label": "공식 단편 (YouTube)",
+      "url": "https://www.youtube.com/watch?v=II1cuT6eZjc",
+      "type": "공식"
+    }
+  ],
+  "checked": {
+    "done": [
+      "제작 방식: ArtStation 글 전문과 유튜브 설명란 대조",
+      "크레딧: 유튜브 설명란, ArtStation 크레딧과 대조",
+      "0:09–0:13, 1:23–1:27, 1:57–2:04: 소리를 끄고 재생해 장면 확인",
+      "색 구분: 2초 간격 정지 화면 76장",
+      "장면 그림(2026-12-04): 공식 영상을 멈춰 확인 구간의 화면을 직접 떠서 붙였습니다"
+    ],
+    "not": [
+      "ArtStation에 실린 브레이크다운 영상(Tech Art Breakdown, Character Rigging and Posing, Character Rim Light Shader)은 재생하지 않았습니다",
+      "ArtStation 글의 게시일은 확인하지 못했습니다. work.released는 단편 공개일입니다"
+    ]
+  },
+  "said_from": "Dardo Studios의 ArtStation 글과 유튜브 설명란을 요약했습니다."
+}

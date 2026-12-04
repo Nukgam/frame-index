@@ -1,5 +1,5 @@
 /* FRAME INDEX v2 — 화면을 그리는 스크립트.
-   글은 data/articles.json 하나에만 쓴다. 이 파일은 고칠 일이 거의 없다.
+   글은 data/articles.json(목록 칸)과 data/a/<글id>.json(본문 칸)에 쓴다. 이 파일은 고칠 일이 거의 없다.
    쓰는 법은 EDITING.md 참고. */
 (function () {
   "use strict";
@@ -8,6 +8,10 @@
   var SECTION_AC = { mv: "#ff3d8b", note: "#45ecff" };
 
   var page = document.body.getAttribute("data-page");
+  // 기사마다의 공유 쪽(a/<글id>.html, tools/pages.py가 만듦)은 <base href="../">로 사이트 맨 위를 기준 삼는다.
+  // 그 쪽 안의 '#…' 이동은 맨 위 주소로 새지 않게 자기 주소를 앞에 붙인다
+  var SELF = document.querySelector("base") ? (location.pathname.match(/a\/[^/]+$/) || [""])[0] + location.search : "";
+  function artId() { return document.body.getAttribute("data-id") || new URLSearchParams(location.search).get("id"); }
   var D, byId = {}, topicById = {}, sectionById = {}, issueById = {};
 
   function esc(s) {
@@ -58,7 +62,8 @@
   }
   function topicNames(ids) { return (ids || []).map(function (t) { return topicById[t] ? topicById[t].name : t; }); }
   function sec(id) { return sectionById[id] || { name: id, en: id }; }
-  function link(e) { return e.kind === "article" ? "article.html?id=" + encodeURIComponent(e.id) : safe(e.url); }
+  // 글 주소는 공유 미리보기가 붙은 a/<글id>.html(옛 article.html?id= 주소도 그대로 열림)
+  function link(e) { return e.kind === "article" ? "a/" + encodeURIComponent(e.id) + ".html" : safe(e.url); }
   function secs(t) { var p = String(t).split(":"); return p.length === 2 ? (+p[0]) * 60 + (+p[1]) : (+p[0]) * 3600 + (+p[1]) * 60 + (+p[2]); }
   function dot(d) { return String(d || "").replace(/-/g, "."); }
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
@@ -137,7 +142,7 @@
       return '<a href="' + n[0] + '"' + (n[3] === page ? ' aria-current="page"' : "") + "><small>" + n[2] + "</small><span>" + n[1] + "</span></a>";
     }).join("");
     var top = document.getElementById("top");
-    top.innerHTML = '<a class="skip" href="#main">본문으로</a><div class="wrap"><a class="brand" href="index.html"><b>FRAME</b><i>Index</i></a><nav class="nav" aria-label="사이트">' + nav + "</nav></div>";
+    top.innerHTML = '<a class="skip" href="' + SELF + '#main">본문으로</a><div class="wrap"><a class="brand" href="index.html"><b>FRAME</b><i>Index</i></a><nav class="nav" aria-label="사이트">' + nav + "</nav></div>";
     // 꼬리: 어느 쪽에서든 맨 아래에서 메인·이번 호·지난 호·전체 목록으로 갈 수 있게
     var first = page === "home" ? '<a class="fhome" href="#top">' + ICON_U + "맨 위로<small>BACK TO TOP</small></a>"
       : '<a class="fhome" href="index.html">' + ICON_L + "메인으로<small>BACK TO MAIN</small></a>";
@@ -146,7 +151,7 @@
     }).join("");
     document.getElementById("foot").innerHTML =
       '<div class="wrap"><nav class="fnav" aria-label="아래쪽 이동">' + first + fl +
-      (page === "home" ? "" : '<a class="ftop" href="#top">맨 위로</a>') + "</nav>" +
+      (page === "home" ? "" : '<a class="ftop" href="' + SELF + '#top">맨 위로</a>') + "</nav>" +
       '<a class="big" href="index.html" aria-label="FRAME INDEX 메인으로"><span aria-hidden="true">FRAME <i>Index</i></span></a><div class="row"><span>' + esc(D.site.tagline) + "</span><span>LAST UPDATE " + esc(dot(D.site.updated)) + "</span></div></div>";
   }
 
@@ -490,11 +495,14 @@
 
   /* ---------- 기사 ---------- */
   function article() {
-    var id = new URLSearchParams(location.search).get("id");
-    var e = byId[id];
+    var e = byId[artId()];
     var main = document.getElementById("main");
     if (!e || e.kind !== "article") {
       main.innerHTML = '<div class="wrap page-head"><h1>글을 찾지 못했습니다</h1><p><a href="archive.html">전체 목록</a>에서 찾아 주세요.</p></div>';
+      return;
+    }
+    if (BODY_MISS.length) {
+      main.innerHTML = '<div class="wrap page-head"><h1>본문을 불러오지 못했습니다</h1><p>잠시 뒤 다시 열어 주세요. <a href="archive.html">전체 목록</a></p></div>';
       return;
     }
     document.title = e.title + " · " + D.site.name;
@@ -770,6 +778,10 @@
   function check() {
     var out = [], ids = {}, seen = {}, links = [];
     function bad(e, m) { out.push(["bad", (e ? e.id + ": " : "") + m]); }
+    // 목록·본문 나누기(EDITING 1절): 본문 칸은 data/a/<글id>.json에만. 목록 파일에 있으면 첫 화면·목록이 다시 무거워진다
+    LIST_BODY.forEach(function (m) { out.push(["bad", m[0] + ": 본문 칸 " + m[1].join("·") + "이 목록 파일(articles.json)에 있습니다. data/a/" + m[0] + ".json으로 옮깁니다"]); });
+    BODY_MISS.forEach(function (m) { out.push(["bad", m[0] + ": " + m[1]]); });
+    PAGE_MISS.forEach(function (id) { out.push(["bad", id + ": 공유 쪽 a/" + id + ".html이 없습니다. 저장소 맨 위에서 python tools/pages.py"]); });
     // 같은 영상·원문을 두 번 추천하지 않게: 유튜브는 영상 ID, 그 밖은 주소(앞 https://www.·끝 /·# 뒤 제외)로 견준다
     function srcKey(u) {
       if (!u) return "";
@@ -879,10 +891,32 @@
       if (!(c.frames || []).some(function (f) { return isYt(f.src); })) out.push(["", "issue " + i.id + ": 표지 글에 유튜브 장면이 없어 첫 화면 배경이 흐린 그림으로 깔립니다. 가능하면 MV 글을 표지로"]);
     });
     var arts = D.entries.filter(function (e) { return e.kind === "article"; }).length;
-    var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">EDITOR CHECK</span><h1>데이터 점검</h1><p>articles.json을 읽어 빠진 칸을 찾습니다. 빨간 줄이 0개여야 올립니다.</p></header>';
+    var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">EDITOR CHECK</span><h1>데이터 점검</h1><p>articles.json과 글마다의 본문 파일(data/a/)을 읽어 빠진 칸을 찾습니다. 빨간 줄이 0개여야 올립니다.</p></header>';
     h += '<p class="count">' + D.entries.length + " ENTRIES (ARTICLE " + arts + ") · 빨간 줄 " + out.filter(function (o) { return o[0] === "bad"; }).length + "개 · 참고 줄 " + out.filter(function (o) { return o[0] !== "bad"; }).length + "개</p>";
     h += '<ul class="check">' + (out.length ? out.map(function (o) { return '<li class="' + o[0] + '">' + esc(o[1]) + "</li>"; }).join("") : '<li class="ok">빠진 칸이 없습니다.</li>') + "</ul></div>";
     document.getElementById("main").innerHTML = h;
+  }
+
+  // 본문 칸은 글마다 data/a/<글id>.json에 따로 둔다(목록 파일이 해마다 수 MB로 커져 모든 쪽이 무거워지지 않게, 사용자 12-05 "네 추천대로").
+  // 첫 화면·주제별·지난 호·전체 목록은 목록 파일만, 기사 쪽은 그 글 하나, 점검 쪽은 모든 글의 본문을 받아 목록 칸에 합친다
+  var BODY_KEYS = ["context", "work", "sources", "points", "timecodes", "maker_said", "said_from", "maker_said_note", "takeaways", "checked", "credit_check"];
+  var BODY_MISS = [], LIST_BODY = [], PAGE_MISS = [];
+  // 점검 쪽: 글마다 공유 쪽(a/<글id>.html)이 있는지. 없으면 python tools/pages.py
+  function checkPages(list) {
+    return Promise.all(list.map(function (e) {
+      return fetch("a/" + encodeURIComponent(e.id) + ".html", { method: "HEAD", cache: "no-cache" }).then(function (r) { if (!r.ok) PAGE_MISS.push(e.id); }, function () { PAGE_MISS.push(e.id); });
+    }));
+  }
+  function loadBodies(list) {
+    return Promise.all(list.map(function (e) {
+      return fetch("data/a/" + encodeURIComponent(e.id) + ".json", { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (b) {
+        if (!b || b.id !== e.id) { BODY_MISS.push([e.id, "본문 파일 data/a/" + e.id + ".json의 id가 '" + (b && b.id) + "'입니다"]); return; }
+        Object.keys(b).forEach(function (k) { if (k !== "id") e[k] = b[k]; });
+      }).catch(function (err) { BODY_MISS.push([e.id, "본문 파일 data/a/" + e.id + ".json을 읽지 못했습니다(" + err.message + ")"]); });
+    }));
   }
 
   fetch("data/articles.json", { cache: "no-cache" }).then(function (r) {
@@ -896,13 +930,23 @@
     D.issues.forEach(function (i) { issueById[i.id] = i; });
     // 옛 주소(첫 화면 안의 #topics·#back)로 들어오면 새 쪽으로 보낸다
     if (page === "home" && /^#(topics|back)$/.test(location.hash)) { location.replace(location.hash === "#topics" ? "topics.html" : "issues.html"); return; }
+    D.entries.forEach(function (e) {
+      var k = BODY_KEYS.filter(function (x) { return e.kind === "article" && x in e; });
+      if (k.length) LIST_BODY.push([e.id, k]);
+    });
+    var one = byId[artId()];
+    var need = page === "check" ? D.entries.filter(function (e) { return e.kind === "article"; })
+      : page === "article" && one && one.kind === "article" ? [one] : [];
+    return Promise.all([loadBodies(need), page === "check" ? checkPages(need) : null]).then(draw);
+  }).catch(function (err) {
+    document.getElementById("main").innerHTML = '<div class="wrap page-head"><h1>불러오지 못했습니다</h1><p>글 목록(data/articles.json)을 읽지 못했습니다: ' + esc(err.message) + "<br>JSON 문법(쉼표·따옴표)을 먼저 확인하세요.</p></div>";
+  });
+  function draw() {
     chrome();
     ({ home: home, topics: topicsPage, back: backPage, article: article, archive: archive, check: check })[page]();
     toTop();
     // 주소의 #은 id로만 찾는다(이상한 # 값이 들어와도 화면 전체가 멈추지 않게)
     if (location.hash) { var t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {} if (t) t.scrollIntoView(); }
     restorePos();
-  }).catch(function (err) {
-    document.getElementById("main").innerHTML = '<div class="wrap page-head"><h1>불러오지 못했습니다</h1><p>글 목록(data/articles.json)을 읽지 못했습니다: ' + esc(err.message) + "<br>JSON 문법(쉼표·따옴표)을 먼저 확인하세요.</p></div>";
-  });
+  }
 })();
