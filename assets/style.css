@@ -722,3 +722,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;ba
 .main .intro .ctx{margin-top:14px}
 .main .snote{margin:-4px 0 12px;font-size:.88rem;color:var(--mute)}
 @media (max-width:720px){.main .intro .lead{font-size:1.06rem}}
+
+/* 15 · 가져올 점 그림(takeaways pics, 12-04 사용자 A안 "어두운 바탕"): 사이트 바탕과 같은 어두운 남색(#09091c) 위 밝은 회색 연필 + 글 강조색 주석.
+   칸마다 파일 하나, 그림 아래 캡션. PC는 칸 수대로 나란히(4칸은 2×2), 휴대폰은 한 줄에 하나 */
+.take li>div{min-width:0}
+.tpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin:12px 0 4px}
+.tpics.n1{grid-template-columns:minmax(0,1fr);max-width:640px}
+.tpics.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpics figure{margin:0;min-width:0}
+.tpics a{display:block;border:1px solid var(--line);overflow:hidden;background:var(--bg)}
+.tpics img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.tpics figcaption{margin-top:6px;font-size:.84rem;line-height:1.5;color:var(--mute);word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:720px){.tpics,.tpics.n3{grid-template-columns:minmax(0,1fr);gap:12px;margin-left:-60px}} /* 휴대폰: 번호 칸(52px+간격 8px)까지 써서 그림 폭을 340px 안팎으로 */

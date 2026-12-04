@@ -580,7 +580,14 @@
     var said = !!(e.maker_said && e.maker_said.length);
     // said_from: 발언 출처를 구역 머리에 한 줄로(발언마다 '(… 요약)' 꼬리표를 붙이지 않게)
     if (said) h += '<div class="h"><b>VOICES</b><span>제작진이 밝힌 것</span></div>' + (e.said_from ? '<p class="snote">' + txt(e.said_from) + "</p>" : "") + '<ul class="said">' + e.maker_said.map(function (s) { return "<li>" + txt(s.text) + "<small>" + esc(s.who || "") + "</small></li>"; }).join("") + "</ul>";
-    if (e.takeaways && e.takeaways.length) h += '<div class="h"><b>TAKEAWAYS</b><span>작업에 가져올 점</span></div><ol class="take">' + e.takeaways.map(function (x) { return "<li><p>" + txt(x) + "</p></li>"; }).join("") + "</ol>";
+    // 가져올 점은 문장 하나, 또는 {text, pics}: 공간·순서를 말하는 항목에만 칸별 설명 그림을 붙인다(12-04 사용자, A안 어두운 바탕). 그림 안에는 글자가 없고 설명은 칸마다 캡션
+    if (e.takeaways && e.takeaways.length) h += '<div class="h"><b>TAKEAWAYS</b><span>작업에 가져올 점</span></div><ol class="take">' + e.takeaways.map(function (x) {
+      var o = typeof x === "string" ? { text: x } : (x || {});
+      var pics = (o.pics || []).filter(function (p) { return p && p.src; });
+      return "<li><div><p>" + txt(o.text) + "</p>" + (pics.length ? '<div class="tpics n' + pics.length + '">' + pics.map(function (p) {
+        return '<figure><a href="' + esc(img(p.src)) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(img(p.src)) + '" alt="' + esc(p.alt || "") + '"></a>' + (p.cap ? "<figcaption>" + txt(p.cap) + "</figcaption>" : "") + "</figure>";
+      }).join("") + "</div>" : "") + "</div></li>";
+    }).join("") + "</ol>";
     h += "</div></div>";
 
     // 이어 읽기: 같은 주제가 많이 겹치는 글 → 같은 호 → 최근 호 순으로 최대 12편. 가로로 넘긴다
@@ -810,13 +817,28 @@
       // 독자 글 흐름(EDITING 6절 머리): 12-05 이후 글만 본다. 12-04까지 실린 14편은 그대로 두기로 했다(사용자 12-04 "다 고치지 말고 그냥 다음부터")
       if (edate(e) > "2026-12-04") {
         if ((e.lead || "").length > 130) out.push(["", e.id + ": 요약(lead)이 " + e.lead.length + "자입니다. 무엇·왜 두 문장(100자 안팎)으로 줄이고 배경은 context로"]);
-        var body = [e.lead, e.context].concat((e.points || []).map(function (p) { return p.body; }), (e.timecodes || []).map(function (t) { return t.note; }), e.takeaways || []).join("\n");
+        var body = [e.lead, e.context].concat((e.points || []).map(function (p) { return p.body; }), (e.timecodes || []).map(function (t) { return t.note; }), (e.takeaways || []).map(function (x) { return typeof x === "string" ? x : (x && x.text) || ""; })).join("\n");
         if (/(^|[^A-Za-z0-9])F[1-4](?![0-9])/.test(body)) out.push(["", e.id + ": 본문이 그림을 번호(F1~F4)로 부릅니다. '위 그림', '이 장면'처럼 씁니다"]);
         var how = body.match(/2초 간격|정지 화면으로|설명란을 보면|이 글은 그중|대조\)|아닙니다\)/);
         if (how) out.push(["", e.id + ": 본문에 작업 경위 말('" + how[0] + "')이 있습니다. checked로 옮깁니다"]);
       }
       if (!(e.maker_said || []).length && !e.maker_said_note) bad(e, "제작진 발언도, 못 찾았다는 메모(maker_said_note)도 없습니다");
       if (!(e.takeaways || []).length) bad(e, "takeaways 없음");
+      // 가져올 점 그림(EDITING 5절 '가져올 점 그림'): {text, pics:[{src, alt, cap}]}, 그림은 media/take/<글id>/에만
+      (e.takeaways || []).forEach(function (x, i) {
+        var where = "가져올 점 " + pad2(i + 1);
+        if (typeof x === "string") return;
+        if (!x || typeof x !== "object" || !x.text) { bad(e, where + "은 문장이거나 {\"text\": …, \"pics\": […]} 꼴로 적습니다(text 없음)"); return; }
+        var pics = x.pics || [];
+        if (!Array.isArray(pics)) { bad(e, where + "의 pics는 목록([…])으로 적습니다"); return; }
+        if (pics.length > 4) out.push(["", e.id + ": " + where + "의 그림이 " + pics.length + "칸입니다. 4칸 안으로 줄입니다"]);
+        pics.forEach(function (p, k) {
+          var w2 = where + " 그림 " + (k + 1);
+          if (!p || !p.src || !/^media\/take\//.test(p.src)) bad(e, w2 + "의 src '" + ((p && p.src) || "") + "'는 media/take/<글id>/파일 로 적습니다");
+          if (!p || !p.alt) bad(e, w2 + "에 alt(그림에 보이는 것)가 없습니다");
+          if (p && !p.cap) out.push(["", e.id + ": " + w2 + "에 캡션(cap)이 없습니다. 그림 안에 글자가 없으니 칸마다 무엇을 보는지 한 줄로"]);
+        });
+      });
       if (!(e.sources || []).length) bad(e, "sources 없음");
       if (!e.checked || !(e.checked.done || []).length) bad(e, "checked.done(무엇을 대조했나) 없음");
     });
