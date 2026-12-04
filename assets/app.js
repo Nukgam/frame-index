@@ -42,6 +42,10 @@
   function secs(t) { var p = String(t).split(":"); return p.length === 2 ? (+p[0]) * 60 + (+p[1]) : (+p[0]) * 3600 + (+p[1]) * 60 + (+p[2]); }
   function dot(d) { return String(d || "").replace(/-/g, "."); }
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>'; }
+  var ICON_L = svg("M15 4 7 12l8 8"), ICON_R = svg("m9 4 8 8-8 8"), ICON_U = svg("M5 12l7-7 7 7M12 5v15");
 
   function chips(e, withSection) {
     var h = "";
@@ -59,17 +63,17 @@
       '<img loading="lazy" src="' + esc(img(f.src)) + '" alt="' + esc(f.alt || "") + '">' +
       (opts.tag === false ? "" : '<span class="tag"><b>' + esc(f.id || "") + "</b>" + esc(f.kind || "") + "</span>") + "</a>";
   }
-  function cardHTML(e, n) {
+  function cardHTML(e, n, cover, showIssue) {
     var ext = e.kind === "link";
     var t = tcls(e.title);
     return '<a class="card" data-s="' + esc(e.section) + '" href="' + esc(link(e)) + '"' + acStyle(e) + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
       picHTML(e.thumb, e.title) +
-      '<div class="body">' + (n ? '<span class="no">' + String(n).padStart(2, "0") + "</span>" : "") +
+      '<div class="body">' + (cover ? '<span class="covtag">COVER STORY</span>' : "") + (n ? '<span class="no">' + pad2(n) + "</span>" : "") +
       '<div class="kicker">' + chips(e) + "</div>" +
       '<h3 class="' + t + '">' + esc(e.title) + "</h3>" +
       (e.title_ko ? '<p class="gloss">' + esc(e.title_ko) + "</p>" : "") +
       (e.deck ? '<p class="deck">' + esc(e.deck) + "</p>" : "") +
-      '<p class="by">' + esc(e.maker || "") + "</p></div></a>";
+      '<p class="by">' + esc(e.maker || "") + (showIssue ? '<span class="cdate">' + esc(dot(issueLabel(e.issue))) + "</span>" : "") + "</p></div></a>";
   }
   // 지난 호·이번 호 링크 목록의 한 줄(본문 글은 ARTICLE, 바깥 원문은 LINK)
   function liHTML(e) {
@@ -77,16 +81,6 @@
     var href = e.kind === "article" || e.url ? link(e) : "";
     var inner = '<span class="kind' + (ext ? "" : " art") + '">' + (ext ? "LINK" : "ARTICLE") + "</span><b" + (ext && href ? ' class="ext"' : "") + ">" + esc(e.title) + (e.title_ko ? " (" + esc(e.title_ko) + ")" : "") + "</b><small>" + esc([e.maker, e.deck || e.note].filter(Boolean).join(" · ")) + "</small>";
     return '<li data-s="' + esc(e.section) + '"' + acStyle(e) + ">" + (href ? '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + inner + "</a>" : "<span>" + inner + "</span>") + "</li>";
-  }
-  function lrowHTML(e) {
-    var ext = e.kind === "link";
-    var href = link(e);
-    var inner = (e.thumb ? picHTML(e.thumb, e.title) : '<div class="noimg">LINK</div>') +
-      '<div><div class="kicker">' + chips(e) + "</div><h3" + (ext && href ? ' class="ext"' : "") + ">" + esc(e.title) + (e.title_ko ? ' <small class="gloss">(' + esc(e.title_ko) + ")</small>" : "") + "</h3>" +
-      '<p class="deck">' + esc([e.maker, e.deck || e.note].filter(Boolean).join(" · ")) + "</p></div>" +
-      '<p class="side">' + esc(dot(issueLabel(e.issue))) + "<br>" + (ext ? "LINK" : "ARTICLE") + "</p>";
-    return href ? '<a class="lrow"' + acStyle(e) + ' href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + inner + "</a>"
-      : '<div class="lrow"' + acStyle(e) + ">" + inner + "</div>";
   }
 
   function chrome(solid) {
@@ -100,37 +94,200 @@
     }).join("");
     var top = document.getElementById("top");
     top.innerHTML = '<a class="skip" href="#main">본문으로</a><div class="wrap"><a class="brand" href="index.html"><b>FRAME</b><i>Index</i></a><nav class="nav" aria-label="사이트">' + nav + "</nav></div>";
+    // 꼬리: 어느 쪽에서든 맨 아래에서 메인·이번 호·지난 호·전체 목록으로 갈 수 있게
+    var first = page === "home" ? '<a class="fhome" href="#top">' + ICON_U + "맨 위로<small>BACK TO TOP</small></a>"
+      : '<a class="fhome" href="index.html">' + ICON_L + "메인으로<small>BACK TO MAIN</small></a>";
     document.getElementById("foot").innerHTML =
-      '<div class="wrap"><p class="big" aria-hidden="true">FRAME <i>Index</i></p><div class="row"><span>' + esc(D.site.tagline) + "</span><span>LAST UPDATE " + esc(dot(D.site.updated)) + "</span></div></div>";
+      '<div class="wrap"><nav class="fnav" aria-label="아래쪽 이동">' + first + '<a href="index.html#this">이번 호</a><a href="index.html#topics">주제별</a><a href="index.html#back">지난 호</a><a href="archive.html">전체 목록</a>' +
+      (page === "home" ? "" : '<a class="ftop" href="#top">↑ 맨 위로</a>') + "</nav>" +
+      '<a class="big" href="index.html" aria-label="FRAME INDEX 메인으로"><span aria-hidden="true">FRAME <i>Index</i></span></a><div class="row"><span>' + esc(D.site.tagline) + "</span><span>LAST UPDATE " + esc(dot(D.site.updated)) + "</span></div></div>";
+  }
+
+  // 오른쪽 아래 '맨 위로' 버튼. 테두리가 읽은 만큼 차오른다
+  function toTop() {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "totop"; b.setAttribute("aria-label", "맨 위로");
+    b.innerHTML = ICON_U + "<span>TOP</span>";
+    document.body.appendChild(b);
+    var ticking = false;
+    function upd() {
+      ticking = false;
+      var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+      b.classList.toggle("show", y > Math.min(600, max * 0.3));
+      b.style.setProperty("--p", (max > 0 ? Math.min(100, y / max * 100) : 0).toFixed(1) + "%");
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener("resize", upd);
+    // 꼬리의 이동 링크(메인으로·맨 위로)가 보이면 떠 있는 단추는 숨긴다(휴대폰에서 '메인으로'를 가리지 않게)
+    var fn = document.querySelector(".fnav");
+    if (fn && "IntersectionObserver" in window) new IntersectionObserver(function (es) { b.classList.toggle("infoot", es[0].isIntersecting); }).observe(fn);
+    b.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      var br = document.querySelector(".brand"); if (br) br.focus({ preventScroll: true });
+    });
+    upd();
+  }
+
+  // 가로로 넘기는 카드 줄(이어 읽기 등): 양옆 화살표는 한 화면씩, 손가락·트랙패드로 밀어도 된다
+  function railHTML(inner, label) {
+    return '<div class="rail"><button class="rbtn prev" type="button" aria-label="' + esc(label) + ' 앞으로">' + ICON_L + "</button>" +
+      '<div class="rail-track" role="region" aria-label="' + esc(label) + '" tabindex="0">' + inner + "</div>" +
+      '<button class="rbtn next" type="button" aria-label="' + esc(label) + ' 더 보기">' + ICON_R + "</button></div>";
+  }
+  function initRails(root) {
+    each(".rail", function (r) {
+      var t = r.querySelector(".rail-track"), p = r.querySelector(".prev"), n = r.querySelector(".next");
+      var cnt = r.parentNode.querySelector(".rcount");
+      function gap() { return parseFloat(getComputedStyle(t).columnGap) || 0; }
+      function step() { var c = t.firstElementChild; return c ? c.getBoundingClientRect().width + gap() : t.clientWidth; }
+      function per() { return Math.max(1, Math.round((t.clientWidth + gap()) / step())); }
+      function upd() {
+        var max = t.scrollWidth - t.clientWidth;
+        p.disabled = t.scrollLeft <= 2; n.disabled = t.scrollLeft >= max - 2;
+        r.classList.toggle("static", max <= 2);
+        if (cnt) {
+          var tot = t.children.length, a = Math.min(tot, Math.round(t.scrollLeft / step()) + 1), b = Math.min(tot, a + per() - 1);
+          cnt.textContent = pad2(a) + (b > a ? "–" + pad2(b) : "") + " / " + pad2(tot);
+        }
+      }
+      function go(d) { t.scrollBy({ left: d * step() * per(), behavior: reduce ? "auto" : "smooth" }); }
+      p.addEventListener("click", function () { go(-1); });
+      n.addEventListener("click", function () { go(1); });
+      t.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true });
+      t.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight") { ev.preventDefault(); go(1); } else if (ev.key === "ArrowLeft") { ev.preventDefault(); go(-1); }
+      });
+      window.addEventListener("resize", upd);
+      upd();
+    }, root);
+  }
+
+  // 첫 화면 표지 슬라이드: 배경·글 상자·프레임 띠를 한 장씩 바꾸고 강조색(--ac)도 그 글의 색으로 옮긴다
+  function heroSrc(e, want) {
+    var fr = e.frames || [];
+    function byFid(id) { return fr.filter(function (f) { return f.id === id; })[0]; }
+    if (want) { var w = byFid(want) || fr[0]; return w ? w.src : e.thumb; } // 표지 글: 호의 hero → 첫 프레임
+    if (e.hero && byFid(e.hero)) return byFid(e.hero).src;               // 다른 글: 글의 hero → 유튜브 썸네일 → 유튜브 프레임 → 썸네일
+    if (isYt(e.thumb)) return e.thumb;
+    var y = fr.filter(function (f) { return isYt(f.src); })[0];
+    return y ? y.src : (e.thumb || (fr[0] || {}).src);
+  }
+  function heroCard(e, i) {
+    var u = esc(link(e));
+    var h = '<span class="sticker">' + (i === 0 ? "COVER<br>STORY" : "ISSUE<b>" + pad2(i + 1) + "</b>") + '</span><div class="kicker">' + chips(e) + "</div>";
+    h += '<h2 class="ct ' + tcls(e.title) + longCls(e.title) + '"><a href="' + u + '">' + esc(e.title) + "</a></h2>";
+    if (e.title_ko) h += '<p class="gloss">' + esc(e.title_ko) + "</p>";
+    h += '<p class="cd">' + esc(e.deck) + "</p>";
+    if (e.lead) h += '<p class="cl">' + txt(e.lead) + "</p>";
+    return h + '<p class="by">' + esc(e.maker) + '</p><a class="btn" href="' + u + '">READ THE STORY →</a>';
+  }
+  function heroSlider() {
+    var hero = document.getElementById("hero");
+    if (!hero) return;
+    var bgs = hero.querySelectorAll(".hero-bg>.hb"), figs = hero.querySelectorAll(".hfigs>div"), cards = hero.querySelectorAll(".hcards>.cover-card"), strips = hero.querySelectorAll(".hstrips>.strip"), pips = hero.querySelectorAll(".pip");
+    var live = hero.querySelector(".hlive");
+    var N = cards.length, cur = -1;
+    var acs = Array.prototype.map.call(cards, function (c) { return c.style.getPropertyValue("--ac"); });
+    var titles = Array.prototype.map.call(cards, function (c) { var t = c.querySelector("h2"); return t ? t.textContent : ""; });
+    function load(i) {
+      i = (i + N) % N;
+      [bgs[i], figs[i], strips[i]].forEach(function (box) {
+        if (box) each("img[data-src]", function (im) { if (!im.getAttribute("src")) im.src = im.dataset.src; }, box);
+      });
+    }
+    function swap(list, i, dir) {
+      Array.prototype.forEach.call(list, function (el, k) {
+        if (k === i) {
+          if (dir && !reduce) { el.style.transition = "none"; el.style.transform = "translateX(" + (dir * 40) + "px)"; void el.offsetWidth; el.style.transition = ""; }
+          el.style.transform = ""; el.classList.add("on"); el.removeAttribute("aria-hidden"); el.inert = false;
+        } else {
+          if (el.classList.contains("on") && dir && !reduce) el.style.transform = "translateX(" + (-dir * 40) + "px)";
+          el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); el.inert = true;
+        }
+      });
+    }
+    function show(i, dir) {
+      i = (i + N) % N;
+      if (i === cur) return;
+      var old = cur; cur = i;
+      // 글 상자 안(제목·버튼)에 초점이 있었으면 새 글 상자의 제목으로 옮긴다(숨는 상자에 초점이 갇히지 않게)
+      var had = old > -1 && cards[old].contains(document.activeElement);
+      load(i); load(i + 1); load(i - 1);
+      // 배경은 그림이 다 불러와진 뒤에 바꾼다(느린 연결에서 빈 배경이 보이지 않게). 그동안 앞 배경을 그대로 둔다
+      function setBg() {
+        if (cur !== i) return;
+        Array.prototype.forEach.call(bgs, function (b, k) { b.classList.toggle("on", k === i); });
+        Array.prototype.forEach.call(figs, function (b, k) { b.classList.toggle("on", k === i); });
+        hero.classList.toggle("flat", bgs[i].classList.contains("flat"));
+      }
+      var im = bgs[i].querySelector("img");
+      if (!im || (im.complete && im.naturalWidth)) setBg();
+      else { im.addEventListener("load", setBg, { once: true }); im.addEventListener("error", setBg, { once: true }); }
+      hero.style.setProperty("--ac", acs[i]);
+      swap(cards, i, dir); swap(strips, i, dir);
+      Array.prototype.forEach.call(pips, function (p, k) { p.setAttribute("aria-current", k === i ? "true" : "false"); });
+      var c = hero.querySelector(".hcount b"); if (c) c.textContent = pad2(i + 1);
+      if (had) { var tl = cards[i].querySelector("h2 a"); if (tl) tl.focus({ preventScroll: true }); }
+      if (live && old > -1) live.textContent = pad2(i + 1) + " / " + pad2(N) + " · " + titles[i];
+    }
+    show(0, 0);
+    if (N < 2) return;
+    each(".prev", function (b) { b.addEventListener("click", function () { show(cur - 1, -1); }); }, hero);
+    each(".next", function (b) { b.addEventListener("click", function () { show(cur + 1, 1); }); }, hero);
+    Array.prototype.forEach.call(pips, function (p, k) { p.addEventListener("click", function () { show(k, k > cur ? 1 : -1); }); });
+    hero.addEventListener("keydown", function (ev) {
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      var tg = ev.target;
+      if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
+      if (ev.key === "ArrowRight") show(cur + 1, 1); else if (ev.key === "ArrowLeft") show(cur - 1, -1);
+    });
+    var sx = null, sy = 0;
+    hero.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse") { sx = ev.clientX; sy = ev.clientY; } });
+    hero.addEventListener("pointercancel", function () { sx = null; });
+    hero.addEventListener("pointerup", function (ev) {
+      if (sx === null) return;
+      var dx = ev.clientX - sx, dy = ev.clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
   }
 
   /* ---------- 첫 화면 ---------- */
   function home() {
     var issues = D.issues.filter(function (i) { return i.date; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    var cur = issues[0];
+    // 이번 호 = 본문 글이 있는 가장 최근 호(새 호를 먼저 만들고 글을 아직 안 넣었을 때 첫 화면이 깨지지 않게. 점검 화면은 빨간 줄로 알린다)
+    var cur = issues.filter(function (i) { return D.entries.some(function (e) { return e.issue === i.id && e.kind === "article"; }); })[0];
+    if (!cur) { document.getElementById("main").innerHTML = '<div class="wrap page-head"><h1>아직 실린 글이 없습니다</h1></div>'; return; }
     var curEntries = D.entries.filter(function (e) { return e.issue === cur.id; });
-    var cover = byId[cur.cover] || curEntries.filter(function (e) { return e.kind === "article"; })[0];
+    var cover = (byId[cur.cover] && byId[cur.cover].kind === "article" && byId[cur.cover].issue === cur.id ? byId[cur.cover] : null) || curEntries.filter(function (e) { return e.kind === "article"; })[0];
     var rest = curEntries.filter(function (e) { return e !== cover; });
     var arts = curEntries.filter(function (e) { return e.kind === "article"; }).length;
-    var frames = (cover.frames || []).slice(0, 4);
-    // 첫 화면 배경: 호의 hero(프레임 id) → F3 → 첫 프레임 → 썸네일
-    var heroId = cur.hero || "F3";
-    var bg = (cover.frames || []).filter(function (f) { return f.id === heroId; })[0] || frames[0] || { src: cover.thumb };
-    var ct = tcls(cover.title) + longCls(cover.title);
-    // 표지 배경이 유튜브 장면이 아니면(강연 슬라이드 등) 흐리고 어둡게 깔아 글자와 부딪치지 않게 한다
-    var flat = !isYt(bg.src);
-
-    var h = '<section class="hero' + (flat ? " flat" : "") + '"' + acStyle(cover) + '><div class="hero-bg"><img src="' + esc(img(bg.src)) + '" alt=""></div>';
+    // 표지 슬라이드: 표지 글이 01, 그 뒤로 이번 호 본문 글. 배경 그림은 처음엔 주소만 두고(data-src) 보일 차례에 불러온다
+    var slides = [cover].concat(curEntries.filter(function (e) { return e !== cover && e.kind === "article"; }));
+    var N = slides.length;
+    var bgsrc = slides.map(function (e, i) { return heroSrc(e, i === 0 ? (cur.hero || "F3") : null); });
+    // 유튜브 장면이 아니면(강연 슬라이드 등) 흐리고 어둡게 깔고, 넓은 화면에서는 그 그림을 오른쪽에 읽을 수 있는 크기로 한 장 더 띄운다
+    var h = '<section class="hero" id="hero" aria-roledescription="carousel" aria-label="이번 호 글 넘겨 보기"' + acStyle(cover) + '><div class="hero-bg">' +
+      bgsrc.map(function (s) { return '<div class="hb' + (isYt(s) ? "" : " flat") + '"><img alt="" data-src="' + esc(img(s)) + '"></div>'; }).join("") + "</div>";
+    h += '<div class="hfigs" aria-hidden="true">' + bgsrc.map(function (s) { return "<div>" + (isYt(s) ? "" : '<img alt="" data-src="' + esc(img(s)) + '">') + "</div>"; }).join("") + "</div>";
+    h += '<p class="sr hlive" aria-live="polite"></p>';
     h += '<p class="vlabel">WEEKLY MOTION JOURNAL — <b>' + esc(dot(cur.date)) + "</b> ISSUE</p>";
     h += '<div class="wrap hero-in"><h1 class="mast" aria-label="FRAME INDEX"><span class="m1">FRAME</span><span class="m2">Index</span></h1>';
-    h += '<div class="cover-card"><span class="sticker">COVER<br>STORY</span><div class="kicker">' + chips(cover) + "</div>";
-    h += '<h2 class="ct ' + ct + '"><a href="' + esc(link(cover)) + '">' + esc(cover.title) + "</a></h2>";
-    if (cover.title_ko) h += '<p class="gloss">' + esc(cover.title_ko) + "</p>";
-    h += '<p class="cd">' + esc(cover.deck) + "</p>";
-    if (cover.lead) h += '<p class="cl">' + txt(cover.lead) + "</p>";
-    h += '<p class="by">' + esc(cover.maker) + '</p><a class="btn" href="' + esc(link(cover)) + '">READ THE STORY →</a></div>';
-    if (frames.length) h += '<div class="strip">' + frames.map(function (f) { return '<a href="' + esc(link(cover)) + '"><img src="' + esc(img(f.src)) + '" alt="' + esc(f.alt || "") + '"><b>' + esc(f.id) + "</b></a>"; }).join("") + "</div>";
-    h += "</div></section>";
+    h += '<div class="hstack hcards">' + slides.map(function (e, i) {
+      return '<div class="cover-card" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " / " + N + '"' + acStyle(e) + ">" + heroCard(e, i) + "</div>";
+    }).join("") + "</div>";
+    h += '<div class="hstack hstrips">' + slides.map(function (e) {
+      return '<div class="strip"' + acStyle(e) + ">" + (e.frames || []).slice(0, 4).map(function (f) {
+        return '<a href="' + esc(link(e)) + '" tabindex="-1"><img data-src="' + esc(img(f.src)) + '" alt="' + esc(f.alt || "") + '"' + (isYt(f.src) ? "" : ' class="contain"') + "><b>" + esc(f.id) + "</b></a>";
+      }).join("") + "</div>";
+    }).join("") + "</div>";
+    if (N > 1) {
+      h += '<div class="hctl"><button class="carrow prev" type="button" aria-label="이전 글">' + ICON_L + '</button><div class="pips">' +
+        slides.map(function (e, i) { return '<button type="button" class="pip"' + acStyle(e) + ' aria-label="' + (i + 1) + "번째 글: " + esc(e.title) + '"><span></span></button>'; }).join("") +
+        '</div><p class="hcount" aria-hidden="true"><b>01</b> / ' + pad2(N) + '</p><button class="carrow next" type="button" aria-label="다음 글">' + ICON_R + "</button></div>";
+    }
+    h += "</div>";
+    if (N > 1) h += '<button class="harrow prev" type="button" aria-label="이전 글">' + ICON_L + '<span>PREV</span></button><button class="harrow next" type="button" aria-label="다음 글">' + ICON_R + "<span>NEXT</span></button>";
+    h += "</section>";
 
     // 흐르는 띠
     var words = ["FRAME INDEX", dot(cur.date) + " ISSUE", "MV 상영관", "MV THEATER", "제작 노트", "MAKING NOTES", "フレーム・インデックス", "본문 " + arts + "편"];
@@ -142,10 +299,9 @@
     h += '<div class="tabs" role="group" aria-label="이번 호 분류"><button data-f="" aria-pressed="true">ALL<small>전체</small></button>' +
       D.sections.map(function (s) { return '<button data-f="' + esc(s.id) + '" aria-pressed="false">' + esc(s.en) + "<small>" + esc(s.name) + "</small></button>"; }).join("") + "</div></div>";
     if (cur.note) h += '<p class="issue-note">' + txt(cur.note) + "</p>";
-    // 본문 글은 포스터 카드, 링크 추천은 그림이 없으니 아래 납작한 목록으로
-    var restArts = rest.filter(function (e) { return e.kind === "article"; });
+    // 본문 글은 포스터 카드(표지 글이 01, 표지 슬라이드와 같은 순서), 링크 추천은 그림이 없으니 아래 납작한 목록으로
     var restLinks = rest.filter(function (e) { return e.kind !== "article"; });
-    if (restArts.length) h += '<div class="posters" id="cur-rows">' + restArts.map(function (e, i) { return cardHTML(e, i + 2); }).join("") + "</div>";
+    h += '<div class="posters" id="cur-rows">' + slides.map(function (e, i) { return cardHTML(e, i + 1, i === 0); }).join("") + "</div>";
     if (restLinks.length) h += '<div class="links" id="cur-links"><p class="links-h"><b>LINKS</b>링크 추천 · 바깥 원문으로 갑니다</p><ul>' + restLinks.map(liHTML).join("") + "</ul></div>";
     h += "</div></section>";
 
@@ -170,7 +326,7 @@
 
     // 지난 호: 첫 화면에는 최근 BACK_MAX개만. 나머지(날짜 없는 초기 기록 포함)는 전체 목록의 호 필터로
     var BACK_MAX = 6;
-    var older = issues.slice(1).concat(D.issues.filter(function (i) { return !i.date; }));
+    var older = issues.filter(function (i) { return i !== cur; }).concat(D.issues.filter(function (i) { return !i.date; }));
     var back = older.slice(0, BACK_MAX), hiddenN = older.length - back.length;
     h += '<section class="sec" id="back"><div class="wrap"><div class="sh"><span class="ghost" aria-hidden="true">BACK ISSUES</span><h2>지난 호</h2><p><span class="kind art" style="display:inline">ARTICLE</span> 이 사이트에서 읽는 글 &nbsp; <span class="kind" style="display:inline">LINK</span> 바깥 원문으로 가는 추천</p></div><div class="issues">';
     h += back.map(function (i) {
@@ -191,7 +347,7 @@
       g.className = "posters" + (c ? " c" + c : "");
     }
     balance();
-    var btns = document.querySelectorAll("[data-f]");
+    heroSlider();
     each("[data-f]", function (b) {
       b.addEventListener("click", function () {
         each("[data-f]", function (x) { x.setAttribute("aria-pressed", String(x === b)); });
@@ -225,8 +381,13 @@
     h += '<h1 class="ct ' + t + longCls(e.title) + '">' + esc(e.title) + "</h1>";
     if (e.title_ko) h += '<p class="gloss">' + esc(e.title_ko) + "</p>";
     h += '<p class="cd">' + esc(e.deck) + "</p>";
-    var hud = [["MAKER", e.maker], ["FORMAT", w.format], ["RELEASE", w.released], ["LENGTH", w.length]].filter(function (r) { return r[1]; });
-    h += '<dl class="hud">' + hud.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl></div></section>";
+    // ORIGINAL: 외국어 원문을 읽고 쓴 글이면 원문 언어와 원문 링크, WRITTEN: 옛 링크를 글로 바꾼 날(실린 호와 다를 때)
+    var hud = [["MAKER", e.maker], ["FORMAT", w.format], ["RELEASE", w.released], ["LENGTH", w.length], ["ORIGINAL", w.lang], ["WRITTEN", e.written]].filter(function (r) { return r[1]; });
+    h += '<dl class="hud">' + hud.map(function (r) {
+      var v = esc(r[1]);
+      if (r[0] === "ORIGINAL" && w.url) v = '<a class="ext" href="' + esc(w.url) + '" target="_blank" rel="noopener noreferrer">' + v + "</a>";
+      return "<div><dt>" + r[0] + "</dt><dd>" + v + "</dd></div>";
+    }).join("") + "</dl></div></section>";
 
     // 프레임판: 본문 '보는 점'에서 이미 다 보여 주는 그림이면 생략(같은 그림 두 번 방지)
     var used = (e.points || []).map(function (p) { return p.frame; });
@@ -276,14 +437,16 @@
     }
     h += "</div></div>";
 
-    // 같은 주제로 이어 읽기
-    var rel = D.entries.filter(function (x) { return x.kind === "article" && x !== e; }).map(function (x) {
+    // 이어 읽기: 같은 주제가 많이 겹치는 글 → 같은 호 → 최근 호 순으로 최대 12편. 가로로 넘긴다
+    var rel = D.entries.filter(function (x) { return x.kind === "article" && x !== e; }).map(function (x, k) {
       var s = (x.topics || []).filter(function (tp) { return (e.topics || []).indexOf(tp) > -1; }).length * 2 + (x.issue === e.issue ? 1 : 0);
-      return { x: x, s: s };
-    }).filter(function (o) { return o.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 4);
-    if (rel.length) h += '<section class="sec next"><div class="sh"><span class="ghost" aria-hidden="true">NEXT READ</span><h2>같은 주제로 이어 읽기</h2></div><div class="posters">' + rel.map(function (o) { return cardHTML(o.x); }).join("") + "</div></section>";
+      return { x: x, s: s, d: (issueById[x.issue] || {}).date || "0", k: k };
+    }).sort(function (a, b) { return b.s - a.s || (a.d === b.d ? a.k - b.k : (a.d < b.d ? 1 : -1)); }).slice(0, 12);
+    if (rel.length) h += '<section class="sec nextread"><div class="sh"><span class="ghost" aria-hidden="true">NEXT READ</span><h2>이어 읽기</h2><p class="rcount" aria-hidden="true"></p></div>' +
+      railHTML(rel.map(function (o) { return cardHTML(o.x); }).join(""), "이어 읽을 글") + "</section>";
     h += "</div>";
     main.innerHTML = h;
+    initRails(main);
 
     // 영상: 누를 때만 불러온다(처음부터 유튜브를 띄우지 않음)
     each("[data-t]", function (b) {
@@ -306,17 +469,57 @@
       return '<div class="line"><span class="lab">' + name + '</span><div class="tabs" data-key="' + key + '">' +
         [["", "ALL", ""]].concat(items).map(function (o) { return '<button data-v="' + esc(o[0]) + '" aria-pressed="' + (st[key] === o[0]) + '">' + esc(o[1]) + (o[2] ? "<small>" + esc(o[2]) + "</small>" : "") + "</button>"; }).join("") + "</div></div>";
     }
-    var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">ALL ENTRIES</span><h1>전체 목록</h1><p>본문 글과 링크 추천을 한곳에서 찾습니다.</p></header>';
-    h += '<div class="filters"><div class="line"><span class="lab">SEARCH</span><input class="search" type="search" placeholder="제목·제작자·크레딧 이름" value="' + esc(st.text) + '" aria-label="검색"></div>';
+    // 필터는 접어 두고(고른 것만 칩으로), 글을 먼저 보이게 한다. 주제·분류·호로 들어오면 그 이름이 머리 제목이 된다
+    var LAB = { kind: "TYPE", section: "SECTION", topic: "TOPIC", issue: "ISSUE" };
+    function label(key, v) {
+      if (key === "kind") return v === "article" ? "본문 글" : "링크";
+      if (key === "section") return sec(v).name;
+      if (key === "topic") return topicById[v] ? topicById[v].name : v;
+      if (key === "issue") { var i = issueById[v]; return i ? (i.date ? dot(i.date) : i.label) : v; }
+      return v;
+    }
+    var h = '<div class="wrap"><header class="page-head" id="ahead"></header>';
+    h += '<div class="sbar"><input class="search" type="search" placeholder="제목·제작자·크레딧 이름" value="' + esc(st.text) + '" aria-label="검색">' +
+      '<button class="ftoggle" type="button" aria-expanded="false" aria-controls="fpanel">FILTER<small>필터</small><b class="fnum"></b>' + svg("m6 9 6 6 6-6") + "</button></div>";
+    h += '<div class="afs" id="afs"></div>';
+    h += '<div class="filters" id="fpanel" hidden>';
     h += group("TYPE", "kind", [["article", "ARTICLE", "본문"], ["link", "LINK", "링크"]]);
     h += group("SECTION", "section", D.sections.map(function (s) { return [s.id, s.en, s.name]; }));
     h += group("TOPIC", "topic", D.topics.map(function (t) { return [t.id, t.en, t.name]; }));
-    h += group("ISSUE", "issue", issues.map(function (i) { return [i.id, i.date ? dot(i.date) : "EARLY", i.date ? "" : i.label]; }));
-    h += '</div><p class="count" id="count"></p><div class="list" id="list"></div></div>';
+    // 호는 매주 늘어나므로 단추 대신 고르기 상자로
+    h += '<div class="line"><span class="lab">ISSUE</span><select class="isel" aria-label="호 고르기"><option value="">ALL · 모든 호</option>' +
+      issues.map(function (i) { return '<option value="' + esc(i.id) + '"' + (st.issue === i.id ? " selected" : "") + ">" + esc(i.date ? dot(i.date) : i.label) + "</option>"; }).join("") + "</select></div>";
+    h += '</div><p class="count" id="count"></p><div id="list"></div></div>';
     document.getElementById("main").innerHTML = h;
+    var panel = document.getElementById("fpanel"), tog = document.querySelector(".ftoggle");
 
     function hay(e) { return [e.title, e.title_ko, e.deck, e.maker, e.note, e.lead].concat((e.credits || []).map(function (c) { return c.name; })).join(" ").toLowerCase(); }
-    function draw() {
+    function head() {
+      var g, en, ko, p;
+      if (st.topic && topicById[st.topic]) { g = topicById[st.topic]; en = g.en || g.name; ko = g.name; p = g.hint; }
+      else if (st.section && sectionById[st.section]) { g = sectionById[st.section]; en = g.en; ko = g.name; p = g.hint; }
+      else if (st.issue && issueById[st.issue]) { g = issueById[st.issue]; en = "ISSUE"; ko = (g.date ? dot(g.date) : g.label) + " 호"; p = g.note; }
+      else { en = "ALL ENTRIES"; ko = "전체 목록"; p = "지금까지 실린 글을 한곳에서 찾습니다."; }
+      document.getElementById("ahead").innerHTML = '<span class="ghost" aria-hidden="true">' + esc(en) + "</span><h1>" + esc(ko) + "</h1>" + (p ? "<p>" + txt(p) + "</p>" : "");
+      document.title = ko + " · " + D.site.name;
+    }
+    function chipsBar() {
+      var keys = ["topic", "section", "issue", "kind"].filter(function (k) { return st[k]; });
+      var n = keys.length + (st.text.trim() ? 1 : 0);
+      document.querySelector(".fnum").textContent = n ? n : "";
+      var b = keys.map(function (k) { return '<button type="button" data-k="' + k + '" aria-label="' + esc(label(k, st[k])) + ' 필터 빼기"><small>' + LAB[k] + "</small>" + esc(label(k, st[k])) + "<i>×</i></button>"; });
+      if (st.text.trim()) b.push('<button type="button" data-k="text" aria-label="검색어 지우기"><small>SEARCH</small>' + esc(st.text.trim()) + "<i>×</i></button>");
+      if (n > 1) b.push('<button type="button" class="clear" data-k="*">모두 지우기</button>');
+      document.getElementById("afs").innerHTML = b.join("");
+    }
+    function sync() {
+      each(".filters .tabs", function (g) { each("button", function (x) { x.setAttribute("aria-pressed", String(x.dataset.v === st[g.dataset.key])); }, g); });
+      document.querySelector(".isel").value = st.issue;
+    }
+    // 글이 많아지면 24편씩 끊어 보이고 '더 보기'로 잇는다
+    var PAGE = 24, limit = PAGE;
+    function draw(keep) {
+      if (!keep) limit = PAGE;
       var t = st.text.trim().toLowerCase();
       var out = D.entries.filter(function (e) {
         return (!st.kind || e.kind === st.kind) && (!st.section || e.section === st.section) &&
@@ -325,21 +528,41 @@
         var da = (issueById[a.issue] || {}).date || "0", db = (issueById[b.issue] || {}).date || "0";
         return da === db ? (a.kind === "article" ? -1 : 1) : (da < db ? 1 : -1);
       });
-      document.getElementById("count").textContent = out.length + " ENTRIES" + (st.topic ? " · 주제는 본문 글에만 붙어 있습니다" : "");
-      document.getElementById("list").innerHTML = out.length ? out.map(lrowHTML).join("") : '<p class="empty">맞는 글이 없습니다.</p>';
+      var arts = out.filter(function (e) { return e.kind === "article"; }), links = out.filter(function (e) { return e.kind !== "article"; });
+      head(); chipsBar();
+      document.getElementById("count").textContent = arts.length + " ARTICLES" + (links.length ? " · " + links.length + " LINKS" : "");
+      var l = "";
+      if (arts.length) l += '<div class="posters">' + arts.slice(0, limit).map(function (e) { return cardHTML(e, 0, false, true); }).join("") + "</div>";
+      if (arts.length > limit) l += '<p class="more"><button type="button">MORE<small>' + (arts.length - limit) + "편 더 보기</small></button></p>";
+      if (links.length) l += '<div class="links"><p class="links-h"><b>LINKS</b>아직 본문 글로 바꾸지 않은 링크 · 바깥 원문으로 갑니다</p><ul>' + links.map(liHTML).join("") + "</ul></div>";
+      document.getElementById("list").innerHTML = l || '<p class="empty">맞는 글이 없습니다. 위의 필터 칩을 지워 보세요.</p>';
       var p = new URLSearchParams();
       Object.keys(st).forEach(function (k) { if (st[k]) p.set(k === "text" ? "q" : k, st[k]); });
       history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
     }
+    tog.addEventListener("click", function () {
+      var open = tog.getAttribute("aria-expanded") !== "true";
+      tog.setAttribute("aria-expanded", String(open)); panel.hidden = !open;
+    });
     each(".filters .tabs", function (g) {
       g.addEventListener("click", function (ev) {
         var b = ev.target.closest("button"); if (!b) return;
-        st[g.dataset.key] = b.dataset.v;
-        each("button", function (x) { x.setAttribute("aria-pressed", String(x === b)); }, g);
-        draw();
+        st[g.dataset.key] = b.dataset.v; sync(); draw();
       });
     });
+    document.getElementById("afs").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      var k = b.dataset.k;
+      if (k === "*") { Object.keys(st).forEach(function (x) { st[x] = ""; }); }
+      else st[k] = "";
+      if (k === "text" || k === "*") document.querySelector(".search").value = "";
+      sync(); draw();
+    });
     document.querySelector(".search").addEventListener("input", function (ev) { st.text = ev.target.value; draw(); });
+    document.querySelector(".isel").addEventListener("change", function (ev) { st.issue = ev.target.value; draw(); });
+    document.getElementById("list").addEventListener("click", function (ev) {
+      if (ev.target.closest(".more button")) { limit += PAGE; draw(true); }
+    });
     draw();
   }
 
@@ -376,7 +599,8 @@
         if (L < 0.08) bad(e, "accent " + e.accent + "가 너무 어둡습니다(밝기 " + L.toFixed(2) + ", 0.2 이상 권장)");
         else if (L < 0.18) out.push(["", e.id + ": accent " + e.accent + "가 조금 어둡습니다(밝기 " + L.toFixed(2) + ", 0.2 이상 권장)"]);
       }
-      if (e.kind === "link") { if (!e.url) out.push(["", e.id + ": 링크 주소 없음(원래 기록에 없던 것이면 괜찮음)"]); if (!e.note) out.push(["", e.id + ": 한 줄 소개(note) 비어 있음"]); return; }
+      // 링크 추천은 2026-12-04부터 새로 만들지 않고, 남은 것은 원문을 읽어 본문 글로 바꾼다(EDITING 4절)
+      if (e.kind === "link") { out.push(["", e.id + ": 아직 링크입니다. 원문을 읽고 본문 글로 바꿀 차례" + (e.url ? "" : "(원문 주소 없음 — 먼저 찾아야 함)")]); return; }
       if (!e.accent) out.push(["", e.id + ": accent(강조색) 없음 — 분류 기본색을 씁니다"]);
       ["title", "deck", "maker", "lead", "thumb", "credit_check"].forEach(function (k) { if (!e[k]) bad(e, k + " 비어 있음"); });
       [e.thumb].concat((e.frames || []).map(function (fr) { return fr.src; })).forEach(function (src) {
@@ -392,6 +616,9 @@
       if (!(e.sources || []).length) bad(e, "sources 없음");
       if (!e.checked || !(e.checked.done || []).length) bad(e, "checked.done(무엇을 대조했나) 없음");
     });
+    var latest = D.issues.filter(function (i) { return i.date; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
+    if (latest && !D.entries.some(function (e) { return e.issue === latest.id && e.kind === "article"; }))
+      out.push(["bad", "issue " + latest.id + ": 가장 최근 호에 본문 글이 없습니다. 첫 화면은 그 앞 호를 이번 호로 보여 줍니다"]);
     D.issues.forEach(function (i) {
       if (!i.cover) return;
       var c = byId[i.cover];
@@ -418,6 +645,7 @@
     D.issues.forEach(function (i) { issueById[i.id] = i; });
     chrome();
     ({ home: home, article: article, archive: archive, check: check })[page]();
+    toTop();
     if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
   }).catch(function (err) {
     document.getElementById("main").innerHTML = '<div class="wrap page-head"><h1>불러오지 못했습니다</h1><p>글 목록(data/articles.json)을 읽지 못했습니다: ' + esc(err.message) + "<br>JSON 문법(쉼표·따옴표)을 먼저 확인하세요.</p></div>";
