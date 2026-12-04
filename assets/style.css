@@ -101,6 +101,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;bac
 
 /* 포스터 카드 */
 .posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:22px}
+@media (min-width:1081px){.posters.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.posters.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.posters.c5{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg3),var(--bg2) 60%);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);transition:transform .3s}
 .card[hidden]{display:none}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--ac) 24%,transparent));pointer-events:none}

@@ -182,11 +182,21 @@
     h += '</div><p class="count"><a href="archive.html">' + (hiddenN ? "지난 호 " + hiddenN + "개 더 · " : "") + "ALL ENTRIES — 전체 목록에서 찾기 →</a></p></div></section>";
 
     document.getElementById("main").innerHTML = h;
+    // 카드가 5장을 넘으면 마지막 줄에 한두 장만 남지 않게 줄마다 같은 수로 나눈다(6→3+3, 7→4+3, 8→4+4). 넓은 화면에서만 적용(style.css .posters.cN)
+    function balance() {
+      var g = document.getElementById("cur-rows");
+      if (!g) return;
+      var n = g.querySelectorAll(".card:not([hidden])").length;
+      var c = n > 5 ? Math.ceil(n / Math.ceil(n / 5)) : 0;
+      g.className = "posters" + (c ? " c" + c : "");
+    }
+    balance();
     var btns = document.querySelectorAll("[data-f]");
     each("[data-f]", function (b) {
       b.addEventListener("click", function () {
         each("[data-f]", function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         each("#cur-rows .card, #cur-links li", function (r) { r.hidden = !!b.dataset.f && r.dataset.s !== b.dataset.f; });
+        balance();
       });
     });
     document.title = D.site.name + " · " + dot(cur.date) + " ISSUE";
