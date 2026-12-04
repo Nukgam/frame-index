@@ -707,3 +707,18 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;ba
 .tc .see{margin-top:8px;font-size:.9rem;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.scn img{transition:none}}
 @media (max-width:720px){.shots.n3,.shots.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{gap:12px 8px}}
+
+/* 13. 확인 구간: 왼쪽 큰 재생 단추 칸을 없애고 구간 이름을 설명 위 한 줄로(12-04 사용자 "자리만 차지").
+   장면 그림이 없는 구간만 구간 이름이 작은 재생 단추가 된다 */
+.tc li{display:block}
+.tc .rng{margin:0 0 6px;font:800 1rem/1.2 var(--disp);letter-spacing:.08em;color:var(--ac)}
+.tc .rng button,.tc .rng a.lab{font:inherit;letter-spacing:inherit;border:0;background:none;color:var(--ac);padding:0;cursor:pointer;text-decoration:none}
+.tc .rng button:hover,.tc .rng a.lab:hover{background:none;color:var(--yellow)}
+
+/* 14. 요약: 무엇·왜 두 문장(lead, Medium) + 배경 문단(context, 본문 글자). SemiBold 1.22rem 요약이 휴대폰에서
+   13줄 벽이 돼(12-04 사용자 "가독성이 좋지 않아. 특히 모바일에서 더"). said_from은 발언 구역 머리의 출처 한 줄 */
+.main .intro{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.main .intro .lead{font:500 1.16rem/1.75 var(--sans);padding:0;border:0;color:#fff}
+.main .intro .ctx{margin-top:14px}
+.main .snote{margin:-4px 0 12px;font-size:.88rem;color:var(--mute)}
+@media (max-width:720px){.main .intro .lead{font-size:1.06rem}}

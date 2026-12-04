@@ -549,9 +549,9 @@
     (e.credits || []).forEach(function (c) { h += "<div><dt>" + esc(c.role) + "</dt><dd>" + esc(c.name) + "</dd></div>"; });
     h += "</dl>";
     if (e.sources && e.sources.length) h += '<div class="src">' + e.sources.map(function (s) { return '<a class="ext" href="' + esc(safe(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>"; }).join("") + "</div>";
-    if (e.credit_check) h += '<p class="verify">' + txt(e.credit_check) + "</p>";
     h += '</aside><div class="main">';
-    if (e.lead) h += '<p class="lead">' + txt(e.lead) + "</p>";
+    // 요약: 무엇·왜 두 문장(lead) + 배경 문단(context, 본문 글자). 12-04 사용자 "요약설명 … 가독성이 좋지 않아. 특히 모바일에서 더"
+    if (e.lead) h += '<div class="intro"><p class="lead">' + txt(e.lead) + "</p>" + (e.context ? '<p class="ctx">' + txt(e.context) + "</p>" : "") + "</div>";
     if (e.points && e.points.length) {
       h += '<div class="h"><b>POINTS</b><span>보는 점</span></div>';
       h += e.points.map(function (p, i) {
@@ -563,27 +563,24 @@
     if (e.timecodes && e.timecodes.length) {
       h += '<div class="h"><b>TIMECODE</b><span>확인 구간</span></div><ul class="tc">' + e.timecodes.map(function (tc) {
         var lab = tc.start + (tc.end ? "–" + tc.end : "");
-        var btn = ytId ? '<button type="button" data-t="' + secs(tc.start) + '">▶ ' + esc(lab) + "</button>" : '<a class="lab" href="' + esc(safe(w.url)) + '">' + esc(lab) + "</a>";
+        // 구간 이름은 설명 위 한 줄. 장면 그림마다 ▶ 시각 단추가 있으니 왼쪽 큰 재생 단추는 뺐다(12-04 사용자 "자리만 차지").
+        // 장면 그림이 없는 구간(보는 점에 그림이 있는 곳 등)만 구간 이름이 작은 재생 단추가 된다
+        var hasShots = !!(tc.shots && tc.shots.length);
+        var head = hasShots ? "<span>" + esc(lab) + "</span>"
+          : ytId ? '<button type="button" data-t="' + secs(tc.start) + '" aria-label="' + esc(lab) + ' 재생">▶ ' + esc(lab) + "</button>"
+          : '<a class="lab" href="' + esc(safe(w.url)) + '">' + esc(lab) + "</a>";
         // 같은 구간을 보는 점이 이미 그림으로 보여 주면 그림을 다시 싣지 않고 그 자리를 알린다(같은 그림 두 번 금지)
         var see = tc.see_point ? '<p class="see">장면 그림은 위 보는 점 ' + pad2(tc.see_point) + "에 있습니다.</p>" : "";
-        return "<li>" + btn + '<div class="tcb"><p>' + txt(tc.note) + "</p>" + see + shotsHTML(tc.shots, ytId) + "</div></li>";
+        return '<li><p class="rng">' + head + '</p><div class="tcb"><p>' + txt(tc.note) + "</p>" + see + shotsHTML(tc.shots, ytId) + "</div></li>";
       }).join("") + "</ul>";
     }
-    // 제작진 발언: 찾은 것이 있을 때만 VOICES 구역. 못 찾았다는 메모만 있으면 FACT CHECK의 '못 한 것' 맨 앞으로(빈 상자 하나가 구역을 차지하지 않게, 12-04 검수 10번)
+    // 제작진 발언: 찾은 것이 있을 때만 VOICES 구역.
+    // 대조 기록(checked·credit_check·maker_said_note)은 글을 쓰는 AI와 편집자용이라 독자 화면에 내지 않는다(12-04 사용자
+    // "FACT CHECK … 본문을 쓰는 LLM에게 필요한거지 … 독자들에게 필요하진 않아"). 데이터에는 그대로 두고 점검 화면이 빈칸을 잡는다
     var said = !!(e.maker_said && e.maker_said.length);
-    if (said) {
-      h += '<div class="h"><b>VOICES</b><span>제작진이 밝힌 것</span></div><ul class="said">' + e.maker_said.map(function (s) { return "<li>" + txt(s.text) + "<small>" + esc(s.who || "") + "</small></li>"; }).join("") + "</ul>";
-      if (e.maker_said_note) h += '<p class="none">' + txt(e.maker_said_note) + "</p>";
-    }
+    // said_from: 발언 출처를 구역 머리에 한 줄로(발언마다 '(… 요약)' 꼬리표를 붙이지 않게)
+    if (said) h += '<div class="h"><b>VOICES</b><span>제작진이 밝힌 것</span></div>' + (e.said_from ? '<p class="snote">' + txt(e.said_from) + "</p>" : "") + '<ul class="said">' + e.maker_said.map(function (s) { return "<li>" + txt(s.text) + "<small>" + esc(s.who || "") + "</small></li>"; }).join("") + "</ul>";
     if (e.takeaways && e.takeaways.length) h += '<div class="h"><b>TAKEAWAYS</b><span>작업에 가져올 점</span></div><ol class="take">' + e.takeaways.map(function (x) { return "<li><p>" + txt(x) + "</p></li>"; }).join("") + "</ol>";
-    var done = (e.checked && e.checked.done) || [], not = ((e.checked && e.checked.not) || []).slice();
-    if (!said && e.maker_said_note) not.unshift(e.maker_said_note);
-    if (done.length || not.length) {
-      h += '<section class="memo"><h3>FACT CHECK · 무엇을 대조했고 무엇을 못 했나</h3>';
-      if (done.length) h += "<ul>" + done.map(function (x) { return "<li>" + txt(x) + "</li>"; }).join("") + "</ul>";
-      if (not.length) h += '<ul class="no">' + not.map(function (x) { return "<li>" + txt(x) + "</li>"; }).join("") + "</ul>";
-      h += "</section>";
-    }
     h += "</div></div>";
 
     // 이어 읽기: 같은 주제가 많이 겹치는 글 → 같은 호 → 최근 호 순으로 최대 12편. 가로로 넘긴다
@@ -810,6 +807,14 @@
         if (tc.see_point && !(e.points || [])[tc.see_point - 1]) bad(e, "확인 구간 " + tc.start + "의 see_point " + tc.see_point + "번 보는 점이 없습니다");
         if (!(tc.shots || []).length && !tc.see_point) out.push(["", e.id + ": 확인 구간 " + tc.start + "에 장면 그림(shots)이 없습니다"]);
       });
+      // 독자 글 흐름(EDITING 6절 머리): 12-05 이후 글만 본다. 12-04까지 실린 14편은 그대로 두기로 했다(사용자 12-04 "다 고치지 말고 그냥 다음부터")
+      if (edate(e) > "2026-12-04") {
+        if ((e.lead || "").length > 130) out.push(["", e.id + ": 요약(lead)이 " + e.lead.length + "자입니다. 무엇·왜 두 문장(100자 안팎)으로 줄이고 배경은 context로"]);
+        var body = [e.lead, e.context].concat((e.points || []).map(function (p) { return p.body; }), (e.timecodes || []).map(function (t) { return t.note; }), e.takeaways || []).join("\n");
+        if (/(^|[^A-Za-z0-9])F[1-4](?![0-9])/.test(body)) out.push(["", e.id + ": 본문이 그림을 번호(F1~F4)로 부릅니다. '위 그림', '이 장면'처럼 씁니다"]);
+        var how = body.match(/2초 간격|정지 화면으로|설명란을 보면|이 글은 그중|대조\)|아닙니다\)/);
+        if (how) out.push(["", e.id + ": 본문에 작업 경위 말('" + how[0] + "')이 있습니다. checked로 옮깁니다"]);
+      }
       if (!(e.maker_said || []).length && !e.maker_said_note) bad(e, "제작진 발언도, 못 찾았다는 메모(maker_said_note)도 없습니다");
       if (!(e.takeaways || []).length) bad(e, "takeaways 없음");
       if (!(e.sources || []).length) bad(e, "sources 없음");
