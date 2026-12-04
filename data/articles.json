@@ -496,7 +496,7 @@
       "title_ko": "",
       "deck": "한 장의 그림에서 피부색 보정까지",
       "maker": "크립톤 퓨처 미디어 × CGWORLD",
-      "thumb": "/media/miku-skin.jpg",
+      "thumb": "media/miku-skin.jpg",
       "work": {
         "format": "강연 취재 기사",
         "event": "あにつく2026 (2026-10-03, 도쿄 아키하바라 UDX)",
@@ -526,13 +526,13 @@
       "frames": [
         {
           "id": "F1",
-          "src": "/media/miku-skin.jpg",
+          "src": "media/miku-skin.jpg",
           "kind": "강연 슬라이드",
           "alt": "크립톤 강연의 Colorista V 보정 전후 비교"
         },
         {
           "id": "F2",
-          "src": "/media/miku-rgb.jpg",
+          "src": "media/miku-rgb.jpg",
           "kind": "강연 슬라이드",
           "alt": "크립톤 강연 슬라이드: Chromatic Aberration 적용 전후 비교, 'My Best' 표시"
         }
@@ -615,7 +615,7 @@
       "title_ko": "",
       "deck": "화면 밖의 움직임까지 설계하는 법",
       "maker": "StudioGOONEYS × CGWORLD",
-      "thumb": "/media/go5.png",
+      "thumb": "media/go5.png",
       "work": {
         "format": "강연 취재 기사",
         "event": "あにつく2026 (2026-10-03, 도쿄 아키하바라 UDX)",
@@ -645,7 +645,7 @@
       "frames": [
         {
           "id": "F1",
-          "src": "/media/go5.png",
+          "src": "media/go5.png",
           "kind": "강연 슬라이드",
           "alt": "액션 장면의 화면 구성을 설명하는 StudioGOONEYS 강연 슬라이드"
         }
@@ -721,7 +721,7 @@
       "title_ko": "",
       "deck": "다섯 가지 둥근 고딕으로 읽는 한 문장",
       "maker": "Font Garage × CGWORLD",
-      "thumb": "/media/fonts.jpg",
+      "thumb": "media/fonts.jpg",
       "work": {
         "format": "인터뷰 기사",
         "event": "모리사와 2026년도 신서체 (2026-10-14 Morisawa Fonts 공급 시작, 35패밀리 89폰트)",
@@ -743,7 +743,7 @@
       "frames": [
         {
           "id": "F1",
-          "src": "/media/fonts.jpg",
+          "src": "media/fonts.jpg",
           "kind": "기사 비교 이미지",
           "alt": "같은 일본어 문장을 다섯 가지 둥근 고딕 서체로 비교한 견본"
         }
@@ -829,7 +829,7 @@
       "title_ko": "",
       "deck": "표정 옆에서 함께 반응하는 타이포",
       "maker": "Santi Roig / Ubisoft · Un Œil Sur Tout",
-      "thumb": "/media/archive-0.webp",
+      "thumb": "media/archive-0.webp",
       "work": {
         "format": "게임 홍보 시네마틱 · 애니메이터 브레이크다운",
         "released": "2026",
@@ -866,7 +866,7 @@
       "frames": [
         {
           "id": "F1",
-          "src": "/media/archive-0.webp",
+          "src": "media/archive-0.webp",
           "kind": "완성 스틸",
           "alt": "Just Dance 완성 스틸, 놀란 인물 옆의 DAD!? 글자"
         }
@@ -920,7 +920,7 @@
       "title_ko": "장난꾸러기 여왕들",
       "deck": "차가운 공간 안에서 네 명을 읽히게",
       "maker": "BLIND-SPOT 3DCG / BlushCrunch Studio",
-      "thumb": "/media/archive-1.png",
+      "thumb": "media/archive-1.webp",
       "work": {
         "format": "게임 연동 뮤직비디오",
         "released": "2026-10-17",
@@ -961,7 +961,7 @@
       "frames": [
         {
           "id": "F1",
-          "src": "/media/archive-1.png",
+          "src": "media/archive-1.webp",
           "kind": "완성 스틸",
           "alt": "청록 복도 속 네 캐릭터를 낮은 시점에서 올려다본 장면"
         }

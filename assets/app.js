@@ -4,11 +4,7 @@
 (function () {
   "use strict";
 
-  // 그림 경로: 새 그림은 이 저장소 media/ 에 넣고 "media/파일명"(앞에 / 없이)으로 적는다.
-  // "/media/…"로 시작하는 옛 그림 6장은 아직 옛 chatgpt.site에만 있어서 거기서 불러온다(옮기면 "media/…"로 바꾼다).
-  var LIVE = "https://nukgam-frame-index.nukgam.chatgpt.site";
-  var MEDIA_BASE = /chatgpt\.site$/.test(location.hostname) ? "" : LIVE;
-  var LEGACY_MEDIA = { "/media/archive-0.webp": 1, "/media/archive-1.png": 1, "/media/fonts.jpg": 1, "/media/go5.png": 1, "/media/miku-rgb.jpg": 1, "/media/miku-skin.jpg": 1 };
+  // 그림 경로: 그림은 이 저장소 media/ 에 넣고 "media/파일명"(앞에 / 없이)으로 적는다.
   var SECTION_AC = { mv: "#ff3d8b", note: "#45ecff" };
 
   var page = document.body.getAttribute("data-page");
@@ -25,7 +21,7 @@
     if (!src) return "";
     var m = /^yt:([\w-]{11}):(\w+)$/.exec(src);
     if (m) return "https://i.ytimg.com/vi/" + m[1] + "/" + m[2] + ".jpg";
-    if (src.charAt(0) === "/") return MEDIA_BASE + src;
+    if (src.charAt(0) === "/") return src.slice(1); // 실수로 붙인 앞 / 는 떼고 읽는다(check.html은 빨간 줄로 알림)
     return src;
   }
   function isYt(src) { return /^yt:/.test(src || ""); }
@@ -339,7 +335,7 @@
       if (!e.accent) out.push(["", e.id + ": accent(강조색) 없음 — 분류 기본색을 씁니다"]);
       ["title", "deck", "maker", "lead", "thumb", "credit_check"].forEach(function (k) { if (!e[k]) bad(e, k + " 비어 있음"); });
       [e.thumb].concat((e.frames || []).map(function (fr) { return fr.src; })).forEach(function (src) {
-        if (src && src.charAt(0) === "/" && !LEGACY_MEDIA[src]) bad(e, src + ": 새 그림은 앞에 / 없이 media/파일명 으로 적습니다");
+        if (src && src.charAt(0) === "/") bad(e, src + ": 그림은 앞에 / 없이 media/파일명 으로 적습니다");
       });
       if (!e.work || !e.work.url) bad(e, "work.url(원문·공식 영상 주소) 없음");
       if (!(e.credits || []).length) bad(e, "credits 없음");
