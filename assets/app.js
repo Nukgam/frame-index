@@ -842,7 +842,10 @@
       }
       if (!(e.maker_said || []).length && !e.maker_said_note) bad(e, "제작진 발언도, 못 찾았다는 메모(maker_said_note)도 없습니다");
       // 이름표 칸에는 이름·값만(EDITING 6절, 사용자 12-05 "부연설명이 들어가면 좀 짜쳐지거든"): 제목 번역 뒤 ' · 풀이', 발언자 '(… 요약)' 꼬리표
-      if (/ · /.test(e.title_ko || "")) out.push(["", e.id + ": 제목 번역(title_ko)에 풀이가 붙어 있습니다('" + e.title_ko + "'). 번역만 두고 풀이는 본문으로"]);
+      if (edate(e) > "2026-12-04" && / · /.test(e.title_ko || "")) out.push(["", e.id + ": 제목 번역(title_ko)에 덧붙임이 있습니다('" + e.title_ko + "'). 뜻을 되풀이하는 풀이면 빼고, 줄임말·말장난 같은 언어 정보면 둡니다"]);
+      // 일본어 이름의 한글 표기는 국내 관행(EDITING 6절, 사용자 12-05 "하츠네 미쿠를 '하쓰네 미쿠' 라고 적는거보고 좀 충격")
+      var jw = JSON.stringify(e).match(/[가-힣]쓰[네시키코카타토]|하쓰네/);
+      if (jw) out.push(["", e.id + ": 일본어 이름이 외래어 표기법 꼴('" + jw[0] + "')로 보입니다. 국내에서 쓰는 표기(츠, 첫소리 카·타·토)로"]);
       (e.maker_said || []).forEach(function (m) { if (/\((?:[^()]*)(?:요약|정리|번역)\)$/.test(m.who || "")) out.push(["", e.id + ": 발언자 이름표에 출처 꼬리표가 있습니다('" + m.who + "'). 출처는 said_from 한 줄로"]); });
       if (!(e.takeaways || []).length) bad(e, "takeaways 없음");
       // 가져올 점 그림(EDITING 5절 '가져올 점 그림'): {text, pics:[{src, alt, cap}]}, 그림은 media/take/<글id>/에만
