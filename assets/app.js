@@ -81,6 +81,16 @@
       '<img loading="lazy" src="' + esc(img(f.src)) + '" alt="' + esc(f.alt || "") + '">' +
       (opts.tag === false ? "" : '<span class="tag"><b>' + esc(f.id || "") + "</b>" + esc(f.kind || "") + "</span>") + "</a>";
   }
+  // 장면 그림(shots): 확인 구간·그림 없는 보는 점 아래에 붙는 공식 영상 장면(사용자 12-04 "설명만 주고 있는 것에 이미지").
+  // 그림을 누르면 원본 크기로 열리고, 시각 단추는 그 장면부터 영상을 튼다
+  function shotsHTML(list, ytId) {
+    if (!list || !list.length) return "";
+    return '<div class="shots n' + list.length + '">' + list.map(function (s) {
+      var t = ytId ? '<button type="button" class="st" data-t="' + secs(s.t) + '" aria-label="' + esc(s.t) + '부터 재생">▶ ' + esc(s.t) + "</button>" : '<span class="st">' + esc(s.t) + "</span>";
+      return '<figure class="scn"><a href="' + esc(img(s.src)) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(img(s.src)) + '" alt="' + esc(s.alt || "") + '"></a>' +
+        "<figcaption>" + t + "<span>" + esc(s.alt || "") + "</span></figcaption></figure>";
+    }).join("") + "</div>";
+  }
   function cardHTML(e, n, cover, showIssue) {
     var ext = e.kind === "link";
     var t = tk(e);
@@ -547,14 +557,16 @@
       h += e.points.map(function (p, i) {
         var f = p.frame && fmap[p.frame];
         return '<section class="point"><h3><span class="n">' + String(i + 1).padStart(2, "0") + "</span>" + esc(p.title) + "</h3>" +
-          (f ? "<figure>" + frHTML(f) + "<figcaption>" + esc(f.id + " · " + (f.alt || "")) + "</figcaption></figure>" : "") + "<p>" + txt(p.body) + "</p></section>";
+          (f ? "<figure>" + frHTML(f) + "<figcaption>" + esc(f.id + " · " + (f.alt || "")) + "</figcaption></figure>" : "") + shotsHTML(p.shots, ytId) + "<p>" + txt(p.body) + "</p></section>";
       }).join("");
     }
     if (e.timecodes && e.timecodes.length) {
       h += '<div class="h"><b>TIMECODE</b><span>확인 구간</span></div><ul class="tc">' + e.timecodes.map(function (tc) {
         var lab = tc.start + (tc.end ? "–" + tc.end : "");
         var btn = ytId ? '<button type="button" data-t="' + secs(tc.start) + '">▶ ' + esc(lab) + "</button>" : '<a class="lab" href="' + esc(safe(w.url)) + '">' + esc(lab) + "</a>";
-        return "<li>" + btn + "<p>" + txt(tc.note) + "</p></li>";
+        // 같은 구간을 보는 점이 이미 그림으로 보여 주면 그림을 다시 싣지 않고 그 자리를 알린다(같은 그림 두 번 금지)
+        var see = tc.see_point ? '<p class="see">장면 그림은 위 보는 점 ' + pad2(tc.see_point) + "에 있습니다.</p>" : "";
+        return "<li>" + btn + '<div class="tcb"><p>' + txt(tc.note) + "</p>" + see + shotsHTML(tc.shots, ytId) + "</div></li>";
       }).join("") + "</ul>";
     }
     // 제작진 발언: 찾은 것이 있을 때만 VOICES 구역. 못 찾았다는 메모만 있으면 FACT CHECK의 '못 한 것' 맨 앞으로(빈 상자 하나가 구역을 차지하지 않게, 12-04 검수 10번)
@@ -736,7 +748,7 @@
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   }
   function check() {
-    var out = [], ids = {}, seen = {};
+    var out = [], ids = {}, seen = {}, links = [];
     function bad(e, m) { out.push(["bad", (e ? e.id + ": " : "") + m]); }
     // 같은 영상·원문을 두 번 추천하지 않게: 유튜브는 영상 ID, 그 밖은 주소(앞 https://www.·끝 /·# 뒤 제외)로 견준다
     function srcKey(u) {
@@ -769,8 +781,8 @@
         if (L < 0.08) bad(e, "accent " + e.accent + "가 너무 어둡습니다(밝기 " + L.toFixed(2) + ", 0.2 이상 권장)");
         else if (L < 0.18) out.push(["", e.id + ": accent " + e.accent + "가 조금 어둡습니다(밝기 " + L.toFixed(2) + ", 0.2 이상 권장)"]);
       }
-      // 링크 추천은 2026-12-04부터 새로 만들지 않고, 남은 것은 원문을 읽어 본문 글로 바꾼다(EDITING 4절)
-      if (e.kind === "link") { out.push(["", e.id + ": 아직 링크입니다. 원문을 읽고 본문 글로 바꿀 차례" + (e.url ? "" : "(원문 주소 없음 — 먼저 찾아야 함)")]); return; }
+      // 링크 추천은 2026-12-04부터 새로 만들지 않는다. 옛 링크 → 글 전환은 3편에서 멈추고 남은 것은 링크로 둔다(사용자 12-04, EDITING 4절)
+      if (e.kind === "link") { links.push(e.id + (e.url ? "" : "(주소 없음)")); return; }
       if (!e.accent) out.push(["", e.id + ": accent(강조색) 없음 — 분류 기본색을 씁니다"]);
       ["title", "deck", "maker", "lead", "thumb", "credit_check"].forEach(function (k) { if (!e[k]) bad(e, k + " 비어 있음"); });
       [e.thumb].concat((e.frames || []).map(function (fr) { return fr.src; })).forEach(function (src) {
@@ -781,11 +793,29 @@
       if ((e.frames || []).length < (e.section === "mv" ? 3 : 1)) bad(e, "frames가 모자랍니다(MV는 3장 이상)");
       if ((e.points || []).length < 2 && e.section === "mv") bad(e, "보는 점(points)이 2개보다 적습니다");
       (e.points || []).forEach(function (p) { if (p.frame && !(e.frames || []).some(function (f) { return f.id === p.frame; })) bad(e, "points의 frame '" + p.frame + "'가 frames에 없습니다"); });
+      // 장면 그림(shots): 확인 구간마다, 그림 없는 보는 점마다 붙인다(EDITING '장면 그림'). 그림은 사이트 안 media/shots/에만
+      function shotCheck(list, where) {
+        (list || []).forEach(function (s) {
+          if (!s.src || !/^media\/shots\//.test(s.src)) bad(e, where + "의 shots src '" + (s.src || "") + "'는 media/shots/<글id>/파일 로 적습니다");
+          if (!s.alt) bad(e, where + "의 shots에 alt(장면 설명)가 없습니다");
+          if (!/^\d{1,2}:\d{2}$/.test(s.t || "")) bad(e, where + "의 shots t '" + (s.t || "") + "'는 2:06처럼 적습니다");
+        });
+      }
+      (e.points || []).forEach(function (p, i) {
+        shotCheck(p.shots, "보는 점 " + pad2(i + 1));
+        if (!p.frame && !(p.shots || []).length) out.push(["", e.id + ": 보는 점 " + pad2(i + 1) + "에 그림(frame)도 장면 그림(shots)도 없습니다"]);
+      });
+      (e.timecodes || []).forEach(function (tc) {
+        shotCheck(tc.shots, "확인 구간 " + tc.start);
+        if (tc.see_point && !(e.points || [])[tc.see_point - 1]) bad(e, "확인 구간 " + tc.start + "의 see_point " + tc.see_point + "번 보는 점이 없습니다");
+        if (!(tc.shots || []).length && !tc.see_point) out.push(["", e.id + ": 확인 구간 " + tc.start + "에 장면 그림(shots)이 없습니다"]);
+      });
       if (!(e.maker_said || []).length && !e.maker_said_note) bad(e, "제작진 발언도, 못 찾았다는 메모(maker_said_note)도 없습니다");
       if (!(e.takeaways || []).length) bad(e, "takeaways 없음");
       if (!(e.sources || []).length) bad(e, "sources 없음");
       if (!e.checked || !(e.checked.done || []).length) bad(e, "checked.done(무엇을 대조했나) 없음");
     });
+    if (links.length) out.push(["", "옛 링크 " + links.length + "편은 링크로 둡니다(12-04 사용자: 글 전환은 3편에서 멈춤, 다시 시키면 이어서): " + links.join(", ")]);
     var latest = D.issues.filter(function (i) { return i.date; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
     if (latest && !D.entries.some(function (e) { return e.issue === latest.id && e.kind === "article"; }))
       out.push(["bad", "issue " + latest.id + ": 가장 최근 호에 본문 글이 없습니다. 첫 화면은 그 앞 호를 이번 호로 보여 줍니다"]);

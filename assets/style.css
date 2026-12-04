@@ -691,3 +691,19 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;ba
   .take li{grid-template-columns:52px minmax(0,1fr)}
   .take li::after{width:50px;height:40px}
 }
+
+/* 12 · 장면 그림(shots): 확인 구간·그림 없는 보는 점 아래 공식 영상 장면(12-04). 프레임판의 .fr 꾸밈(크롭 표시·16:9 고정)은 쓰지 않는다 */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin:14px 0 6px}
+.shots.n3,.shots.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots figure.scn{margin:0;min-width:0}
+.scn a{display:block;background:#000;border:1px solid var(--line);overflow:hidden}
+.scn img{display:block;width:100%;height:auto;transition:transform .4s}
+.scn a:hover img{transform:scale(1.03)}
+.shots .scn figcaption{display:flex;gap:8px;align-items:baseline;margin-top:6px;font-size:.8rem;line-height:1.45;color:var(--mute);word-break:keep-all;overflow-wrap:anywhere}
+.scn .st{flex:none;font:800 .8rem/1 var(--disp);letter-spacing:.06em;border:0;background:none;color:var(--ac);padding:2px 0;cursor:pointer;text-align:left}
+.scn .st:hover{background:none;color:var(--yellow)}
+.point .shots{margin:0 0 18px}
+.tc .tcb>p:first-child{margin:0}
+.tc .see{margin-top:8px;font-size:.9rem;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.scn img{transition:none}}
+@media (max-width:720px){.shots.n3,.shots.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{gap:12px 8px}}
