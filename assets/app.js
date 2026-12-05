@@ -176,8 +176,10 @@
     // 스크롤이 멈출 때마다 지금 자리를 저장해 새로고침 직전의 자리가 남게 한다
     var st = 0;
     window.addEventListener("scroll", function () { clearTimeout(st); st = setTimeout(savePos, 150); }, { passive: true });
+    // 뒤로 왔을 때는 주소의 #(이번 호 등)보다 보던 자리가 먼저. 맨 위(0)도 저장된 자리다:
+    // 예전엔 0을 '저장 없음'으로 읽어, 맨 위에서 새로고침하면 주소의 #this(이번 호 지점)로 내려갔다(12-05 사용자 신고)
     var y = POS.saved.y;
-    if (!y) return; // 뒤로 왔을 때는 주소의 #(이번 호 등)보다 보던 자리가 먼저
+    if (typeof y !== "number") return;
     var stop = false;
     ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) { window.addEventListener(t, function () { stop = true; }, { once: true, passive: true }); });
     function go() { if (!stop) window.scrollTo(0, y); }
@@ -970,7 +972,7 @@
     ({ home: home, bside: bsidePage, topics: topicsPage, back: backPage, article: article, archive: archive, check: check })[page]();
     toTop();
     // 주소의 #은 id로만 찾는다(이상한 # 값이 들어와도 화면 전체가 멈추지 않게)
-    if (location.hash) { var t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {} if (t) t.scrollIntoView(); }
+    if (location.hash && typeof POS.saved.y !== "number") { var t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {} if (t) t.scrollIntoView(); }
     restorePos();
   }
 })();
