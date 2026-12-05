@@ -131,6 +131,64 @@
   ],
   "entries": [
     {
+      "id": "washed-out-the-hardest-part",
+      "kind": "article",
+      "section": "mv",
+      "topics": [
+        "composition",
+        "texture",
+        "ai-works"
+      ],
+      "title": "Washed Out - The Hardest Part (Official Video)",
+      "deck": "파란 좌석의 통로에서 흰 천의 틈까지, 기억 속 공간의 구도와 재료",
+      "maker": "Washed Out",
+      "accent": "#8bc4be",
+      "thumb": "yt:-Nb-M1GAOX8:maxresdefault",
+      "hero": "F2",
+      "credits": [
+        {
+          "role": "아티스트",
+          "name": "Washed Out"
+        },
+        {
+          "role": "각본·감독·편집",
+          "name": "Paul Trillo"
+        },
+        {
+          "role": "제작사",
+          "name": "Trillo Films"
+        }
+      ],
+      "lead": "Washed Out의 ‘The Hardest Part’는 한 커플의 삶을 따라가는 AI 뮤직비디오입니다. 길게 늘어선 통로와 가까이 겹친 얼굴, 실내에 놓인 잔디와 천을 살펴봅니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:-Nb-M1GAOX8:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "노란 벽 앞에 데님 재킷을 입은 두 인물이 앉아 있고, 검은 머리의 인물이 붉은 곱슬머리의 인물 쪽으로 고개를 기울이며 분홍 무늬 등받이가 흐리게 화면 아래를 가립니다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:-Nb-M1GAOX8:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "파란 좌석과 창문이 중앙 통로 양쪽으로 늘어서고, 흑백 체크 바닥 끝 문 위에 SCHOOL(학교) 글자가 있으며 오른쪽 좌석에 인물 둘이 앞뒤로 보입니다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:-Nb-M1GAOX8:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "옆머리가 짧고 검은 재킷을 입은 인물이 눈을 감고 웃는 붉은 머리의 인물에게 얼굴을 가까이 대며, 왼쪽 뒤로 병이 놓인 선반과 금속 표면이 보입니다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:-Nb-M1GAOX8:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "붉은 곱슬머리와 짙은 자주색 입술이 두드러지는 보라색 상의의 인물이 문틀 옆에서 카메라를 바라보고, 오른쪽 배경은 어둡습니다."
+        }
+      ],
+      "written": "2026-12-05"
+    },
+    {
       "id": "the-shape-of-memory-process",
       "kind": "article",
       "section": "note",
