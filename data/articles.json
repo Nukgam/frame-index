@@ -131,6 +131,77 @@
   ],
   "entries": [
     {
+      "id": "the-shape-of-memory-process",
+      "kind": "article",
+      "section": "note",
+      "written": "2026-12-05",
+      "topics": [
+        "process",
+        "texture",
+        "composition",
+        "ai-motion"
+      ],
+      "title": "The Shape Of Memory",
+      "deck": "관객의 사진을 AI 영상 생성 도구 Kling으로 움직인 뒤 3D 공간화와 합성으로 이어 간 공정",
+      "maker": "Max Cooper / Factory Fifteen",
+      "thumb": "yt:oJzmamTmr8o:maxresdefault",
+      "accent": "#ff9c45",
+      "hero": "F3",
+      "credits": [
+        {
+          "role": "음악",
+          "name": "Max Cooper"
+        },
+        {
+          "role": "영상",
+          "name": "Factory Fifteen"
+        },
+        {
+          "role": "감독",
+          "name": "Paul Nicholls"
+        },
+        {
+          "role": "프로젝트 리드",
+          "name": "Matthew Austin"
+        },
+        {
+          "role": "선임 아티스트·FX",
+          "name": "Tom Goodliffe"
+        },
+        {
+          "role": "프로듀서",
+          "name": "Chris Barnes"
+        }
+      ],
+      "lead": "맥스 쿠퍼와 영상 제작사 팩토리 피프틴이 관객의 기억이 담긴 사진으로 만든 MV입니다. 사진을 AI 영상과 3D 공간으로 바꾼 뒤 조명과 합성으로 완성한 과정을 살펴봅니다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:oJzmamTmr8o:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "노란·주황빛 좁은 방의 왼쪽에 침대, 안쪽에 열린 문, 오른쪽 벽에 여러 액자가 있고, 양옆 가구와 벽에서 가느다란 색 조각이 뻗어 있습니다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:oJzmamTmr8o:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "검은 바탕의 흰 점들이 기둥과 아치 같은 윤곽을 이루고, 그 사이에 주황빛 조각과 가운데 위쪽의 청록색 덩어리가 보입니다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:oJzmamTmr8o:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "주황빛 토리이가 회색 길 양옆으로 늘어서고, 좌우에는 나무와 이끼 낀 땅이, 위와 옆에는 회색 조각이 보이며 화면 가장자리는 검습니다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:oJzmamTmr8o:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "오른쪽 책장과 사다리, 가운데 침대와 흰 창틀, 위쪽 아치·기둥과 회색 커튼이 겹쳐 보이고, 왼쪽에는 색색의 걸린 천과 청록빛 조각이 있습니다."
+        }
+      ]
+    },
+    {
       "id": "acaxia-dopaming",
       "kind": "article",
       "section": "mv",
