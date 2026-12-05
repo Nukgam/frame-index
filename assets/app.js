@@ -437,9 +437,11 @@
 
   /* ---------- 주제별 ---------- */
   function topicsPage() {
-    var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">TOPICS</span><h1>주제로 모아 보기</h1><p>본문이 있는 글만 셉니다. 누르면 전체 목록이 그 주제로 걸러집니다.</p></header><div class="topics">';
+    var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">TOPICS</span><h1>주제로 모아 보기</h1><p>본문이 있는 글만 셉니다. 누르면 전체 목록이 그 주제로 걸러집니다.</p></header>';
     var usedPic = {}, usedArt = {};
-    h += D.topics.map(function (t) {
+    // 무엇을 보는 글인가(주제 6개)와, AI로 만든 작업인가(AI 묶음, group "ai")를 따로 한 줄씩(사용자 12-05)
+    function tiles(list) { return list.map(tile).join(""); }
+    function tile(t) {
       var es = D.entries.filter(function (e) { return e.kind === "article" && (e.topics || []).indexOf(t.id) > -1; });
       // 타일마다 다른 글의 그림: 다른 타일에 안 쓴 글의 유튜브 썸네일 → 안 쓴 글의 썸네일 → 안 쓴 그림(프레임) 순.
       // 같은 글의 슬라이드 두 장이 두 타일에 깔려 구별이 안 되던 것(12-04 검수 9번)을 막는다
@@ -458,8 +460,11 @@
       if (rep.id) usedArt[rep.id] = 1;
       return '<a class="tile' + (pic && !isYt(pic) ? " doc" : "") + '" href="archive.html?topic=' + esc(t.id) + '"' + (rep.id ? acStyle(rep) : "") + ">" + (pic ? '<img loading="lazy" src="' + esc(img(pic)) + '" alt="">' : "") +
         '<span class="en">' + esc(t.en || t.name) + '</span><span class="ko">' + esc(t.name) + "<span>" + nArt(es.length) + "</span></span><p>" + esc(t.hint) + "</p></a>";
-    }).join("");
-    h += "</div></div>";
+    }
+    var craft = D.topics.filter(function (t) { return !t.group; }), ai = D.topics.filter(function (t) { return t.group === "ai"; });
+    h += '<div class="topics">' + tiles(craft) + "</div>";
+    if (ai.length) h += '<h2 class="tgroup"><span class="en">AI</span>AI로 만든 작업</h2><div class="topics ai">' + tiles(ai) + "</div>";
+    h += "</div>";
     document.getElementById("main").innerHTML = h;
     document.title = "주제별 · " + D.site.name;
   }
@@ -693,7 +698,9 @@
     h += '<div class="filters" id="fpanel" hidden>';
     h += group("TYPE", "kind", [["weekly", "WEEKLY", "주간 글"], ["study", "B-SIDE", "막간"], ["link", "LINK", "링크"]]);
     h += group("SECTION", "section", D.sections.map(function (s) { return [s.id, s.en, s.name]; }));
-    h += group("TOPIC", "topic", D.topics.map(function (t) { return [t.id, t.en, t.name]; }));
+    h += group("TOPIC", "topic", D.topics.filter(function (t) { return !t.group; }).map(function (t) { return [t.id, t.en, t.name]; }));
+    if (D.topics.some(function (t) { return t.group === "ai"; }))   // AI 묶음은 따로 한 줄(같은 주제 거르기를 씀)
+      h += group("AI", "topic", D.topics.filter(function (t) { return t.group === "ai"; }).map(function (t) { return [t.id, t.en, t.name]; }));
     // 호는 매주 늘어나므로 단추 대신 고르기 상자로
     h += '<div class="line"><span class="lab">ISSUE</span><select class="isel" aria-label="호 고르기"><option value="">ALL · 모든 호</option>' +
       issues.map(function (i) { return '<option value="' + esc(i.id) + '"' + (st.issue === i.id ? " selected" : "") + ">" + esc(i.date ? dot(i.date) : i.label) + "</option>"; }).join("") + "</select></div>";
@@ -816,6 +823,8 @@
       if (e.written && !/^\d{4}-\d{2}-\d{2}$/.test(e.written)) bad(e, "written '" + e.written + "'는 2026-12-11처럼 YYYY-MM-DD로 적습니다");
       if (!sectionById[e.section]) bad(e, "section '" + e.section + "'가 sections 목록에 없습니다");
       (e.topics || []).forEach(function (t) { if (!topicById[t]) bad(e, "topic '" + t + "'가 topics 목록에 없습니다"); });
+      // AI 묶음은 글마다 0~1개, 주제(무엇을 보는 글인가)는 따로 1~3개(EDITING 3절)
+      if ((e.topics || []).filter(function (t) { return topicById[t] && topicById[t].group === "ai"; }).length > 1) bad(e, "AI 묶음 주제(ai-…)는 한 글에 하나만 답니다");
       if (/[぀-ヿ]/.test(e.title) && !e.title_ko) bad(e, "일본어 제목에 한국어 뜻(title_ko)이 없습니다");
       if (e.accent && !/^#[0-9a-fA-F]{6}$/.test(e.accent)) bad(e, "accent는 #RRGGBB 형식이어야 합니다");
       else if (e.accent) {

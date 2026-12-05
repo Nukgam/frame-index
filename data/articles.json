@@ -41,6 +41,34 @@
       "name": "제작 과정",
       "hint": "제작진이 밝힌 공정·일정·도구",
       "en": "PROCESS"
+    },
+    {
+      "id": "ai-design",
+      "group": "ai",
+      "name": "AI 디자인",
+      "hint": "AI로 만든 그래픽·UI·브랜딩과 그 도구",
+      "en": "AI DESIGN"
+    },
+    {
+      "id": "ai-game",
+      "group": "ai",
+      "name": "AI 게임",
+      "hint": "AI로 개발한 게임, 게임 아트·PV",
+      "en": "AI GAMEDEV"
+    },
+    {
+      "id": "ai-motion",
+      "group": "ai",
+      "name": "AI 모션그래픽",
+      "hint": "AI를 써서 만든 모션그래픽·영상과 그 공정",
+      "en": "AI MOTION"
+    },
+    {
+      "id": "ai-works",
+      "group": "ai",
+      "name": "AI 작품",
+      "hint": "조회수 100만 이상이거나 작품성을 인정받은 AI 작품, 거장 위주",
+      "en": "AI MASTERWORKS"
     }
   ],
   "sections": [
