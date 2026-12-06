@@ -806,6 +806,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;ba
 .mo [data-rv].in{animation:rvUp .75s var(--e) var(--d,0s) backwards}
 /* 그림 닦기 */
 .mo .card.in .pic,.mo .lrow.in .pic,.mo .mr.in .pic{animation:wipe .85s var(--e) calc(var(--d,0s) + .1s) backwards}
+/* 전체 목록(INDEX)에서는 그림 상자가 왼→오른으로 닦이지 않는다(12-06 사용자 "좀 과한듯"). 마우스 올렸을 때 움직임은 그대로 */
+.mo [data-page="archive"] .card.in .pic{animation:none}
 /* 손 표시 긋기·크롭 표시 맞추기 */
 .mo .card.in::before,.mo .endcap.in::before{animation:reg .6s var(--e) calc(var(--d,0s) + .4s) backwards}
 .mo .card.in .body::before,.mo .card.in .no::before,.mo .facts.in::before,.mo .issue.in li a::after,.mo .links li.in a::after,.mo .take li.in::after{animation:wr .55s var(--e) calc(var(--d,0s) + .45s) backwards}
