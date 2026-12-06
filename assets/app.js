@@ -584,6 +584,8 @@
     h += '</aside><div class="main">';
     // 요약: 무엇·왜 두 문장(lead) + 배경 문단(context, 본문 글자). 12-04 사용자 "요약설명 … 가독성이 좋지 않아. 특히 모바일에서 더"
     if (e.lead) h += '<div class="intro"><p class="lead">' + txt(e.lead) + "</p>" + (e.context ? '<p class="ctx">' + txt(e.context) + "</p>" : "") + "</div>";
+    // 요지: 이 작품·자료에서 무엇이 왜 볼 만한지, 이 잡지의 판단 한 문단. 보는 점은 이 요지를 받친다(사용자 12-06 "처음 보는 사람이 이해할 수 있는 본문 구조가 아니야")
+    if (e.thesis) h += '<div class="h"><b>WHY</b><span>이 글의 요지</span></div><p class="thesis">' + txt(e.thesis) + "</p>";
     if (e.points && e.points.length) {
       h += '<div class="h"><b>POINTS</b><span>보는 점</span></div>';
       h += e.points.map(function (p, i) {
@@ -873,7 +875,14 @@
         if (/(^|[^A-Za-z0-9])F[1-4](?![0-9])/.test(body)) out.push(["", e.id + ": 본문이 그림을 번호(F1~F4)로 부릅니다. '위 그림', '이 장면'처럼 씁니다"]);
         var how = body.match(/2초 간격|정지 화면으로|설명란을 보면|이 글은 그중|대조\)|아닙니다\)/);
         if (how) out.push(["", e.id + ": 본문에 작업 경위 말('" + how[0] + "')이 있습니다. checked로 옮깁니다"]);
+        // 보는 점이 시각을 늘어놓기만 하면 요점이 안 보인다(EDITING 6절 '결론을 먼저', 12-06 슬롯바운드 보는 점 3에 시각 7개)
+        (e.points || []).forEach(function (p, i) {
+          var n = ((p.body || "").match(/\b\d{1,2}:\d{2}\b/g) || []).length;
+          if (n >= 5) out.push(["", e.id + ": 보는 점 " + pad2(i + 1) + "에 시각이 " + n + "개 늘어서 있습니다. 요점 한 문장을 먼저 쓰고 시각은 그 요점에 필요한 것만"]);
+        });
       }
+      // 요지(EDITING 3·6절): 12-06 이후 글은 필수. 이 글이 말하려는 것이 없으면 보는 점이 묘사 나열이 된다(사용자 12-06)
+      if (edate(e) >= "2026-12-06" && !(e.thesis || "").trim()) bad(e, "요지(thesis)가 없습니다. 이 작품·자료에서 무엇이 왜 볼 만한지 한 문단을 씁니다");
       if (!(e.maker_said || []).length && !e.maker_said_note) bad(e, "제작진 발언도, 못 찾았다는 메모(maker_said_note)도 없습니다");
       // 이름표 칸에는 이름·값만(EDITING 6절, 사용자 12-05 "부연설명이 들어가면 좀 짜쳐지거든"): 제목 번역 뒤 ' · 풀이', 발언자 '(… 요약)' 꼬리표
       if (edate(e) > "2026-12-04" && / · /.test(e.title_ko || "")) out.push(["", e.id + ": 제목 번역(title_ko)에 덧붙임이 있습니다('" + e.title_ko + "'). 뜻을 되풀이하는 풀이면 빼고, 줄임말·말장난 같은 언어 정보면 둡니다"]);
@@ -925,7 +934,7 @@
   // 본문 칸은 글마다 data/a/<글id>.json에 따로 둔다(목록 파일이 해마다 수 MB로 커져 모든 쪽이 무거워지지 않게, 사용자 12-05 "네 추천대로").
   // 첫 화면·주제별·지난 호·전체 목록은 목록 파일만, 기사 쪽은 그 글 하나, 점검 쪽은 모든 글의 본문을 받아 목록 칸에 합친다
   // 이 줄은 제작 프로그램(작업실) 발행기가 그대로 읽는 계약이다: 이름을 바꾸거나 여러 줄로 나누지 않는다. 바꾸면 작업실에 알린다
-  var BODY_KEYS = ["context", "work", "sources", "points", "timecodes", "maker_said", "said_from", "maker_said_note", "takeaways", "checked", "credit_check"];
+  var BODY_KEYS = ["context", "thesis", "work", "sources", "points", "timecodes", "maker_said", "said_from", "maker_said_note", "takeaways", "checked", "credit_check"];
   var BODY_MISS = [], LIST_BODY = [], PAGE_MISS = [];
   // 점검 쪽: 글마다 공유 쪽(a/<글id>.html)이 있는지. 없으면 python tools/pages.py
   function checkPages(list) {

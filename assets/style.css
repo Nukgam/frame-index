@@ -723,6 +723,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;ba
 .main .intro .lead{font:500 1.16rem/1.75 var(--sans);padding:0;border:0;color:#fff}
 .main .intro .ctx{margin-top:14px}
 .main .snote{margin:-4px 0 12px;font-size:.88rem;color:var(--mute)}
+/* 요지(thesis, 12-06): 요약 아래 이 잡지의 판단 한 문단. 굵기를 올리지 않고 강조색 세로줄과 여백으로 구분(WORKSTYLE 11절) */
+.main .thesis{margin:0;padding:2px 0 2px 16px;border-left:2px solid var(--ac);color:var(--ink);font-size:1.04rem;line-height:1.85;word-break:keep-all}
 @media (max-width:720px){.main .intro .lead{font-size:1.06rem}}
 
 /* 15 · 가져올 점 그림(takeaways pics, 12-04 사용자 A안 "어두운 바탕"): 사이트 바탕과 같은 어두운 남색(#09091c) 위 밝은 회색 연필 + 글 강조색 주석.
