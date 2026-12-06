@@ -583,9 +583,10 @@
     if (e.sources && e.sources.length) h += '<div class="src">' + e.sources.map(function (s) { return '<a class="ext" href="' + esc(safe(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>"; }).join("") + "</div>";
     h += '</aside><div class="main">';
     // 요약: 무엇·왜 두 문장(lead) + 배경 문단(context, 본문 글자). 12-04 사용자 "요약설명 … 가독성이 좋지 않아. 특히 모바일에서 더"
-    if (e.lead) h += '<div class="intro"><p class="lead">' + txt(e.lead) + "</p>" + (e.context ? '<p class="ctx">' + txt(e.context) + "</p>" : "") + "</div>";
-    // 요지: 이 작품·자료에서 무엇이 왜 볼 만한지, 이 잡지의 판단 한 문단. 보는 점은 이 요지를 받친다(사용자 12-06 "처음 보는 사람이 이해할 수 있는 본문 구조가 아니야")
-    if (e.thesis) h += '<div class="h"><b>WHY</b><span>이 글의 요지</span></div><p class="thesis">' + txt(e.thesis) + "</p>";
+    // 요지(thesis): 이 작품·자료가 왜 볼 만한지, 이 잡지의 판단 한 문단(사용자 12-06 "처음 보는 사람이 이해할 수 있는 본문 구조가 아니야").
+    // 꼬리표·상자 없이 배경 다음 본문 문단으로 둔다. 'WHY · 이 글의 요지' 꼬리표는 보고서·슬라이드처럼 보였다(사용자 12-06 "매거진 사이트치고 너무 세련되지 못하고")
+    if (e.lead) h += '<div class="intro"><p class="lead">' + txt(e.lead) + "</p>" + (e.context ? '<p class="ctx">' + txt(e.context) + "</p>" : "") +
+      (e.thesis ? '<p class="ctx thesis">' + txt(e.thesis) + "</p>" : "") + "</div>";
     if (e.points && e.points.length) {
       h += '<div class="h"><b>POINTS</b><span>보는 점</span></div>';
       h += e.points.map(function (p, i) {
@@ -883,6 +884,22 @@
       }
       // 요지(EDITING 3·6절): 12-06 이후 글은 필수. 이 글이 말하려는 것이 없으면 보는 점이 묘사 나열이 된다(사용자 12-06)
       if (edate(e) >= "2026-12-06" && !(e.thesis || "").trim()) bad(e, "요지(thesis)가 없습니다. 이 작품·자료에서 무엇이 왜 볼 만한지 한 문단을 씁니다");
+      // 틀이 된 글(EDITING 6절 '틀이 되지 않게', 사용자 12-06 "AI문체 티가 너무 나네"): 12-06 이후 글만 참고 줄로
+      if (edate(e) >= "2026-12-06") {
+        var pts = e.points || [];
+        var said = /따르면|밝혔|밝힌다|밝힙니다|전했|소개한다|소개합니다|공개했|공개한다|공개합니다/g;
+        pts.forEach(function (p, i) {
+          var tl = (p.title || "").trim();
+          if (/[.。]$|(니다|한다|된다|준다|있다)$/.test(tl)) out.push(["", e.id + ": 보는 점 " + pad2(i + 1) + " 제목이 완결 문장입니다('" + tl + "'). 무엇을 보는 대목인지 짧은 구로"]);
+          var ns = ((p.body || "").match(said) || []).length;
+          if (ns >= 2) out.push(["", e.id + ": 보는 점 " + pad2(i + 1) + "에 출처 말('따르면·밝혔·소개' 등)이 " + ns + "번입니다. 한 번 이하로, 제작진 말은 VOICES로"]);
+        });
+        var prose = [e.lead, e.context, e.thesis].concat(pts.map(function (p) { return p.body; }), (e.takeaways || []).map(function (x) { return typeof x === "string" ? x : (x && x.text) || ""; })).join(" ");
+        var rd = (prose.match(/읽힌다|읽힙니다/g) || []).length;
+        if (rd >= 2) out.push(["", e.id + ": '~로 읽힌다'가 " + rd + "번입니다. 문단 맺음을 같은 문형으로 되풀이하지 않습니다"]);
+        var hap = (prose.match(/니다[.?!]/g) || []).length;
+        if (hap >= 3) out.push(["", e.id + ": '-습니다' 문장이 " + hap + "개입니다. 12-06 이후 글은 '-다'체로"]);
+      }
       if (!(e.maker_said || []).length && !e.maker_said_note) bad(e, "제작진 발언도, 못 찾았다는 메모(maker_said_note)도 없습니다");
       // 이름표 칸에는 이름·값만(EDITING 6절, 사용자 12-05 "부연설명이 들어가면 좀 짜쳐지거든"): 제목 번역 뒤 ' · 풀이', 발언자 '(… 요약)' 꼬리표
       if (edate(e) > "2026-12-04" && / · /.test(e.title_ko || "")) out.push(["", e.id + ": 제목 번역(title_ko)에 덧붙임이 있습니다('" + e.title_ko + "'). 뜻을 되풀이하는 풀이면 빼고, 줄임말·말장난 같은 언어 정보면 둡니다"]);
