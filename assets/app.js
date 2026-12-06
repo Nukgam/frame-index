@@ -56,6 +56,13 @@
     var ord = function (e) { return D.entries.indexOf(e); };
     return D.entries.filter(function (e) { return e.kind === "article" && e.written; }).sort(function (a, b) { return a.written !== b.written ? (a.written < b.written ? 1 : -1) : (isStudy(b) - isStudy(a)) || (ord(a) - ord(b)); });
   }
+  // 새 막간: 가장 최근 게시일에 실린 B-SIDE 글(그날이 days일 안일 때만). 막간 쪽 맨 위와 메뉴의 NEW 표시가 쓴다(12-06)
+  function newBside(days) {
+    var l = bsideList().filter(isStudy);
+    if (!l.length) return [];
+    var d = l[0].written, age = (Date.now() - Date.parse(d + "T00:00:00+09:00")) / 864e5;
+    return age <= days ? l.filter(function (e) { return e.written === d; }) : [];
+  }
   // 게시일(연재 당일): 이 사이트에 글로 실린 날. 옛 링크를 글로 바꾼 글은 바꾼 날(written), 주간 글은 호 날짜, B-SIDE 글은 쓴 날.
   // 카드·목록·정렬은 모두 이 날짜 하나를 기준으로 한다(사용자 12-05 "연재 당일 기준으로 하려고. 프로그램에서도 그렇고")
   function edate(e) { return e.written || (issueById[e.issue] || {}).date || "0"; }
@@ -137,7 +144,9 @@
       ["topics.html", "TOPICS", "주제별", "topics"],
       ["archive.html", "INDEX", "전체 목록", "archive"]
     ].map(function (n) {
-      return '<a href="' + n[0] + '"' + (n[3] === page ? ' aria-current="page"' : "") + "><small>" + n[2] + "</small><span>" + n[1] + "</span></a>";
+      // 막간에 7일 안 새 글이 있으면 메뉴에 작은 NEW(첫 화면을 어지럽히지 않고 막간으로 안내, 사용자 12-06)
+      var nb = n[3] === "bside" && newBside(7).length ? '<i class="nb-dot" aria-label="새 글 있음">NEW</i>' : "";
+      return '<a href="' + n[0] + '"' + (n[3] === page ? ' aria-current="page"' : "") + "><small>" + n[2] + nb + "</small><span>" + n[1] + "</span></a>";
     }).join("");
     var top = document.getElementById("top");
     top.innerHTML = '<a class="skip" href="' + SELF + '#main">본문으로</a><div class="wrap"><a class="brand" href="index.html"><b>FRAME</b><i>Index</i></a><nav class="nav" aria-label="사이트">' + nav + "</nav></div>";
@@ -186,6 +195,41 @@
     go(); requestAnimationFrame(go);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
     if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
+  }
+
+  // 움직임(12-06 사용자 "서브컬쳐와 모션그래픽 사이트에 맞게 … HTML5에서 모션을 넣을 수 있다는 장점도 좀 살려보고").
+  // 칸은 화면에 들어올 때 마스크로 닦이며 들어오고(컷 인), 손 표시(밑줄·귀퉁이)는 그 뒤에 그려진다.
+  // 눈금자·눈금 트랙은 쓰지 않는다(12-06 사용자 "클로드는 왜 눈금선을 못넣어서 안달일까", 한 번 넣었다가 뺐다). 움직임을 줄이도록 설정한 기기와 IntersectionObserver가 없는 브라우저는 모두 그대로 보인다
+  function motion() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("mo");
+    var t0 = performance.now(), nb = !!document.querySelector(".nb-b");
+    var SEL = ".card,.lrow,.tile,.issue,.mr,.point,.h,.sh,.nb-b,.rail,.tc li,.said li,.take li,.endcap,.links li,.mlinks,.facts,.tgroup";
+    var io = new IntersectionObserver(function (es) {
+      // 한 번에 들어온 칸들은 화면 위→아래, 왼→오른 순으로 70ms씩 늦춰(한 칸씩 컷이 붙는 느낌) 최대 0.56초
+      var inn = es.filter(function (en) { return en.isIntersecting; }).map(function (en) { return en.target; });
+      inn.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+      // 막간 쪽을 처음 열 때는 새 막간 띠가 먼저 펼쳐지고, 같은 화면의 아래 목록 칸은 띠가 끝날 무렵 들어온다(두 움직임이 겹쳐 시선이 갈리지 않게)
+      var late = nb && performance.now() - t0 < 400 ? 1.2 : 0;
+      inn.forEach(function (el, k) { el.style.setProperty("--d", (Math.min(k, 8) * 0.07 + (late && el.closest(".posters") ? late : 0)).toFixed(2) + "s"); show(el); });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    var wait = [];
+    function show(el) { el.classList.add("in"); io.unobserve(el); var i = wait.indexOf(el); if (i > -1) wait.splice(i, 1); }
+    function scan() {
+      each(SEL, function (el) { if (el.hasAttribute("data-rv") || el.closest(".hero,.rail-track")) return; el.setAttribute("data-rv", ""); io.observe(el); wait.push(el); });
+    }
+    scan();
+    // 빠르게 스크롤해 화면을 한 번도 걸치지 않고 위로 지나간 칸(관찰자가 알리지 않음)은 움직임 없이 바로 보이게
+    var tk = false;
+    window.addEventListener("scroll", function () {
+      if (tk || !wait.length) return; tk = true;
+      requestAnimationFrame(function () {
+        tk = false;
+        wait.slice().forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.bottom < 0) { el.style.setProperty("--d", "0s"); el.style.animation = "none"; show(el); } });
+      });
+    }, { passive: true });
+    // MORE·필터로 새로 그려지는 칸도 같은 방식으로. 화면에 그려지기 전(같은 틱)에 숨겨야 한 번 보였다 사라지는 깜빡임이 없다
+    new MutationObserver(scan).observe(document.getElementById("main"), { childList: true, subtree: true });
   }
 
   // 오른쪽 아래 '맨 위로' 버튼. 테두리가 읽은 만큼 차오른다
@@ -365,7 +409,7 @@
     h += '<div class="hfigs" aria-hidden="true">' + bgsrc.map(function (s) { return "<div>" + (isYt(s) ? "" : '<img alt="" data-src="' + esc(img(s)) + '">') + "</div>"; }).join("") + "</div>";
     h += '<p class="sr hlive" aria-live="polite"></p>';
     h += '<p class="vlabel">WEEKLY MOTION JOURNAL — <b>' + esc(dot(cur.date)) + "</b> ISSUE</p>";
-    h += '<div class="wrap hero-in"><h1 class="mast" aria-label="FRAME INDEX"><span class="m1">FRAME</span><span class="m2">Index</span></h1>';
+    h += '<div class="wrap hero-in"><h1 class="mast" aria-label="FRAME INDEX"><span class="m1">FRAME</span><span class="m2">Index<span class="spk" aria-hidden="true"><img class="s1" src="assets/deco/star-pink.webp" alt=""><img class="s2" src="assets/deco/star-cyan.webp" alt=""><img class="s3" src="assets/deco/star-yellow.webp" alt=""></span></span></h1>';
     h += '<div class="hstack hcards">' + slides.map(function (e, i) {
       return '<div class="cover-card" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " / " + N + '"' + acStyle(e) + ">" + heroCard(e, i) + "</div>";
     }).join("") + "</div>";
@@ -474,10 +518,28 @@
   /* ---------- B-SIDE ---------- */
   function bsidePage() {
     var list = bsideList();
+    // 새 막간(가장 최근 게시일의 B-SIDE 글, 14일 안): 노란 테이프 라벨 아래 새 글 칸(최대 3편, 나머지는 아래 목록).
+    // 사용자 12-06 "B안으로 가고, 서브컬쳐와 모션그래픽 사이트에 맞게 … HTML5에서 모션을 넣을 수 있다는 장점도"
+    var fresh = newBside(14), d = fresh.length ? fresh[0].written : "";
+    var show = fresh.slice(0, 3);
+    var rest = list.filter(function (e) { return show.indexOf(e) < 0; });
+    var top = "";
+    if (show.length) {
+      top = '<section class="nb-b n' + show.length + '" aria-label="새 막간"><div class="nb-head">' +
+        '<p class="nb-label"><b>JUST IN</b><span>새 막간 · ' + esc(dot(d)) + (fresh.length > show.length ? " · 외 " + (fresh.length - show.length) + "편은 아래" : "") + "</span></p>" +
+        '<img class="nb-arrow" src="assets/deco/arrow.webp" alt="" aria-hidden="true" width="320" height="195"></div>' +
+        '<img class="nb-burst" src="assets/deco/new-burst.webp" alt="" aria-hidden="true" width="360" height="260">' +
+        '<div class="nb-row">' + show.map(function (e, i) {
+        return '<a class="nb-item" href="' + esc(link(e)) + '" style="--ac:' + esc(ac(e)) + ";--k:" + i + '"><div class="nb-pic' + (isYt(e.thumb) ? "" : " contain") + '"><img src="' + esc(img(e.thumb)) + '" alt=""></div>' +
+          '<div class="nb-t"><p class="nb-date">B-SIDE · ' + esc(dot(e.written)) + '</p><h3 class="' + tk(e) + '">' + esc(e.title) + "</h3>" + (e.title_ko ? '<p class="gloss">' + esc(e.title_ko) + "</p>" : "") +
+          '<p class="nb-deck">' + esc(e.deck || "") + '</p><p class="nb-by">' + esc(e.maker || "") + "</p></div></a>";
+      }).join("") + "</div></section>";
+    }
+    var card = function (e) { return cardHTML(e, 0, false, true); };
     var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">B-SIDE</span><h1>B-SIDE</h1>' +
-      "<p>주간 호 바깥에서 따로 내는 글입니다. 옛 링크 추천을 원문까지 읽고 다시 쓴 글도 여기에 모입니다.</p></header>" +
-      '<p class="count">' + nArt(list.length) + "</p>" +
-      (list.length ? '<div class="posters">' + list.map(function (e) { return cardHTML(e, 0, false, true); }).join("") + "</div>" : '<p class="empty">아직 실린 글이 없습니다.</p>') +
+      "<p>주간 호 바깥에서 따로 내는 글입니다. 옛 링크 추천을 원문까지 읽고 다시 쓴 글도 여기에 모입니다.</p></header>" + top +
+      '<p class="count">' + (top ? "EARLIER — " : "") + nArt(rest.length) + "</p>" +
+      (rest.length ? '<div class="posters">' + rest.map(card).join("") + "</div>" : '<p class="empty">아직 실린 글이 없습니다.</p>') +
       '<p class="count"><a href="archive.html">ALL ENTRIES — 전체 목록에서 찾기 →</a></p></div>';
     document.getElementById("main").innerHTML = h;
     document.title = "B-SIDE · " + D.site.name;
@@ -997,6 +1059,7 @@
     chrome();
     ({ home: home, bside: bsidePage, topics: topicsPage, back: backPage, article: article, archive: archive, check: check })[page]();
     toTop();
+    motion();
     // 주소의 #은 id로만 찾는다(이상한 # 값이 들어와도 화면 전체가 멈추지 않게)
     if (location.hash && typeof POS.saved.y !== "number") { var t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {} if (t) t.scrollIntoView(); }
     restorePos();
