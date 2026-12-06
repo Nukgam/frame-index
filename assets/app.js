@@ -204,7 +204,8 @@
     if (reduce || !("IntersectionObserver" in window)) return;
     document.documentElement.classList.add("mo");
     var t0 = performance.now(), nb = !!document.querySelector(".nb-b");
-    var SEL = ".card,.lrow,.tile,.issue,.mr,.point,.h,.sh,.nb-b,.rail,.tc li,.said li,.take li,.endcap,.links li,.mlinks,.facts,.tgroup";
+    var SEL = ".card,.lrow,.issue,.mr,.point,.h,.sh,.nb-b,.rail,.tc li,.said li,.take li,.endcap,.links li,.mlinks,.facts";
+    // 주제별 타일(.tile)·묶음 제목(.tgroup)은 움직이지 않는다(12-06 사용자 "긴 박스까지 애니메이션 들어가니까 좀 정신없네")
     var io = new IntersectionObserver(function (es) {
       // 한 번에 들어온 칸들은 화면 위→아래, 왼→오른 순으로 70ms씩 늦춰(한 칸씩 컷이 붙는 느낌) 최대 0.56초
       var inn = es.filter(function (en) { return en.isIntersecting; }).map(function (en) { return en.target; });

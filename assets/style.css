@@ -805,7 +805,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;ba
 .mo [data-rv]:not(.in){opacity:0}
 .mo [data-rv].in{animation:rvUp .75s var(--e) var(--d,0s) backwards}
 /* 그림 닦기 */
-.mo .card.in .pic,.mo .lrow.in .pic,.mo .mr.in .pic,.mo .tile.in img{animation:wipe .85s var(--e) calc(var(--d,0s) + .1s) backwards}
+.mo .card.in .pic,.mo .lrow.in .pic,.mo .mr.in .pic{animation:wipe .85s var(--e) calc(var(--d,0s) + .1s) backwards}
 /* 손 표시 긋기·크롭 표시 맞추기 */
 .mo .card.in::before,.mo .endcap.in::before{animation:reg .6s var(--e) calc(var(--d,0s) + .4s) backwards}
 .mo .card.in .body::before,.mo .card.in .no::before,.mo .facts.in::before,.mo .issue.in li a::after,.mo .links li.in a::after,.mo .take li.in::after{animation:wr .55s var(--e) calc(var(--d,0s) + .45s) backwards}
@@ -848,7 +848,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:39;ba
 .mo .cover-card.on .sticker{animation:stamp .45s cubic-bezier(.2,.9,.25,1) .25s backwards}
 .mo .hero .vlabel{animation:rvUp .8s var(--e) .9s backwards}
 /* 마우스를 올린 제목: 분홍·하늘 색이 갈라지는 RGB 어긋남 */
-@media (hover:hover){.mo .card:hover h3,.mo .nb-item:hover h3,.mo .tile:hover .en,.mo .lrow:hover h3,.mo .mr:hover h3{animation:rgb .3s steps(1) both}}
+@media (hover:hover){.mo .card:hover h3,.mo .nb-item:hover h3,.mo .lrow:hover h3,.mo .mr:hover h3{animation:rgb .3s steps(1) both}}
 @media (max-width:720px){.spk{width:.58em}}
 /* 스크롤 막대도 사이트 색으로 */
 html{scrollbar-color:color-mix(in srgb,var(--pink) 60%,var(--bg3)) var(--bg)}
