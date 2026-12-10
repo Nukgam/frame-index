@@ -3,7 +3,7 @@
     "name": "FRAME INDEX",
     "tagline": "주간 MV 상영관 · 게임 PV 제작 노트",
     "strap": "WEEKLY MOTION JOURNAL",
-    "updated": "2026-12-06"
+    "updated": "2026-12-11"
   },
   "topics": [
     {
@@ -87,6 +87,13 @@
   ],
   "issues": [
     {
+      "cover": "starlight-step-lyrics-mv",
+      "hero": "F2",
+      "note": "분홍빛 여백과 별자리 선, 세 사람에게 나눈 색을 따라 MV를 봅니다. 장면 사이를 잇는 GIF와 큰 글자의 배치, 낯선 Blender로 영상을 만든 과정도 들여다봅니다.",
+      "id": "2026-12-11",
+      "date": "2026-12-11"
+    },
+    {
       "id": "2026-12-04",
       "date": "2026-12-04",
       "cover": "press-play",
@@ -130,6 +137,303 @@
     }
   ],
   "entries": [
+    {
+      "id": "starlight-step-lyrics-mv",
+      "kind": "article",
+      "issue": "2026-12-11",
+      "section": "mv",
+      "topics": [
+        "color",
+        "composition",
+        "texture"
+      ],
+      "title": "「아주르 프로밀리아」 | '별빛 걸음(Starlight Step)' Full ver. - Lyrics MV",
+      "deck": "분홍빛 여백과 남색 구름, 별자리 선",
+      "maker": "아주르 프로밀리아 × 시라유키 히나",
+      "accent": "#95CFFA",
+      "thumb": "yt:P59bE-v1Txo:maxres1",
+      "hero": "F1",
+      "credits": [
+        {
+          "role": "작곡",
+          "name": "Muwen"
+        },
+        {
+          "role": "보컬",
+          "name": "시라유키 히나"
+        },
+        {
+          "role": "작사",
+          "name": "xei"
+        }
+      ],
+      "lead": "가수 시라유키 히나가 부른 아주르 프로밀리아 한국 주제가의 리릭 MV로, 노랫말을 화면에 띄운다. 되풀이되는 일러스트에서 색과 가는 선이 맡는 역할을 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:P59bE-v1Txo:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "보라색 바탕에서 인물이 흰 코트를 입고 오른쪽을 향하며, 하늘색 머리와 코트 위로 별과 가는 곡선이 겹치고 어깨에는 'Storia(이야기)' 글자와 타원선·점이 놓인다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:P59bE-v1Txo:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "분홍·크림색으로 흐린 바탕 오른쪽에서 인물이 입을 조금 벌리고 있으며, 하늘색 머리에 검은 리본이 달려 있고 왼쪽에는 촉수가 늘어진 해파리 모양 생물과 흰 글자가 보인다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:P59bE-v1Txo:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "인물이 화면 왼쪽을 크게 채우며 검은 머리 위로 붉은 뿔 모양 장식이 솟고 붉은 눈이 보이며, 오른쪽에는 흰보라 빛 둘레의 남색 구름과 푸른 빛줄기·분홍 꽃잎, 흰 글자가 놓인다."
+        }
+      ]
+    },
+    {
+      "id": "all-better-gif-transitions",
+      "kind": "article",
+      "issue": "2026-12-11",
+      "section": "note",
+      "topics": [
+        "process"
+      ],
+      "title": "All Better",
+      "deck": "짧은 GIF 한 편에서 시작해 스무 개의 GIF를 잇기까지",
+      "maker": "짐 스토텐(Jim Stoten)",
+      "thumb": "media/fig/all-better-gif-transitions/1.webp",
+      "credits": [
+        {
+          "role": "감독·기획·일러스트·애니메이션",
+          "name": "짐 스토텐(Jim Stoten)"
+        },
+        {
+          "role": "음악·사운드 디자인",
+          "name": "짐 스토텐(Jim Stoten)"
+        }
+      ],
+      "lead": "『All Better』는 짐 스토텐이 그림과 음악을 직접 만든 첫 애니메이션 단편이다. 짧은 GIF에서 출발한 제작 과정을 통해, 영상의 길이가 늘면서 어떤 작업이 더 필요해졌는지 살핀다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "media/fig/all-better-gif-transitions/1.webp",
+          "kind": "완성 스틸 · 짐 스토텐 공식 사이트 All Better 갤러리",
+          "alt": "보라색 베레모를 쓴 분홍색 인물이 등을 보인 채 두 손으로 다이얼과 슬라이더를 만지고, 앞에는 화면 두 개·색 버튼 격자·건반이 달린 회색 신시사이저 기계가 화면을 채운다."
+        }
+      ],
+      "accent": "#3cd8ff"
+    },
+    {
+      "id": "kimi-to-halation",
+      "kind": "article",
+      "issue": "2026-12-11",
+      "section": "mv",
+      "topics": [
+        "color",
+        "composition"
+      ],
+      "title": "キミとハレーション！",
+      "title_ko": "너와 할레이션!",
+      "deck": "의상과 배경, 가장자리 장식에 나눠 담은 세 사람의 색",
+      "maker": "らびぱれ!! (라비파레!!)",
+      "accent": "#79cfea",
+      "thumb": "yt:PiqWXSDb0AM:maxresdefault",
+      "hero": "F4",
+      "credits": [
+        {
+          "role": "일러스트",
+          "name": "しんいし智歩"
+        },
+        {
+          "role": "영상",
+          "name": "Alvito20"
+        },
+        {
+          "role": "제작",
+          "name": "STUDIO Houk4"
+        },
+        {
+          "role": "작사·작곡·편곡",
+          "name": "宇田川 翔"
+        },
+        {
+          "role": "기타",
+          "name": "尾貞"
+        },
+        {
+          "role": "레코딩·믹싱 엔지니어",
+          "name": "広島拓弥"
+        },
+        {
+          "role": "마스터링 엔지니어",
+          "name": "三好翔太"
+        },
+        {
+          "role": "보컬",
+          "name": "葵空かのん"
+        },
+        {
+          "role": "보컬",
+          "name": "朱薔しいな"
+        },
+        {
+          "role": "보컬",
+          "name": "狗森よもぎ"
+        }
+      ],
+      "lead": "VTuber 아이돌 유닛 라비파레!!가 3인 체제로 낸 첫 오리지널곡의 MV다. 세 사람의 의상색이 배경과 테두리, 가사 글자에 이어지는 방식을 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:PiqWXSDb0AM:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "왼쪽부터 파란 의상의 아오조라 카논, 분홍 의상의 스바라 시이나, 연두 의상의 이누모리 요모기가 서고, 그 앞에 분홍·노랑·보라·하늘색 글자로 된 ‘キミとハレーション！’ 제목 로고가 크게 놓인다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:PiqWXSDb0AM:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "분홍 배경 앞에서 분홍 의상의 스바라 시이나가 턱에 손을 대고 연두 의상의 이누모리 요모기가 볼을 가리키며, 왼쪽에는 아오조라 카논의 파란 의상 일부가 잘리고 주위에는 노란 별이 흩어져 있다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:PiqWXSDb0AM:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "살구빛 체크 바탕에 왼쪽부터 파란 의상의 아오조라 카논, 분홍 의상의 스바라 시이나, 연두 의상의 이누모리 요모기가 나란히 서고, 분홍·하늘색 큰 하트와 민트색 작은 하트·리본이 가장자리를 꾸민다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:PiqWXSDb0AM:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "파란 체크 의상의 아오조라 카논이 윙크하며 손바닥을 펼치고, 뒤에는 파스텔색 띠가 굽이치며 하늘색 하트·노란 별과 흰 레이스가 화면 가장자리를 두른다."
+        },
+        {
+          "id": "F5",
+          "src": "media/fig/kimi-to-halation/1.webp",
+          "kind": "생성형 AI 그림",
+          "alt": "남색 바탕의 두 칸에서 하늘색·연두색 옷을 입은 마네킹과 같은 색 막대 세 덩어리가 하늘색 화살표로 연결된다."
+        }
+      ]
+    },
+    {
+      "id": "kagehito-november-mv-notes",
+      "kind": "article",
+      "issue": "2026-12-11",
+      "section": "note",
+      "topics": [
+        "layout",
+        "type",
+        "process"
+      ],
+      "title": "[2026年11月]今月公開された、制作したMVの裏話＆今月の雑談　6年と4ヶ月目",
+      "title_ko": "[2026년 11월] 이달 공개된 MV의 제작 뒷이야기와 이달의 잡담, 6년 4개월째",
+      "deck": "LAST STARDUST의 전경과 큰 글자, 간주의 대화창",
+      "maker": "無印かげひと (무지루시 카게히토)",
+      "accent": "#f47b56",
+      "thumb": "yt:QLEDaWx7hSc:maxresdefault",
+      "hero": "F4",
+      "credits": [
+        {
+          "role": "원곡",
+          "name": "Aimer"
+        },
+        {
+          "role": "노래",
+          "name": "庵頼亜朧"
+        },
+        {
+          "role": "inst·MIX",
+          "name": "神雨時葵"
+        },
+        {
+          "role": "일러스트",
+          "name": "甘夜にふる"
+        },
+        {
+          "role": "일러스트",
+          "name": "りぷお"
+        },
+        {
+          "role": "영상",
+          "name": "無印かげひと (무지루시 카게히토)"
+        },
+        {
+          "role": "Special Thanks",
+          "name": "めるゆき"
+        }
+      ],
+      "lead": "무지루시 카게히토가 MV 다섯 편의 제작 뒷이야기를 정리한 월간 후기다. 「LAST STARDUST」를 중심으로 메인 일러스트를 오래 쓰면서 화면을 바꾸는 방법을 짚는다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:QLEDaWx7hSc:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "붉은 하늘 앞에서 정장 차림의 인물이 장갑 낀 손을 넥타이께에 대고 있으며, 화면 아래에 흰색 LAST STARDUST 제목과 청록빛 선 장식이 놓여 있다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:QLEDaWx7hSc:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "정장 차림의 인물 양옆에 흰 가장자리를 두른 붉은 일본어 글자가 크게 놓이고, 검은 사선 장식과 흐릿한 주황빛 전경이 화면을 둘러싼다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:QLEDaWx7hSc:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "인물의 얼굴과 넥타이께에 댄 장갑 낀 손을 가까이 잡았으며, 붉은 일본어 글자 일부가 양쪽 화면 밖으로 잘리고 모서리에는 검은 사선이 걸쳐 있다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:QLEDaWx7hSc:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "흰빛이 덮인 옅은 화면에 넥타이께를 잡은 정장 차림의 인물이 크게 보이며, 화면 왼쪽 뺨과 목에 청록색 꺾인 선무늬가 겹쳐 있다."
+        }
+      ]
+    },
+    {
+      "id": "futurequest-magia-process",
+      "kind": "article",
+      "issue": "2026-12-11",
+      "section": "note",
+      "topics": [
+        "process"
+      ],
+      "title": "Little Talk with Futurequest",
+      "deck": "음악가가 낯선 Blender로 만든 〈Magia〉",
+      "maker": "Futurequest × When We Dip",
+      "thumb": "yt:55drSNoDhxA:maxresdefault",
+      "credits": [
+        {
+          "role": "음악·MV 애니메이션",
+          "name": "Futurequest"
+        },
+        {
+          "role": "인터뷰·글",
+          "name": "Rebecca Besnos"
+        }
+      ],
+      "lead": "Futurequest의 음악과 활동을 다룬 짧은 인터뷰에 MV 〈Magia〉의 애니메이션 제작 문답이 실렸다. 영상에 담으려 한 경험과 직접 제작한 방법을 살펴본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:55drSNoDhxA:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "블라인드 사이로 빛이 드는 방을 위에서 내려다본 장면. 꽃무늬 이불을 덮은 침대에 인물이 누워 있고, 붉은 눈에 토끼 머리를 한 문지방의 수호자가 검은 정장 차림으로 침대 옆에 서 있다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:55drSNoDhxA:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "별이 뜬 밤하늘과 점선처럼 빛나는 원형 띠를 배경으로, 둥근 검은 뿔테 안경에 검은 후드티를 입은 인물이 화면 가까이 얼굴을 들이민 클로즈업."
+        },
+        {
+          "id": "F3",
+          "src": "yt:55drSNoDhxA:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "별이 가득한 하늘과 검은 산 능선 아래, 점선 빛 띠가 둘러싼 어두운 바닥에서 검은 후드티를 입은 인물과 토끼 머리를 한 문지방의 수호자가 마주 서 있다. 수호자의 손 옆에 분홍빛 구체가 떠 있다."
+        }
+      ],
+      "accent": "#ff5a3c"
+    },
     {
       "id": "eula-demo-screen-reveal",
       "kind": "article",
