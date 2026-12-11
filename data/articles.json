@@ -138,6 +138,211 @@
   ],
   "entries": [
     {
+      "id": "ookami-mio-hikari-no-tsubute",
+      "kind": "article",
+      "written": "2026-12-11",
+      "section": "mv",
+      "topics": [
+        "color"
+      ],
+      "title": "光の礫  /  大神ミオ. official MV",
+      "title_ko": "빛의 돌멩이",
+      "deck": "등불의 주황, 성당의 흰빛, 청록 연기 속에서 드러나는 얼굴과 몸",
+      "maker": "大神ミオ (오오카미 미오)",
+      "accent": "#FF963D",
+      "thumb": "yt:tCV4RsWxYMU:maxresdefault",
+      "hero": "F3",
+      "credits": [
+        {
+          "role": "가창",
+          "name": "大神ミオ (오오카미 미오)"
+        },
+        {
+          "role": "작사·작곡·편곡·전 악기",
+          "name": "Shota Horie (호리에 쇼타)"
+        },
+        {
+          "role": "감독",
+          "name": "Ehre_origine"
+        },
+        {
+          "role": "3D 캐릭터 모델",
+          "name": "あれいら (아레이라)"
+        },
+        {
+          "role": "3D 애니메이션",
+          "name": "UWAN"
+        },
+        {
+          "role": "2D 애니메이션",
+          "name": "そのかわまみ (소노카와 마미)"
+        },
+        {
+          "role": "2D 합성",
+          "name": "konbu"
+        },
+        {
+          "role": "라이팅",
+          "name": "bbbbit"
+        },
+        {
+          "role": "그래픽 디자인",
+          "name": "Punch"
+        }
+      ],
+      "lead": "오오카미 미오의 〈光の礫(빛의 돌멩이)〉 MV는 고딕 성당과 밤 도시, 전투 같은 장면을 거쳐 낮의 옥상에 이른다. 등불 옆의 밝은 얼굴부터 청록 연기 앞의 실루엣까지, 검은 의상이 빛과 만나는 대목을 살펴본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:tCV4RsWxYMU:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "검은 앞머리 아래 주황빛 눈을 크게 잡은 화면에 청록빛이 흐르고, 뾰족한 획의 주황색 ‘光の礫’ 제목 글자가 겹쳐 있다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:tCV4RsWxYMU:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "검은 베일과 가시 장식을 쓴 인물이 화면 왼쪽에 주황빛 등불을 들어 올리고 위를 바라보며, 밝은 얼굴 뒤로 어두운 석조 건물과 청록빛 베일 가장자리가 보인다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:tCV4RsWxYMU:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "오오카미 미오가 성당 창에서 내리는 흰 빛줄기를 등지고 한 손을 들어 올린 채 다른 손을 가슴에 얹고 있다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:tCV4RsWxYMU:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "밝은 청록색 연기 같은 배경 앞에서 인물이 몸을 낮추고 긴 검을 왼쪽 바닥 쪽으로 내리고 있으며, 검 끝 부근에 주황빛이 번져 있다."
+        }
+      ]
+    },
+    {
+      "id": "exordium-anya-melfissa",
+      "kind": "article",
+      "written": "2026-12-11",
+      "section": "mv",
+      "topics": [
+        "composition",
+        "color"
+      ],
+      "title": "【Original Song MV】exordium. 【Anya Melfissa】",
+      "keep_case": true,
+      "deck": "빛 파편 속 상반신과 반사 바닥 위 전신의 명암 대비",
+      "maker": "Anya Melfissa (아냐 멜피사)",
+      "thumb": "yt:9DeHEdGWfAM:maxresdefault",
+      "accent": "#9DBBFF",
+      "hero": "F2",
+      "lead": "홀로라이브 인도네시아 소속 아냐 멜피사의 오리지널곡 MV다. 유리처럼 빛나는 파편 속 상반신과 반사 바닥 위 전신에서 인물의 형태가 어떻게 드러나는지 본다.",
+      "credits": [
+        {
+          "role": "보컬",
+          "name": "Anya Melfissa"
+        },
+        {
+          "role": "작사·작곡·편곡",
+          "name": "Pretty Patterns"
+        },
+        {
+          "role": "믹싱 엔지니어",
+          "name": "PliXor"
+        },
+        {
+          "role": "일러스트",
+          "name": "fcjfior"
+        },
+        {
+          "role": "뮤직비디오",
+          "name": "MAAD + RENREN4X"
+        }
+      ],
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:9DeHEdGWfAM:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "눈을 감은 인물의 목걸이와 보라색 꽃 장식이 보이고, 짙은 파란 배경에 흰 새와 금테 나비가 흩어지며 오른쪽 아래에는 큰 흰색 ‘exordium’ 로고와 ‘Anya Melfissa’ 글자가 겹쳐 있다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:9DeHEdGWfAM:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "위아래 검은 띠 사이로 눈을 감은 인물의 상반신과 오른쪽 아래 검은 장갑이 보이고, 뒤에는 흰빛과 무지갯빛 파편, 양옆에는 아치 모양 어두운 판과 작은 검은 글자판, 가슴 앞에는 금색 곡선이 겹쳐 있다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:9DeHEdGWfAM:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "위아래 검은 띠 사이 흰 반사 바닥에 짙은 파란 옷을 입은 인물의 전신과 반사가 보이고, 둘레에는 빛기둥과 금빛 고리·흰 사선, 앞쪽에는 흐린 흰 새 모양과 오른쪽 필기체 글줄, 아래 중앙에는 가로 띠가 놓여 있다."
+        }
+      ]
+    },
+    {
+      "id": "hebi-our-season-fence",
+      "kind": "article",
+      "written": "2026-12-11",
+      "section": "mv",
+      "topics": [
+        "composition",
+        "layout",
+        "color"
+      ],
+      "title": "Hebi - 우리들의 계절은 Official MV",
+      "deck": "가로로 펼친 길에서 얼굴을 마주하는 구도로",
+      "maker": "Hebi.",
+      "thumb": "yt:40IQpOAihfo:maxresdefault",
+      "accent": "#a6b8f0",
+      "hero": "F2",
+      "credits": [
+        {
+          "role": "작사",
+          "name": "Hebi"
+        },
+        {
+          "role": "작곡",
+          "name": "Hebi, EUGENE, 이재호"
+        },
+        {
+          "role": "편곡",
+          "name": "EUGENE, 이재호"
+        },
+        {
+          "role": "MV 제작",
+          "name": "3Y CORPORATION"
+        },
+        {
+          "role": "MV 연출·편집",
+          "name": "Tranquillo"
+        },
+        {
+          "role": "일러스트",
+          "name": "Yanmwa"
+        }
+      ],
+      "lead": "버추얼 아티스트 헤비의 디지털 싱글 ‘우리들의 계절은’ 뮤직비디오다. 가로로 펼친 길과 별밤의 근접 장면을 비교하며, 울타리의 방향과 인물 크기가 시선을 바꾸는 방식을 살핀다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:40IQpOAihfo:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "위아래 검은 띠 사이 하늘색 길에 흰 울타리가 앞뒤로 놓이고, 왼쪽에는 눈사람·눈 덮인 나무·붉은 소화전과 손글씨 가사 한 줄이, 가운데 오른쪽에는 남색 모자를 쓴 인물이 왼쪽을 향해 다리를 뻗은 모습이 보인다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:40IQpOAihfo:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "위아래 검은 띠 사이 남색 별하늘에서 양쪽 흰 울타리가 왼쪽 위 밝은 부분으로 좁아지고, 오른쪽에는 입을 크게 벌린 인물의 얼굴이, 아래 앞쪽에는 주먹 모양으로 굽힌 손이 보인다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:40IQpOAihfo:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "위아래 검은 띠 사이 남색 하늘에 별과 유성이 있고, 초록·갈색·분홍 나무와 눈 덮인 나무 아래로 인물 없는 하늘색 길과 앞뒤의 흰 울타리가 가로로 펼쳐진다."
+        }
+      ]
+    },
+    {
       "id": "starlight-step-lyrics-mv",
       "kind": "article",
       "issue": "2026-12-11",
