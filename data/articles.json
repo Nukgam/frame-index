@@ -3,7 +3,7 @@
     "name": "FRAME INDEX",
     "tagline": "주간 MV 상영관 · 게임 PV 제작 노트",
     "strap": "WEEKLY MOTION JOURNAL",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "topics": [
     {
@@ -137,6 +137,185 @@
     }
   ],
   "entries": [
+    {
+      "id": "lost-sagans-stable-digest",
+      "kind": "article",
+      "section": "note",
+      "topics": [
+        "process",
+        "texture",
+        "ai-works"
+      ],
+      "title": "Lost",
+      "deck": "〈Lost〉의 학습 소재와 얼굴 질감—애니메이션과 기록 영상 사이",
+      "maker": "Linkin Park",
+      "thumb": "yt:7NK_JOkuSVY:maxres1",
+      "accent": "#68dbe5",
+      "hero": "F2",
+      "credits": [
+        {
+          "role": "감독",
+          "name": "Maciej Kuciara, pplpleasr"
+        },
+        {
+          "role": "AI 제작",
+          "name": "Kaiber / Jacky Lu, Sagans"
+        },
+        {
+          "role": "편집·합성 리드",
+          "name": "Anthony Scott Burns"
+        },
+        {
+          "role": "일러스트",
+          "name": "jun._.ka"
+        },
+        {
+          "role": "애니메이션",
+          "name": "Alasdair Willson, Andrew Hawryluk, Colby Beckett, Daniels Gulbis, Egor Mark, Kim Ho, Torell Vowles, Toros Kose"
+        }
+      ],
+      "lead": "린킨 파크 〈Lost〉 뮤직비디오의 AI 제작에 참여한 Sagans가 오래된 밴드 영상을 애니메이션으로 옮긴 과정을 설명한다. 학습 소재를 고른 이유와 얼굴 표현에 남은 차이를 짚는다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:7NK_JOkuSVY:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "카키색 재킷을 입은 인물이 마이크를 입에 대고 있으며, 왼쪽의 큰 장비와 뒤편의 비스듬한 구조물이 화면을 가른다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:7NK_JOkuSVY:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "푸른 역광을 받은 인물이 입을 크게 벌리고 화면 오른쪽으로 팔을 뻗으며, 어두운 배경 위로 머리와 어깨의 밝은 테두리가 보인다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:7NK_JOkuSVY:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "구름 낀 하늘을 배경으로 머리를 짧게 민 수염 난 인물의 얼굴이 크게 잡히고, 붉은 눈동자와 광택이 강한 피부, 작은 빛점, 귀의 링 귀걸이가 보인다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:7NK_JOkuSVY:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "붉은 노을 구름을 배경으로 파란 눈의 여우가 이빨을 드러낸 채 서 있고, 얼굴 왼쪽과 가슴은 분홍빛, 나머지 얼굴과 몸은 짙은 회색 그림자로 나뉜다."
+        }
+      ],
+      "written": "2026-12-14"
+    },
+    {
+      "id": "corridor-anime-style-and-labor",
+      "kind": "article",
+      "section": "note",
+      "written": "2026-12-14",
+      "topics": [
+        "process",
+        "ai-motion"
+      ],
+      "title": "Did We Just Change Animation Forever?",
+      "deck": "Corridor의 가위바위보 단편 제작기로 살펴보는 화풍 학습과 애니메이션 노동",
+      "maker": "Corridor Crew",
+      "thumb": "yt:_9LX9HSQkWo:maxresdefault",
+      "accent": "#f4e635",
+      "credits": [
+        {
+          "role": "채널",
+          "name": "Corridor Crew"
+        },
+        {
+          "role": "채널",
+          "name": "Corridor Digital"
+        }
+      ],
+      "lead": "Corridor가 단편 〈ANIME ROCK, PAPER, SCISSORS〉를 만든 과정을 공개한 제작기를 살핀다. 화풍 학습 소재와 노동 비평을 함께 읽으며 제작의 문턱이 낮아진다는 약속을 따져 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:_9LX9HSQkWo:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "초록에서 분홍으로 이어지는 속도선 배경에 붉은 깃과 금색 견장의 흰 제복 인물이 실사부터 만화풍까지 네 모습으로 점점 크게 배치되고, 검은 띠에는 노란색 VIDEO → ANIME 글자가 적혀 있다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:_9LX9HSQkWo:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "파란 가로대와 보라색 조명이 있는 방에서 여러 사람이 앉아 웃고, 가운데 검은 티셔츠 인물이 양팔을 벌리고 있으며 오른쪽 아래에는 Is This The Death of VFX?와 Corridor Crew 글자가 보인다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:_9LX9HSQkWo:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "초록 스크린이 보이는 작업실의 검은 소파에 앉은 인물이 검은 겉옷을 입고 얼굴 앞에 두 손을 들어 손짓하고 있다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:_9LX9HSQkWo:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "파란 조명의 방에서 노란 티셔츠와 핀 마이크를 착용한 인물이 화면 가운데 앉아 있고, 왼쪽 선반에는 흰 헬멧이 놓여 있다."
+        }
+      ]
+    },
+    {
+      "id": "hinahima-ai-before-finishing",
+      "kind": "article",
+      "written": "2026-12-14",
+      "section": "note",
+      "topics": [
+        "process",
+        "texture",
+        "ai-motion"
+      ],
+      "title": "AIを活用したアニメーション制作に注目！ アニメTikToker『ツインズひなひま』",
+      "title_ko": "AI를 활용한 애니메이션 제작에 주목! 애니메이션 틱토커 〈트윈즈 히나히마〉",
+      "deck": "초기 댄스 숏폼과 TV판 메이킹에 나타난 AI의 쓰임",
+      "maker": "CGWORLD / KaKa Creation",
+      "accent": "#AC7BB5",
+      "thumb": "yt:dOUIEFT1OLI:maxresdefault",
+      "hero": "F1",
+      "lead": "KaKa Creation의 〈트윈즈 히나히마〉 제작 인터뷰와 TV판 티저 메이킹 PV를 함께 살핀다. 두 시기의 자료에서 모델링·작화·리터치에 AI가 관여한 방식을 짚는다.",
+      "credits": [
+        {
+          "role": "초기 숏폼 프로듀서",
+          "name": "飯塚直道 (이즈카 나오미치)"
+        },
+        {
+          "role": "초기 숏폼 AI/CG 테크니컬 디렉터",
+          "name": "Ultra-noob"
+        },
+        {
+          "role": "초기 숏폼 모델링",
+          "name": "坂本圭司 (사카모토 케이지)"
+        },
+        {
+          "role": "캐릭터 디자인",
+          "name": "横田拓己 (요코타 타쿠미)"
+        },
+        {
+          "role": "TV판 애니메이션 제작",
+          "name": "KaKa Technology Studio"
+        }
+      ],
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:dOUIEFT1OLI:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "노을빛 도시 앞에서 히마리가 어깨 너머로 웃으며 바라보고, 왼쪽으로 크게 펼쳐진 머리카락 안쪽에 보라색과 푸른색이 보인다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:dOUIEFT1OLI:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "옅은 회색 바탕에 히마리의 정면·옆얼굴·여러 표정과 눈 확대가 배열되고, 오른쪽에는 큰 얼굴 일부, 왼쪽에는 피부가 어둡고 머리가 파랗게 칠해진 얼굴이 보이며 중앙에 実験的プロジェクト(실험적 프로젝트) 자막이 겹쳐 있다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:dOUIEFT1OLI:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "입을 벌린 히마리의 얼굴이 오른쪽을 크게 차지하고 왼쪽에 자판기가 있으며, 위쪽에는 写真をAIでアニメ背景風に変換(사진을 AI로 애니메이션 배경풍으로 변환) 문구가 있다."
+        }
+      ]
+    },
     {
       "id": "shot-trick-one-memorable-night",
       "kind": "article",
