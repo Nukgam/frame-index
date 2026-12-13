@@ -3,7 +3,7 @@
     "name": "FRAME INDEX",
     "tagline": "주간 MV 상영관 · 게임 PV 제작 노트",
     "strap": "WEEKLY MOTION JOURNAL",
-    "updated": "2026-12-11"
+    "updated": "2026-12-13"
   },
   "topics": [
     {
@@ -137,6 +137,85 @@
     }
   ],
   "entries": [
+    {
+      "id": "shot-trick-one-memorable-night",
+      "kind": "article",
+      "written": "2026-12-13",
+      "section": "note",
+      "topics": [
+        "process",
+        "type"
+      ],
+      "title": "PUKEY GODDESS SHOT TRICK",
+      "deck": "캐릭터 MV와 체험회 제한, 출시 평가로 살피는 ‘기억에 남는 하룻밤’",
+      "maker": "WHO YOU·Alliance Arts / Anime Updates",
+      "accent": "#f46ca5",
+      "thumb": "yt:OWDcn7hl16A:maxresdefault",
+      "hero": "F4",
+      "credits": [
+        {
+          "role": "작곡·프로듀스·믹스·마스터링",
+          "name": "Aiobahn +81"
+        },
+        {
+          "role": "작사·보컬",
+          "name": "DEMONDICE"
+        },
+        {
+          "role": "MV",
+          "name": "SHUN YAMAGUCHI"
+        },
+        {
+          "role": "MV",
+          "name": "KATSUKI YOSHINAGA"
+        },
+        {
+          "role": "MV",
+          "name": "ODYK"
+        },
+        {
+          "role": "MV",
+          "name": "KOKAMUMO"
+        },
+        {
+          "role": "MV",
+          "name": "FUYUKI HAYASHI (WHO YOU)"
+        }
+      ],
+      "lead": "얼라이언스 아츠(Alliance Arts)와 WHO YOU의 『퓨키 가디스 샷 트릭』은 악마와 겨루는 음주 룰렛 게임이다. 짧은 체험이라는 목표를 홍보와 출시 평가에 맞대어 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:OWDcn7hl16A:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "분홍·흰 머리와 검은 굽은 뿔이 보이는 인물의 얼굴이 비스듬히 잡히고, 한쪽 눈의 흰 십자 표시와 입가의 검은 줄, 앞쪽의 회색 소매가 두드러진다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:OWDcn7hl16A:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "분홍빛 긴 머리를 늘어뜨린 인물의 어두운 상반신 위로 흰 장식 글자가 두 줄로 겹치고, 양옆에 붉은 조명이 켜져 있다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:OWDcn7hl16A:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "위아래 검은 띠 사이로 촛불이 놓인 어두운 공간과 손 위에 푸른 불꽃을 띄운 인물이 보이고, 중앙의 흰 장식 글자가 상반신을 가린다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:OWDcn7hl16A:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "분홍빛 긴 머리와 검은 뿔, 붉은 눈의 인물이 십자 무늬 검은 옷을 입고 양팔을 벌린 채 눈을 가늘게 뜨고 웃는다."
+        },
+        {
+          "id": "F5",
+          "src": "media/fig/shot-trick-one-memorable-night/1.webp",
+          "kind": "게임 플레이 화면 · Anime Updates 개발자 인터뷰 기사 수록 게임 화면",
+          "alt": "보랏빛 술병 선반 앞 바 카운터 너머로 소용돌이 눈의 팜 술이 입을 벌린 채 서 있고, 앞에 놓인 분홍 샷 잔 두 개 위에 물음표가 뜨며, 오른쪽 아래 손이 분홍 잔을 들고 오른쪽 뒤에 FEMME·YOU 점수판, 왼쪽 위에 Triple 표시가 보인다."
+        }
+      ]
+    },
     {
       "id": "ookami-mio-hikari-no-tsubute",
       "kind": "article",
