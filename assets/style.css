@@ -904,15 +904,15 @@ body[data-page="home"] .top .brand{visibility:hidden}
 .cover-card .cl{margin-top:14px}
 
 /* 카드: 상자·손 표시·큰 번호·꼬리표 없이 그림과 글만. 손 표시는 표지 한 곳에 몰았다 */
-.card{background:none}
-.card::before,.card::after,.card .body::before,.card .no::before{content:none}
-.card .kick .no{position:static;font:700 .95rem/1 var(--disp);color:var(--ink);-webkit-text-stroke:0;text-shadow:none;z-index:auto}
-.card:hover{transform:none}
-.card .pic{aspect-ratio:16/9}
-.card .body{padding:16px 2px 0;gap:0}
-.card h3{font:600 1.18rem/1.42 var(--sans);letter-spacing:-.02em;text-transform:none;word-break:keep-all;overflow-wrap:anywhere;margin-top:10px}
-.card:hover h3{color:var(--ac)}
-.card .by{margin-top:10px;padding-top:0;font:500 .8rem var(--sans);color:var(--mute)}
+.card:not(.v2){background:none}
+.card:not(.v2)::before,.card:not(.v2)::after,.card:not(.v2) .body::before,.card:not(.v2) .no::before{content:none}
+.card:not(.v2) .kick .no{position:static;font:700 .95rem/1 var(--disp);color:var(--ink);-webkit-text-stroke:0;text-shadow:none;z-index:auto}
+.card:not(.v2):hover{transform:none}
+.card:not(.v2) .pic{aspect-ratio:16/9}
+.card:not(.v2) .body{padding:16px 2px 0;gap:0}
+.card:not(.v2) h3{font:600 1.18rem/1.42 var(--sans);letter-spacing:-.02em;text-transform:none;word-break:keep-all;overflow-wrap:anywhere;margin-top:10px}
+.card:not(.v2):hover h3{color:var(--ac)}
+.card:not(.v2) .by{margin-top:10px;padding-top:0;font:500 .8rem var(--sans);color:var(--mute)}
 
 /* 이번 호 */
 .sec.this{padding-top:clamp(56px,6vw,96px)}
@@ -929,8 +929,8 @@ body[data-page="home"] .top .brand{visibility:hidden}
 .igrid .card.half h3,.igrid .card.wide h3{font-size:clamp(1.3rem,1.8vw,1.6rem);line-height:1.32}
 
 /* 전체 목록: 네 칸 */
-.posters{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
-.posters .card h3{font-size:1.08rem}
+.posters:not(.v2){grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+.posters:not(.v2) .card:not(.v2) h3{font-size:1.08rem}
 
 /* B-SIDE 이전 글: 날짜별 줄 목록(사용자 12-14 「정신없어보이진않나」) */
 .bdays{border-top:1px solid var(--line)}
@@ -970,7 +970,7 @@ body[data-page="home"] .top .brand{visibility:hidden}
 @media (max-width:1080px){
   .igrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .igrid .card.half,.igrid .card.third{grid-column:span 1}
-  .posters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .posters:not(.v2){grid-template-columns:repeat(2,minmax(0,1fr))}
   .bday{grid-template-columns:1fr;gap:14px}
 }
 @media (max-width:720px){
@@ -992,17 +992,20 @@ body[data-page="home"] .top .brand{visibility:hidden}
   .hstrips{margin-top:22px}
   .igrid{grid-template-columns:1fr;gap:34px}
   .igrid .card.half,.igrid .card.third,.igrid .card.wide{grid-column:1/-1}
-  .igrid .card h3{font-size:1.3rem}
+  .igrid .card:not(.v2) h3{font-size:1.3rem}
   /* 목록 쪽은 그림 왼쪽 줄 목록 */
-  .posters,.brows{grid-template-columns:1fr;gap:20px}
-  .posters .card,.card.row{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:14px;align-items:start}
-  .posters .card .body,.card.row .body{padding:0}
-  .posters .card h3,.card.row h3{font-size:1rem;margin-top:6px}
-  .posters .card .work,.card.row .work{font-size:.76rem;margin-top:5px}
-  .posters .card .kick .cdate{display:none}
+  .posters:not(.v2),.brows{grid-template-columns:1fr;gap:20px}
+  .posters:not(.v2) .card:not(.v2),.card.row{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:14px;align-items:start}
+  .posters:not(.v2) .card:not(.v2) .body,.card.row .body{padding:0}
+  .posters:not(.v2) .card:not(.v2) h3,.card.row h3{font-size:1rem;margin-top:6px}
+  .posters:not(.v2) .card:not(.v2) .work,.card.row .work{font-size:.76rem;margin-top:5px}
+  .posters:not(.v2) .card:not(.v2) .kick .cdate{display:none}
   .bd b{font-size:2rem}
   .ahero .hd{font-size:1.7rem}
 }
 /* 움직임: 글 쪽 머리의 새 글줄(편집 제목·작품명)도 v2처럼 올라온다 */
 .mo .ahero .hd{animation:rise .9s var(--e) .15s backwards}
 .mo .ahero .work{animation:rvUp .7s var(--e) .45s backwards}
+
+/* 첫 화면 이번 호만 v2 그대로(2026-12-14, 사용자 「여기만 예전 그대로로 예외를 두자」): 카드는 class "card v2"라 위 C 규칙(.card:not(.v2))이 안 걸리고, 구역 제목 굵기만 되돌린다 */
+.v2sec .sh h2{font-weight:800;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.04em}

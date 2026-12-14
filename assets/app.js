@@ -11,6 +11,7 @@
   // 꼬리 '만든 사람' 줄(2026-12-14). 주소가 빈 칸은 화면에 내지 않는다(사용자가 계정을 만들면 채운다).
   // 크몽 같은 외주 장터는 매거진 → 장터 한 방향 링크만. 메일은 공개용 업무 메일 하나만, 스팸을 줄이려고 [아이디, 도메인]으로 나눠 두고 화면에서 잇는다.
   // 이 메일은 실린 장면·글에 관한 권리자 문의 창구도 겸한다(꼬리에 그 뜻의 한 줄)
+  var ISSUE_LOOK = "v2"; // 첫 화면 이번 호 칸 모양: "v2" | "grid"(home() 안 설명)
   var MAKER = { name: "Nukgam", portfolio: "", work: "", support: "", mail: ["eme002233", "gmail.com"] };
 
   var page = document.body.getAttribute("data-page");
@@ -119,6 +120,16 @@
       '<div class="body"><p class="kick">' + (n ? '<b class="no">' + pad2(n) + "</b>" : "") + '<span class="sn">' + esc(sec(e.section).en) + "</span>" +
       (showIssue ? '<span class="cdate">' + esc(isStudy(e) ? "B-SIDE " + dot(e.written) : dot(e.written || issueLabel(e.issue))) + "</span>" : "") + "</p>" +
       workHTML(e) + "<h3>" + esc(headOf(e)) + '</h3><p class="by">' + esc(e.maker || "") + "</p></div></a>";
+  }
+  // v2 포스터 카드(2026-12-04 판 그대로): 첫 화면 이번 호에만 쓰는 사이트 정리의 예외(ISSUE_LOOK "v2").
+  // 원래 영상 제목을 글자 종류에 맞는 큰 레터링으로(라틴은 Big Shoulders 대문자, keep_case는 대소문자 그대로), 꼬리표는 분류 + 주제, 아래 한국어 풀이·편집 한 줄
+  function cardV2(e, n, cover) {
+    var t = tcls(e.title) + (e.keep_case ? " keep" : "");
+    var chips = '<span class="chip ac en">' + esc(sec(e.section).en) + "</span>" + topicNames(e.topics).map(function (x) { return '<span class="chip">' + esc(x) + "</span>"; }).join("");
+    return '<a class="card v2' + (cover ? " cov" : "") + '" data-s="' + esc(e.section) + '" href="' + esc(link(e)) + '"' + acStyle(e) + ">" + picHTML(e.thumb, e.title) +
+      '<div class="body">' + (cover ? '<span class="covtag">COVER STORY</span>' : "") + (n ? '<span class="no">' + pad2(n) + "</span>" : "") +
+      '<div class="kicker">' + chips + '</div><h3 class="' + t + '">' + esc(e.title) + "</h3>" + (e.title_ko ? '<p class="gloss">' + esc(e.title_ko) + "</p>" : "") +
+      (e.deck ? '<p class="deck">' + esc(e.deck) + "</p>" : "") + '<p class="by">' + esc(e.maker || "") + "</p></div></a>";
   }
   // 호 번호: 날짜 있는 호를 오래된 순으로 센 차례(데이터 칸을 새로 만들지 않는다)
   function vol(i) { var asc = datedIssues().slice().reverse(); return asc.indexOf(i) + 1; }
@@ -446,16 +457,26 @@
     var run = words.map(function (w) { return esc(w) + "<i>✦</i>"; }).join("");
     h += '<div class="tape" aria-hidden="true"><div class="tape-in"><span>' + run + run + "</span><span>" + run + run + "</span></div></div>";
 
-    // 이번 호
-    h += '<section class="sec this" id="this"><div class="wrap"><div class="sh"><small class="lab">THIS ISSUE · VOL.' + pad2(vol(cur)) + '</small><h2>이번 호<em>' + esc(dot(cur.date)) + "</em></h2>";
+    // 이번 호. 칸 모양(ISSUE_LOOK):
+    //  "v2"   = 2026-12-04 v2 그대로(외곽선 THIS ISSUE, 포스터 카드: 원래 영상 제목 큰 글자·꼬리표·손 고리 번호). 사이트 정리(C)의 예외 —
+    //           사용자 12-14 「메인화면 이 부분은 예전이 더 이뻤던거같은데」 → 「여기만 예전 그대로로 예외를 두자」
+    //  "grid" = C 처음 판(표지 글은 한 줄, 나머지는 큰 두 칸 → 세 칸, 큰 제목 = 편집 한 줄)
+    var v2 = ISSUE_LOOK !== "grid";
+    h += '<section class="sec' + (v2 ? " v2sec" : " this") + '" id="this"><div class="wrap"><div class="sh">' +
+      (v2 ? '<span class="ghost" aria-hidden="true">THIS ISSUE</span>' : '<small class="lab">THIS ISSUE · VOL.' + pad2(vol(cur)) + "</small>") + "<h2>이번 호<em>" + esc(dot(cur.date)) + "</em></h2>";
     h += '<div class="tabs" role="group" aria-label="이번 호 분류"><button data-f="" aria-pressed="true">ALL<small>전체</small></button>' +
       D.sections.map(function (s) { return '<button data-f="' + esc(s.id) + '" aria-pressed="false">' + esc(s.en) + "<small>" + esc(s.name) + "</small></button>"; }).join("") + "</div></div>";
     if (cur.note) h += '<p class="issue-note">' + txt(cur.note) + "</p>";
-    // 표지 글(01)은 표지가 맡으니 여기선 한 줄로만, 나머지 글은 큰 그림 두 칸 줄 → 세 칸 줄(2026-12-14 사이트 정리: 같은 크기 다섯 칸이 데이터베이스처럼 읽혔다).
     // 링크 추천은 그림이 없으니 아래 납작한 목록으로
     var restLinks = rest.filter(function (e) { return e.kind !== "article"; });
-    h += '<a class="covref" href="#top" data-s="' + esc(cover.section) + '"><b>01</b><span class="lab">COVER STORY</span><span class="t">' + esc(headOf(cover)) + "</span><i>↑ 표지</i></a>";
-    h += '<div class="igrid" id="cur-rows">' + slides.slice(1).map(function (e, i) { return cardHTML(e, i + 2, false, false); }).join("") + "</div>";
+    if (v2) {
+      // 마지막 줄에 빈 칸이 남으면 그 자리에 아래 지난 호로 내려가는 칸을 둔다(layout이 칸 수를 보고 켜고 끈다)
+      h += '<div class="posters v2" id="cur-rows">' + slides.map(function (e, i) { return cardV2(e, i + 1, i === 0); }).join("") +
+        '<a class="endcap" href="#past" hidden><small>BACK ISSUES</small><b>지난 호</b><span>지난 호의 글과 링크 추천</span><i aria-hidden="true"></i></a></div>';
+    } else {
+      h += '<a class="covref" href="#top" data-s="' + esc(cover.section) + '"><b>01</b><span class="lab">COVER STORY</span><span class="t">' + esc(headOf(cover)) + "</span><i>↑ 표지</i></a>";
+      h += '<div class="igrid" id="cur-rows">' + slides.slice(1).map(function (e, i) { return cardHTML(e, i + 2, false, false); }).join("") + "</div>";
+    }
     if (restLinks.length) h += '<div class="links" id="cur-links"><p class="links-h"><b>LINKS</b>링크 추천 · 바깥 원문으로 갑니다</p><ul>' + restLinks.map(liHTML).join("") + "</ul></div>";
     h += "</div></section>";
     // 지난 호: 이번 호 아래에 가장 최근 지난 호 3개(전체는 issues.html). B-SIDE·주제별·전체 목록은 아래 한 줄로
@@ -469,6 +490,19 @@
     // 칸 크기: 보이는 글이 3·6편이면 세 칸 줄만, 그 밖엔 첫 줄 두 칸(크게) → 세 칸 줄. 마지막 줄이 둘이면 두 칸, 하나면 한 줄 가득(분류 탭으로 거른 뒤에도 다시 나눈다)
     function layout() {
       var cs = Array.prototype.filter.call(document.querySelectorAll("#cur-rows .card"), function (c) { return !c.hidden; });
+      // v2: 카드가 5장을 넘으면 마지막 줄에 한두 장만 남지 않게 줄마다 같은 수로(6→3+3, 7→4+3, 8→4+4, 넓은 화면만 style.css .posters.cN),
+      // 마지막 줄의 빈 칸은 '지난 호' 칸으로 채운다(분류 탭을 고른 동안은 끈다)
+      if (v2) {
+        var g = document.getElementById("cur-rows"), n = cs.length, c = n > 5 ? Math.ceil(n / Math.ceil(n / 5)) : 0;
+        g.className = "posters v2" + (c ? " c" + c : "");
+        var cap = g.querySelector(".endcap");
+        cap.hidden = true;
+        var all = !document.querySelector("[data-f][aria-pressed=true]:not([data-f=''])");
+        var cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length;
+        var empty = cols > 1 ? (cols - n % cols) % cols : 0;
+        if (all && empty) { cap.hidden = false; cap.style.gridColumn = "span " + empty; }
+        return;
+      }
       var r = cs.length, halves = r === 1 || r === 3 || r === 6 ? 0 : 2, left = r - halves;
       cs.forEach(function (c, i) {
         var k = i - halves, w = i < halves ? "half" : "third";
@@ -478,6 +512,7 @@
       });
     }
     layout();
+    if (v2) window.addEventListener("resize", layout);
     heroSlider();
     each("[data-f]", function (b) {
       b.addEventListener("click", function () {
