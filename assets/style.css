@@ -860,3 +860,149 @@ html{scrollbar-color:color-mix(in srgb,var(--pink) 60%,var(--bg3)) var(--bg)}
 .mo .ahero .gloss,.mo .ahero .cd{animation:rvUp .7s var(--e) .45s backwards}
 .mo .ahero .hud{animation:wipe .8s var(--e) .65s backwards}
 .mo .point.in .fr,.mo .point.in .scn a{animation:wipe .85s var(--e) calc(var(--d,0s) + .2s) backwards}
+
+/* ===== 사이트 정리 C 표지집중판(2026-12-14) =====
+   점검: 큰 글자가 원래 영상 제목, 같은 크기 카드, 같은 장식이 모든 자리에 → 위계가 안 보였다.
+   규칙: ① 큰 제목 = 편집자의 한 줄(deck), 작품명은 그 위 작은 꼬리표(.work)
+        ② 장식(외곽선 제호·별·노란 스티커·노란 띠·손 표시)은 첫 화면 표지 한 곳에 몰아 세게, 표지 밖은 조용히
+        ③ 이번 호는 표지 글 → 큰 두 칸 → 세 칸, 휴대폰은 한 줄에 그림 하나, 목록 쪽(전체 목록·B-SIDE 이전 글)은 줄 목록
+        ④ 제목 굵기는 600 안팎(WORKSTYLE 11). 제호만 예외(로고, v2 때 사용자가 화려함을 요청)
+   기록: 하네스 threads/2026-12-14_channel_frame-index-site (점검 01·레퍼런스 02·계획 03·검수 반영 04) */
+:lang(ja),.ja{font-feature-settings:"palt"}
+body[data-page="home"] .top .brand{visibility:hidden}
+.sh .lab,.page-head .lab{display:block;width:100%;font:700 .78rem/1 var(--disp);letter-spacing:.24em;color:var(--mute);margin-bottom:-6px}
+.sh h2{font-weight:650;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.03em}
+.page-head{padding-top:clamp(108px,10vw,136px)}
+.page-head h1{font-weight:650;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.03em;margin-top:12px}
+
+/* 공통 글줄: 번호·분류 → 작품명 → 편집 제목 */
+.kick{display:flex;align-items:center;gap:10px;font:700 .82rem/1 var(--disp);letter-spacing:.16em;color:var(--ink2)}
+.kick .sn{color:var(--ac)}
+.kick .no{color:var(--ink);font-size:.95rem;letter-spacing:.06em}
+.kick .cdate{margin-left:auto;font:700 .78rem/1 var(--disp);letter-spacing:.12em;color:var(--mute);white-space:nowrap}
+.work{margin-top:7px;font:500 .86rem/1.45 var(--sans);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* 표지: 제호 + 노란 호 스티커 + 소개 한 줄(위) / 표지 글(아래 왼쪽) / 장면 띠·넘김(아래 오른쪽) */
+.hero{align-items:stretch}
+.hero::before{background:linear-gradient(90deg,rgba(9,9,28,.92) 0,rgba(9,9,28,.6) 36%,rgba(9,9,28,0) 64%),linear-gradient(0deg,var(--bg) 0,rgba(9,9,28,0) 42%),linear-gradient(180deg,rgba(9,9,28,.7) 0,rgba(9,9,28,0) 24%)}
+.hero-in{padding-top:92px;grid-template-rows:auto 1fr auto}
+.mastbox{grid-column:1/-1;align-self:start;position:relative}
+.mast{margin-bottom:0}
+.mast .m1{font-size:clamp(4.6rem,13vw,11.5rem)}
+.mast .m2{font-size:clamp(3rem,8vw,7.2rem);margin:-.34em 0 0 .8em}
+.mtag{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.mtag .vol{display:inline-flex;align-items:baseline;gap:10px;background:var(--yellow);color:#0b0b1e;padding:8px 14px 7px;transform:rotate(-3deg);box-shadow:5px 5px 0 var(--pink)}
+.mtag .vol b{font:800 1.5rem/1 var(--disp);letter-spacing:.04em}
+.mtag .vol span{font:700 .85rem/1 var(--disp);letter-spacing:.18em}
+.mtag .about{font-weight:600;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.6);word-break:keep-all}
+.cover-card{background:none;backdrop-filter:none;padding:0;max-width:620px;min-width:0}
+.hstack{grid-template-columns:minmax(0,1fr)}
+.cover-card::before{content:none}
+.cover-card .sticker{top:-64px;right:-8px}
+.cover-card .hd{font:600 clamp(1.9rem,3.2vw,2.7rem)/1.24 var(--sans);letter-spacing:-.025em;word-break:keep-all;margin-top:14px}
+.cover-card .hd a:hover{color:var(--ac)}
+.cover-card .cl{margin-top:14px}
+
+/* 카드: 상자·손 표시·큰 번호·꼬리표 없이 그림과 글만. 손 표시는 표지 한 곳에 몰았다 */
+.card{background:none}
+.card::before,.card::after,.card .body::before,.card .no::before{content:none}
+.card .kick .no{position:static;font:700 .95rem/1 var(--disp);color:var(--ink);-webkit-text-stroke:0;text-shadow:none;z-index:auto}
+.card:hover{transform:none}
+.card .pic{aspect-ratio:16/9}
+.card .body{padding:16px 2px 0;gap:0}
+.card h3{font:600 1.18rem/1.42 var(--sans);letter-spacing:-.02em;text-transform:none;word-break:keep-all;overflow-wrap:anywhere;margin-top:10px}
+.card:hover h3{color:var(--ac)}
+.card .by{margin-top:10px;padding-top:0;font:500 .8rem var(--sans);color:var(--mute)}
+
+/* 이번 호 */
+.sec.this{padding-top:clamp(56px,6vw,96px)}
+.covref{display:flex;align-items:baseline;gap:12px;padding:12px 0;margin:-4px 0 30px;border-block:1px solid var(--line);font:600 1rem/1.4 var(--sans);color:var(--ink2)}
+.covref[hidden]{display:none}
+.covref b{font:700 .95rem/1 var(--disp);letter-spacing:.06em;color:var(--ink)}
+.covref .lab{font:700 .78rem/1 var(--disp);letter-spacing:.18em;color:var(--yellow)}
+.covref i{margin-left:auto;font-style:normal;font-size:.85rem;color:var(--mute);white-space:nowrap}
+.covref:hover .t{color:var(--ink)}
+.igrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 26px;align-items:start}
+.igrid .card.half{grid-column:span 3}
+.igrid .card.third{grid-column:span 2}
+.igrid .card.wide{grid-column:1/-1}
+.igrid .card.half h3,.igrid .card.wide h3{font-size:clamp(1.3rem,1.8vw,1.6rem);line-height:1.32}
+
+/* 전체 목록: 네 칸 */
+.posters{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+.posters .card h3{font-size:1.08rem}
+
+/* B-SIDE 이전 글: 날짜별 줄 목록(사용자 12-14 「정신없어보이진않나」) */
+.bdays{border-top:1px solid var(--line)}
+.bday{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.bd b{display:block;font:600 2.6rem/1 var(--disp);letter-spacing:.02em}
+.bd small{display:block;margin-top:8px;font:700 .78rem/1 var(--disp);letter-spacing:.2em;color:var(--mute)}
+.brows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px;align-content:start}
+.card.row{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:16px;align-items:start}
+.card.row .body{padding:0}
+.card.row h3{font-size:1.05rem;line-height:1.4;margin-top:6px}
+.card.row .work{margin-top:5px;font-size:.8rem}
+/* 새 막간 띠(12-06, 사용자가 고른 B안)는 그대로 두고 글줄만 같은 규칙으로 */
+.nb-item h3{font:600 1.22rem/1.36 var(--sans);letter-spacing:-.02em;text-transform:none;word-break:keep-all}
+.nb-t .work{margin-top:0}
+/* í ì¤ë¡ ìë¥´ë ìíëª(.work)ì´ ì¹¸ í­ì ë°ì§ ìê²(ê¸´ ì¼ë³¸ì´ ìì ìì ìì§¸ ì¹¸ì´ ëì³¤ë¤) */
+.nb-item,.nb-t{min-width:0}
+.nb-b.n3 .nb-item{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+
+/* 글 쪽 머리: 작품명 꼬리표 → 편집 제목, 주제 칩은 CREDITS 상자 */
+.ahero .work{font-size:1rem;color:var(--ink);margin-top:4px}
+.ahero .hd{font:600 clamp(1.9rem,3.6vw,3rem)/1.25 var(--sans);letter-spacing:-.025em;word-break:keep-all;margin-top:10px;max-width:22em}
+.ftopics{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+
+/* 꼬리 판권: 큰 제호 대신 작은 제호 + 소개 + 만든 사람 + 문의 */
+.foot .colo{display:grid;gap:8px;padding:40px 0 10px}
+.colo .fb{display:inline-flex;align-items:baseline;gap:6px;width:max-content}
+.colo .fb b{font:700 1.6rem/1 var(--disp)}
+.colo .fb i{font:italic 500 1.45rem/1 var(--serif);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.colo .about{color:var(--ink2);font-size:.95rem}
+.colo .mk{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;color:var(--ink2);font-size:.9rem}
+.colo .mk b{color:var(--ink);font-weight:600}
+.colo .mk span{color:var(--mute)}
+.colo .ask{color:var(--mute);font-size:.85rem;line-height:1.6}
+.colo .ask a{color:var(--ink2);margin-left:6px}
+.colo .ask span{display:block;font-family:var(--ja)}
+
+@media (max-width:1080px){
+  .igrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .igrid .card.half,.igrid .card.third{grid-column:span 1}
+  .posters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bday{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:720px){
+  /* 휴대폰 표지: 그림 4:5를 위에 온전히, 제호·호 스티커·소개는 그림 위쪽, 표지 글은 그림 아래 */
+  .hero{display:block;min-height:0}
+  .hero .hero-bg{position:relative;inset:auto;aspect-ratio:4/5}
+  .hero::before{bottom:auto;height:calc(100vw * 1.25);background:linear-gradient(180deg,rgba(9,9,28,.88) 0,rgba(9,9,28,.6) 30%,rgba(9,9,28,0) 56%,var(--bg) 100%)}
+  .hero-in{display:block;padding-top:0;padding-bottom:24px;position:static}
+  .mastbox{position:absolute;top:74px;left:var(--pad);right:var(--pad)}
+  .mast .m1{font-size:4.9rem}
+  .mast .m2{font-size:3.2rem;filter:drop-shadow(0 2px 14px rgba(9,9,28,.9))}
+  .mtag{margin-top:14px;gap:10px}
+  .mtag .vol b{font-size:1.15rem}.mtag .vol span{font-size:.7rem}
+  .mtag .about{font-size:.86rem;width:100%}
+  .cover-card{margin-top:-6px;padding:0}
+  .cover-card .sticker{top:-58px;right:-6px}
+  .cover-card .hd{font-size:1.6rem}
+  .hero .cl{-webkit-line-clamp:2}
+  .hstrips{margin-top:22px}
+  .igrid{grid-template-columns:1fr;gap:34px}
+  .igrid .card.half,.igrid .card.third,.igrid .card.wide{grid-column:1/-1}
+  .igrid .card h3{font-size:1.3rem}
+  /* 목록 쪽은 그림 왼쪽 줄 목록 */
+  .posters,.brows{grid-template-columns:1fr;gap:20px}
+  .posters .card,.card.row{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:14px;align-items:start}
+  .posters .card .body,.card.row .body{padding:0}
+  .posters .card h3,.card.row h3{font-size:1rem;margin-top:6px}
+  .posters .card .work,.card.row .work{font-size:.76rem;margin-top:5px}
+  .posters .card .kick .cdate{display:none}
+  .bd b{font-size:2rem}
+  .ahero .hd{font-size:1.7rem}
+}
+/* 움직임: 글 쪽 머리의 새 글줄(편집 제목·작품명)도 v2처럼 올라온다 */
+.mo .ahero .hd{animation:rise .9s var(--e) .15s backwards}
+.mo .ahero .work{animation:rvUp .7s var(--e) .45s backwards}

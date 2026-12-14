@@ -6,6 +6,12 @@
 
   // 그림 경로: 그림은 이 저장소 media/ 에 넣고 "media/파일명"(앞에 / 없이)으로 적는다.
   var SECTION_AC = { mv: "#ff3d8b", note: "#45ecff" };
+  // 첫 화면 표지·꼬리의 소개 한 줄(2026-12-14 사이트 정리 C). 처음 온 사람(인스타에서 휴대폰으로)이 무엇을 하는 매거진인지 바로 알게
+  var ABOUT = "매주 금요일, MV와 게임 PV를 장면 단위로 읽는 웹 매거진";
+  // 꼬리 '만든 사람' 줄(2026-12-14). 주소가 빈 칸은 화면에 내지 않는다(사용자가 계정을 만들면 채운다).
+  // 크몽 같은 외주 장터는 매거진 → 장터 한 방향 링크만. 메일은 공개용 업무 메일 하나만, 스팸을 줄이려고 [아이디, 도메인]으로 나눠 두고 화면에서 잇는다.
+  // 이 메일은 실린 장면·글에 관한 권리자 문의 창구도 겸한다(꼬리에 그 뜻의 한 줄)
+  var MAKER = { name: "Nukgam", portfolio: "", work: "", support: "", mail: ["eme002233", "gmail.com"] };
 
   var page = document.body.getAttribute("data-page");
   // 기사마다의 공유 쪽(a/<글id>.html, tools/pages.py가 만듦)은 <base href="../">로 사이트 맨 위를 기준 삼는다.
@@ -34,8 +40,6 @@
     return safe(src);
   }
   function isYt(src) { return /^yt:/.test(src || ""); }
-  // 제목이 길면 표지 글자를 한 단계 줄인다(일본어·한국어는 12자, 영문은 18자 넘으면)
-  function longCls(t) { t = t || ""; return t.length > (/^[\x00-\x7F]*$/.test(t) ? 18 : 12) ? " long" : ""; }
   function ac(e) { return e.accent || SECTION_AC[e.section] || "#ff3d8b"; }
   function acStyle(e) { return ' style="--ac:' + esc(ac(e)) + '"'; }
   // 제목 글자에 맞는 서체: 라틴 문자만이면 큰 레터링, 일본어면 일본어 고딕, 그 밖은 한국어
@@ -44,8 +48,6 @@
     if (/^[\x20-\x7e‘’À-ſ]+$/.test(t)) return "";
     return "ko";
   }
-  // 제목 칸 클래스: 서체 + 원래 대소문자를 지킬 글(keep_case, 예: Mr.AFFECTiON)은 대문자 바꿈을 끈다
-  function tk(e) { return tcls(e.title) + (e.keep_case ? " keep" : ""); }
   function issueLabel(id) { var i = issueById[id]; return i ? (i.label || i.date) : (id || ""); }
   // B-SIDE(B-SIDE, 옛 이름 STUDY): 주간 호 바깥에서 비정기로 내는 본문 글. issue를 비우고 written(쓴 날짜)만 둔다.
   // 옛 링크를 글로 바꾼 것은 issue를 그대로 두고 written을 더한다(EDITING 4절). 둘 다 B-SIDE에 함께 모인다
@@ -85,12 +87,6 @@
   function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>'; }
   var ICON_L = svg("M15 4 7 12l8 8"), ICON_R = svg("m9 4 8 8-8 8"), ICON_U = svg("M5 12l7-7 7 7M12 5v15");
 
-  function chips(e, withSection) {
-    var h = "";
-    if (withSection !== false) h += '<span class="chip ac en">' + esc(sec(e.section).en) + "</span>";
-    h += topicNames(e.topics).map(function (n) { return '<span class="chip">' + esc(n) + "</span>"; }).join("");
-    return h;
-  }
   function picHTML(src, alt, cls) {
     if (!src) return '<div class="noimg">LINK</div>';
     return '<div class="' + (cls || "pic") + (isYt(src) ? "" : " contain") + '"><img loading="lazy" src="' + esc(img(src)) + '" alt="' + esc(alt || "") + '"></div>';
@@ -111,18 +107,21 @@
         "<figcaption>" + t + "<span>" + esc(s.alt || "") + "</span></figcaption></figure>";
     }).join("") + "</div>";
   }
-  function cardHTML(e, n, cover, showIssue) {
+  // 작품명 꼬리표: 원제 + 한국어 풀이(있으면). 큰 제목은 편집 한 줄(deck)이 맡는다(2026-12-14 사이트 정리: 매거진은 편집 관점이 제목, 작품명은 머리 꼬리표)
+  function work(e) { return e.title + (e.title_ko ? " · " + e.title_ko : ""); }
+  function workHTML(e) { return '<p class="work' + (tcls(e.title) === "ja" ? " ja" : "") + '">' + esc(work(e)) + "</p>"; }
+  function headOf(e) { return e.deck || e.title; }
+  // 카드: 그림 → 번호·분류 한 줄 → 작품명 → 편집 제목 → 제작자. 꼬리표(주제)는 글 쪽에서만(2026-12-14, 카드마다 2~4개라 제목보다 먼저 눈을 잡았다)
+  function cardHTML(e, n, cover, showIssue, cls) {
     var ext = e.kind === "link";
-    var t = tk(e);
-    return '<a class="card' + (cover ? " cov" : "") + '" data-s="' + esc(e.section) + '" href="' + esc(link(e)) + '"' + acStyle(e) + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
+    return '<a class="card' + (cover ? " cov" : "") + (cls ? " " + cls : "") + '" data-s="' + esc(e.section) + '" href="' + esc(link(e)) + '"' + acStyle(e) + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
       picHTML(e.thumb, e.title) +
-      '<div class="body">' + (cover ? '<span class="covtag">COVER STORY</span>' : "") + (n ? '<span class="no">' + pad2(n) + "</span>" : "") +
-      '<div class="kicker">' + chips(e) + "</div>" +
-      '<h3 class="' + t + '">' + esc(e.title) + "</h3>" +
-      (e.title_ko ? '<p class="gloss">' + esc(e.title_ko) + "</p>" : "") +
-      (e.deck ? '<p class="deck">' + esc(e.deck) + "</p>" : "") +
-      '<p class="by">' + esc(e.maker || "") + (showIssue ? '<span class="cdate">' + esc(isStudy(e) ? "B-SIDE " + dot(e.written) : dot(e.written || issueLabel(e.issue))) + "</span>" : "") + "</p></div></a>";
+      '<div class="body"><p class="kick">' + (n ? '<b class="no">' + pad2(n) + "</b>" : "") + '<span class="sn">' + esc(sec(e.section).en) + "</span>" +
+      (showIssue ? '<span class="cdate">' + esc(isStudy(e) ? "B-SIDE " + dot(e.written) : dot(e.written || issueLabel(e.issue))) + "</span>" : "") + "</p>" +
+      workHTML(e) + "<h3>" + esc(headOf(e)) + '</h3><p class="by">' + esc(e.maker || "") + "</p></div></a>";
   }
+  // 호 번호: 날짜 있는 호를 오래된 순으로 센 차례(데이터 칸을 새로 만들지 않는다)
+  function vol(i) { var asc = datedIssues().slice().reverse(); return asc.indexOf(i) + 1; }
   // 지난 호·이번 호 링크 목록의 한 줄(본문 글은 ARTICLE, 바깥 원문은 LINK)
   function liHTML(e) {
     var ext = e.kind === "link";
@@ -159,7 +158,21 @@
     document.getElementById("foot").innerHTML =
       '<div class="wrap"><nav class="fnav" aria-label="아래쪽 이동">' + first + fl +
       (page === "home" ? "" : '<a class="ftop" href="' + SELF + '#top">맨 위로</a>') + "</nav>" +
-      '<a class="big" href="index.html" aria-label="FRAME INDEX 메인으로"><span aria-hidden="true">FRAME <i>Index</i></span></a><div class="row"><span>' + esc(D.site.tagline) + "</span><span>LAST UPDATE " + esc(dot(D.site.updated)) + "</span></div></div>";
+      colophon() + '<div class="row"><span>' + esc(D.site.tagline) + "</span><span>LAST UPDATE " + esc(dot(D.site.updated)) + "</span></div></div>";
+    var m = document.querySelector("#foot .mk-mail");
+    if (m) { var ad = MAKER.mail.join("@"); m.href = "mailto:" + ad; m.textContent = ad; }
+  }
+  // 꼬리 판권: 작은 제호(큰 제호는 첫 화면 표지 한 곳에만) + 소개 + 만든 사람 줄(주소가 빈 링크는 숨김) + 문의 줄(메일이 생기면).
+  // 메일 주소는 여기서 잇지 않고 위에서 화면에 넣는다(페이지 원문에 통째로 남지 않게). 2026-12-14 사이트 정리·수익화 ①
+  function colophon() {
+    var links = [["portfolio", "포트폴리오"], ["work", "외주 문의"], ["support", "후원"]].filter(function (l) { return /^https:\/\//.test(MAKER[l[0]]); })
+      .map(function (l) { return '<a class="ext" href="' + esc(MAKER[l[0]]) + '" target="_blank" rel="noopener noreferrer">' + l[1] + "</a>"; });
+    var mail = MAKER.mail[0] && MAKER.mail[1];
+    if (mail) links.push('외주·문의 <a class="mk-mail" href="#"></a>');
+    return '<div class="colo"><a class="fb" href="index.html" aria-label="FRAME INDEX 메인으로"><b>FRAME</b><i>Index</i></a><p class="about">' + esc(ABOUT) + "</p>" +
+      '<p class="mk">편집 <b>' + esc(MAKER.name) + "</b>" + links.map(function (a) { return "<span>·</span>" + a; }).join("") + "</p>" +
+      (mail ? '<p class="ask">실린 장면·글에 관한 문의(권리 관련 포함)도 위 주소로 받습니다<span lang="ja">掲載画像・内容に関するお問い合わせもこちらへ</span></p>' : "") +
+      '<p class="ask">방문 수는 쿠키 없이 GoatCounter로 셉니다</p></div>';
   }
 
   // 뒤로 가기로 돌아오면 보던 자리로. 화면은 articles.json을 받은 뒤에 그려서 브라우저의 자동 복원은 맨 위로 떨어진다.
@@ -314,10 +327,9 @@
   }
   function heroCard(e, i) {
     var u = esc(link(e));
-    var h = '<span class="sticker">' + (i === 0 ? "COVER<br>STORY" : "ISSUE<b>" + pad2(i + 1) + "</b>") + '</span><div class="kicker">' + chips(e) + "</div>";
-    h += '<h2 class="ct ' + tk(e) + longCls(e.title) + '"><a href="' + u + '">' + esc(e.title) + "</a></h2>";
-    if (e.title_ko) h += '<p class="gloss">' + esc(e.title_ko) + "</p>";
-    h += '<p class="cd">' + esc(e.deck) + "</p>";
+    // 분류 한 줄 → 작품명 꼬리표 → 편집 제목(deck) → 소개(2026-12-14 사이트 정리 C)
+    var h = '<span class="sticker">' + (i === 0 ? "COVER<br>STORY" : "ISSUE<b>" + pad2(i + 1) + "</b>") + '</span><p class="kick"><span class="sn">' + esc(sec(e.section).en) + "</span></p>" + workHTML(e);
+    h += '<h2 class="hd"><a href="' + u + '">' + esc(headOf(e)) + "</a></h2>";
     if (e.lead) h += '<p class="cl">' + txt(e.lead) + "</p>";
     return h + '<p class="by">' + esc(e.maker) + '</p><a class="btn" href="' + u + '">READ THE STORY →</a>';
   }
@@ -409,8 +421,9 @@
       bgsrc.map(function (s) { return '<div class="hb' + (isYt(s) ? "" : " flat") + '"><img alt="" data-src="' + esc(img(s)) + '"></div>'; }).join("") + "</div>";
     h += '<div class="hfigs" aria-hidden="true">' + bgsrc.map(function (s) { return "<div>" + (isYt(s) ? "" : '<img alt="" data-src="' + esc(img(s)) + '">') + "</div>"; }).join("") + "</div>";
     h += '<p class="sr hlive" aria-live="polite"></p>';
-    h += '<p class="vlabel">WEEKLY MOTION JOURNAL — <b>' + esc(dot(cur.date)) + "</b> ISSUE</p>";
-    h += '<div class="wrap hero-in"><h1 class="mast" aria-label="FRAME INDEX"><span class="m1">FRAME</span><span class="m2">Index<span class="spk" aria-hidden="true"><img class="s1" src="assets/deco/star-pink.webp" alt=""><img class="s2" src="assets/deco/star-cyan.webp" alt=""><img class="s3" src="assets/deco/star-yellow.webp" alt=""></span></span></h1>';
+    // 표지 제호(외곽선 FRAME + 그라데이션 Index + 별)는 사이트에서 여기 한 곳에만 세게 쓴다. 바로 아래 노란 호 스티커와 소개 한 줄(2026-12-14 사이트 정리 C)
+    h += '<div class="wrap hero-in"><div class="mastbox"><h1 class="mast" aria-label="FRAME INDEX"><span class="m1">FRAME</span><span class="m2">Index<span class="spk" aria-hidden="true"><img class="s1" src="assets/deco/star-pink.webp" alt=""><img class="s2" src="assets/deco/star-cyan.webp" alt=""><img class="s3" src="assets/deco/star-yellow.webp" alt=""></span></span></h1>' +
+      '<div class="mtag"><p class="vol"><b>VOL.' + pad2(vol(cur)) + "</b><span>" + esc(dot(cur.date)) + ' ISSUE</span></p><p class="about">' + esc(ABOUT) + "</p></div></div>";
     h += '<div class="hstack hcards">' + slides.map(function (e, i) {
       return '<div class="cover-card" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " / " + N + '"' + acStyle(e) + ">" + heroCard(e, i) + "</div>";
     }).join("") + "</div>";
@@ -434,49 +447,43 @@
     h += '<div class="tape" aria-hidden="true"><div class="tape-in"><span>' + run + run + "</span><span>" + run + run + "</span></div></div>";
 
     // 이번 호
-    h += '<section class="sec" id="this"><div class="wrap"><div class="sh"><span class="ghost" aria-hidden="true">THIS ISSUE</span><h2>이번 호<em>' + esc(dot(cur.date)) + "</em></h2>";
+    h += '<section class="sec this" id="this"><div class="wrap"><div class="sh"><small class="lab">THIS ISSUE · VOL.' + pad2(vol(cur)) + '</small><h2>이번 호<em>' + esc(dot(cur.date)) + "</em></h2>";
     h += '<div class="tabs" role="group" aria-label="이번 호 분류"><button data-f="" aria-pressed="true">ALL<small>전체</small></button>' +
       D.sections.map(function (s) { return '<button data-f="' + esc(s.id) + '" aria-pressed="false">' + esc(s.en) + "<small>" + esc(s.name) + "</small></button>"; }).join("") + "</div></div>";
     if (cur.note) h += '<p class="issue-note">' + txt(cur.note) + "</p>";
-    // 본문 글은 포스터 카드(표지 글이 01, 표지 슬라이드와 같은 순서), 링크 추천은 그림이 없으니 아래 납작한 목록으로
+    // 표지 글(01)은 표지가 맡으니 여기선 한 줄로만, 나머지 글은 큰 그림 두 칸 줄 → 세 칸 줄(2026-12-14 사이트 정리: 같은 크기 다섯 칸이 데이터베이스처럼 읽혔다).
+    // 링크 추천은 그림이 없으니 아래 납작한 목록으로
     var restLinks = rest.filter(function (e) { return e.kind !== "article"; });
-    // 마지막 줄에 빈 칸이 남으면 그 자리에 아래 지난 호로 내려가는 칸을 둔다(balance가 칸 수를 보고 켜고 끈다)
-    h += '<div class="posters" id="cur-rows">' + slides.map(function (e, i) { return cardHTML(e, i + 1, i === 0); }).join("") +
-      '<a class="endcap" href="#past" hidden><small>BACK ISSUES</small><b>지난 호</b><span>지난 호의 글과 링크 추천</span><i aria-hidden="true"></i></a></div>';
+    h += '<a class="covref" href="#top" data-s="' + esc(cover.section) + '"><b>01</b><span class="lab">COVER STORY</span><span class="t">' + esc(headOf(cover)) + "</span><i>↑ 표지</i></a>";
+    h += '<div class="igrid" id="cur-rows">' + slides.slice(1).map(function (e, i) { return cardHTML(e, i + 2, false, false); }).join("") + "</div>";
     if (restLinks.length) h += '<div class="links" id="cur-links"><p class="links-h"><b>LINKS</b>링크 추천 · 바깥 원문으로 갑니다</p><ul>' + restLinks.map(liHTML).join("") + "</ul></div>";
     h += "</div></section>";
     // 지난 호: 이번 호 아래에 가장 최근 지난 호 3개(전체는 issues.html). B-SIDE·주제별·전체 목록은 아래 한 줄로
     var pastIs = datedIssues().filter(function (i) { return i !== cur; }).slice(0, 3);
-    h += '<section class="sec more-reads" id="past"><div class="wrap"><div class="sh"><span class="ghost" aria-hidden="true">BACK ISSUES</span><h2>지난 호</h2>' +
+    h += '<section class="sec more-reads" id="past"><div class="wrap"><div class="sh"><small class="lab">BACK ISSUES</small><h2>지난 호</h2>' +
       "<p>" + (pastIs.length ? "최근 호부터 " + pastIs.length + "개 호입니다." : "아직 지난 호가 없습니다.") + "</p></div>";
     if (pastIs.length) h += '<div class="issues">' + pastIs.map(function (i) { return issueHTML(i, cur); }).join("") + "</div>";
     h += '<nav class="mlinks" aria-label="더 둘러보기"><a href="issues.html"><small>ARCHIVE</small>지난 호 모두 보기</a><a href="bside.html"><small>B-SIDE</small>B-SIDE 글 보기</a><a href="topics.html"><small>TOPICS</small>주제별로 보기</a><a href="archive.html"><small>INDEX</small>전체 목록</a></nav></div></section>';
 
     document.getElementById("main").innerHTML = h;
-    // 카드가 5장을 넘으면 마지막 줄에 한두 장만 남지 않게 줄마다 같은 수로 나눈다(6→3+3, 7→4+3, 8→4+4). 넓은 화면에서만 적용(style.css .posters.cN)
-    function balance() {
-      var g = document.getElementById("cur-rows");
-      if (!g) return;
-      var n = g.querySelectorAll(".card:not([hidden])").length;
-      var c = n > 5 ? Math.ceil(n / Math.ceil(n / 5)) : 0;
-      g.className = "posters" + (c ? " c" + c : "");
-      // 빈 칸 채우기: 실제로 그려진 열 수를 읽어 마지막 줄의 빈 칸 수만큼 넓힌다(분류 탭을 고른 동안은 끈다)
-      var cap = g.querySelector(".endcap");
-      if (!cap) return;
-      cap.hidden = true;
-      var all = !document.querySelector("[data-f][aria-pressed=true]:not([data-f=''])");
-      var cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length;
-      var empty = cols > 1 ? (cols - n % cols) % cols : 0;
-      if (all && empty) { cap.hidden = false; cap.style.gridColumn = "span " + empty; }
+    // 칸 크기: 보이는 글이 3·6편이면 세 칸 줄만, 그 밖엔 첫 줄 두 칸(크게) → 세 칸 줄. 마지막 줄이 둘이면 두 칸, 하나면 한 줄 가득(분류 탭으로 거른 뒤에도 다시 나눈다)
+    function layout() {
+      var cs = Array.prototype.filter.call(document.querySelectorAll("#cur-rows .card"), function (c) { return !c.hidden; });
+      var r = cs.length, halves = r === 1 || r === 3 || r === 6 ? 0 : 2, left = r - halves;
+      cs.forEach(function (c, i) {
+        var k = i - halves, w = i < halves ? "half" : "third";
+        if (w === "third" && left % 3 === 2 && k >= left - 2) w = "half";
+        if (w === "third" && left % 3 === 1 && k === left - 1) w = "wide";
+        c.classList.remove("half", "third", "wide"); c.classList.add(w);
+      });
     }
-    balance();
-    window.addEventListener("resize", balance);
+    layout();
     heroSlider();
     each("[data-f]", function (b) {
       b.addEventListener("click", function () {
         each("[data-f]", function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        each("#cur-rows .card, #cur-links li", function (r) { r.hidden = !!b.dataset.f && r.dataset.s !== b.dataset.f; });
-        balance();
+        each("#cur-rows .card, #cur-links li, .covref", function (r) { r.hidden = !!b.dataset.f && r.dataset.s !== b.dataset.f; });
+        layout();
       });
     });
     document.title = D.site.name + " · " + dot(cur.date) + " ISSUE";
@@ -484,7 +491,7 @@
 
   /* ---------- 주제별 ---------- */
   function topicsPage() {
-    var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">TOPICS</span><h1>주제로 모아 보기</h1><p>본문이 있는 글만 셉니다. 누르면 전체 목록이 그 주제로 걸러집니다.</p></header>';
+    var h = '<div class="wrap"><header class="page-head"><small class="lab">TOPICS</small><h1>주제로 모아 보기</h1><p>본문이 있는 글만 셉니다. 누르면 전체 목록이 그 주제로 걸러집니다.</p></header>';
     var usedPic = {}, usedArt = {};
     // 무엇을 보는 글인가(주제 6개)와, AI로 만든 작업인가(AI 묶음, group "ai")를 따로 한 줄씩(사용자 12-05)
     function tiles(list) { return list.map(tile).join(""); }
@@ -508,7 +515,9 @@
       return '<a class="tile' + (pic && !isYt(pic) ? " doc" : "") + '" href="archive.html?topic=' + esc(t.id) + '"' + (rep.id ? acStyle(rep) : "") + ">" + (pic ? '<img loading="lazy" src="' + esc(img(pic)) + '" alt="">' : "") +
         '<span class="en">' + esc(t.en || t.name) + '</span><span class="ko">' + esc(t.name) + "<span>" + nArt(es.length) + "</span></span><p>" + esc(t.hint) + "</p></a>";
     }
-    var craft = D.topics.filter(function (t) { return !t.group; }), ai = D.topics.filter(function (t) { return t.group === "ai"; });
+    // 글이 한 편도 없는 주제는 타일을 내지 않는다('0 ARTICLES'가 공개 화면에 보이던 것, 2026-12-14 점검 F3)
+    function has(t) { return D.entries.some(function (e) { return e.kind === "article" && (e.topics || []).indexOf(t.id) > -1; }); }
+    var craft = D.topics.filter(function (t) { return !t.group && has(t); }), ai = D.topics.filter(function (t) { return t.group === "ai" && has(t); });
     h += '<div class="topics">' + tiles(craft) + "</div>";
     if (ai.length) h += '<h2 class="tgroup"><span class="en">AI</span>AI로 만든 작업</h2><div class="topics ai">' + tiles(ai) + "</div>";
     h += "</div>";
@@ -532,15 +541,21 @@
         '<img class="nb-burst" src="assets/deco/new-burst.webp" alt="" aria-hidden="true" width="360" height="260">' +
         '<div class="nb-row">' + show.map(function (e, i) {
         return '<a class="nb-item" href="' + esc(link(e)) + '" style="--ac:' + esc(ac(e)) + ";--k:" + i + '"><div class="nb-pic' + (isYt(e.thumb) ? "" : " contain") + '"><img src="' + esc(img(e.thumb)) + '" alt=""></div>' +
-          '<div class="nb-t"><p class="nb-date">B-SIDE · ' + esc(dot(e.written)) + '</p><h3 class="' + tk(e) + '">' + esc(e.title) + "</h3>" + (e.title_ko ? '<p class="gloss">' + esc(e.title_ko) + "</p>" : "") +
-          '<p class="nb-deck">' + esc(e.deck || "") + '</p><p class="nb-by">' + esc(e.maker || "") + "</p></div></a>";
+          '<div class="nb-t"><p class="nb-date">B-SIDE · ' + esc(dot(e.written)) + "</p>" + workHTML(e) + "<h3>" + esc(headOf(e)) + "</h3>" +
+          '<p class="nb-by">' + esc(e.maker || "") + "</p></div></a>";
       }).join("") + "</div></section>";
     }
-    var card = function (e) { return cardHTML(e, 0, false, true); };
-    var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">B-SIDE</span><h1>B-SIDE</h1>' +
+    // 이전 글: 쓴 날짜별로 묶은 줄 목록(그림 왼쪽 · 편집 제목 오른쪽). 같은 크기 카드가 끝없이 이어져 어디까지 읽었는지 안 보이던 것(사용자 12-14 「정신없어보이진않나」)
+    var days = [];
+    rest.forEach(function (e) { var d0 = days[days.length - 1]; if (d0 && d0.d === e.written) d0.es.push(e); else days.push({ d: e.written, es: [e] }); });
+    var dayHTML = function (g) {
+      return '<section class="bday"><h2 class="bd"><b>' + esc(dot(g.d).slice(5)) + "</b><small>" + esc(String(g.d).slice(0, 4)) + " · " + g.es.length + "편</small></h2>" +
+        '<div class="brows">' + g.es.map(function (e) { return cardHTML(e, 0, false, false, "row"); }).join("") + "</div></section>";
+    };
+    var h = '<div class="wrap"><header class="page-head"><small class="lab">B-SIDE</small><h1>B-SIDE</h1>' +
       "<p>주간 호 바깥에서 따로 내는 글입니다. 옛 링크 추천을 원문까지 읽고 다시 쓴 글도 여기에 모입니다.</p></header>" + top +
       '<p class="count">' + (top ? "EARLIER — " : "") + nArt(rest.length) + "</p>" +
-      (rest.length ? '<div class="posters">' + rest.map(card).join("") + "</div>" : '<p class="empty">아직 실린 글이 없습니다.</p>') +
+      (rest.length ? '<div class="bdays">' + days.map(dayHTML).join("") + "</div>" : '<p class="empty">아직 실린 글이 없습니다.</p>') +
       '<p class="count"><a href="archive.html">ALL ENTRIES — 전체 목록에서 찾기 →</a></p></div>';
     document.getElementById("main").innerHTML = h;
     document.title = "B-SIDE · " + D.site.name;
@@ -549,7 +564,8 @@
   /* ---------- 지난 호 ---------- */
   // 호 한 칸: 날짜(이번 호는 NOW) + 그 호의 글·링크 목록
   function issueHTML(i, cur) {
-    var es = D.entries.filter(function (e) { return e.issue === i.id; });
+    // 주소 없는 링크 추천은 독자에게 갈 곳이 없어 목록에서 뺀다(편집 메모 '링크 없음 — …'이 공개 화면에 보이던 것, 2026-12-14 점검 F4). 데이터에는 그대로
+    var es = D.entries.filter(function (e) { return e.issue === i.id && (e.kind === "article" || e.url); });
     var now = i === cur ? '<b class="now">NOW</b>' : "";
     var dt = i.date ? '<p class="date">' + esc(i.date.slice(5).replace("-", ".")) + now + "<small>" + esc(i.date.slice(0, 4)) + " · " + es.length + " ENTRIES</small></p>"
       : '<p class="date word">' + esc(i.label) + "<small>" + es.length + " ENTRIES</small></p>";
@@ -560,7 +576,7 @@
     var cur = currentIssue();
     var all = datedIssues().concat(D.issues.filter(function (i) { return !i.date; }));
     var BACK_PAGE = 10, limit = Math.max(BACK_PAGE, POS.saved.more || 0);
-    var h = '<div class="wrap"><header class="page-head"><span class="ghost" aria-hidden="true">BACK ISSUES</span><h1>지난 호</h1>' +
+    var h = '<div class="wrap"><header class="page-head"><small class="lab">BACK ISSUES</small><h1>지난 호</h1>' +
       '<p><span class="kind art" style="display:inline">ARTICLE</span> 이 사이트에서 읽는 글 &nbsp; <span class="kind" style="display:inline">LINK</span> 바깥 원문으로 가는 추천</p></header>' +
       '<div class="issues" id="issues"></div><p class="count"><a href="archive.html">ALL ENTRIES — 전체 목록에서 찾기 →</a></p></div>';
     document.getElementById("main").innerHTML = h;
@@ -598,7 +614,6 @@
     var heroSrc = hf ? hf.src
       : (f0 && isYt(f0.src)) ? ((f0.kind === "공식 썸네일" && isYt(e.thumb)) ? e.thumb : f0.src)
       : (e.thumb || (f0 || {}).src);
-    var t = tk(e);
 
     // 머리 그림: 유튜브 장면은 화면 가득. 강연 슬라이드·기사 그림 같은 자료는 흐리게 깔면 회색 안개가 되고 글자가 로고 뒤에 겹쳐서(12-04 검수 5번),
     // 밤 바탕 위 오른쪽에 붙인 자료처럼 한 장 둔다(좁은 화면에서는 아래 프레임판·보는 점이 보여 주므로 숨김)
@@ -611,10 +626,9 @@
     var edChip = isStudy(e) ? '<a class="chip" href="bside.html">B-SIDE · ' + esc(dot(e.written)) + "</a>"
       : e.written ? '<span class="chip">' + esc(dot(e.written)) + "</span>"
       : '<a class="chip" href="' + (isCur ? "index.html#this" : "issues.html#is-" + esc(e.issue)) + '">' + esc(dot(issueLabel(e.issue))) + " ISSUE</a>";
-    h += '<div class="kicker">' + edChip + chips(e) + "</div>";
-    h += '<h1 class="ct ' + t + longCls(e.title) + '">' + esc(e.title) + "</h1>";
-    if (e.title_ko) h += '<p class="gloss">' + esc(e.title_ko) + "</p>";
-    h += '<p class="cd">' + esc(e.deck) + "</p>";
+    // 머리: 호·분류 칩 → 작품명 꼬리표 → 편집 제목(deck). 주제 칩은 아래 CREDITS 상자에서(2026-12-14 사이트 정리)
+    h += '<div class="kicker">' + edChip + '<span class="chip ac en">' + esc(sec(e.section).en) + "</span></div>";
+    h += workHTML(e) + '<h1 class="hd">' + esc(headOf(e)) + "</h1>";
     // ORIGINAL: 외국어 원문을 읽고 쓴 글이면 원문 언어와 원문 링크. ISSUE: 옛 링크를 글로 바꾼 글이 처음 링크로 실린 호(게시일은 위 칩)
     var firstIssue = !isStudy(e) && e.written && e.issue ? dot(issueLabel(e.issue)) : "";
     var hud = [["MAKER", e.maker], ["FORMAT", w.format], ["RELEASE", w.released], ["LENGTH", w.length], ["ORIGINAL", w.lang], ["ISSUE", firstIssue]].filter(function (r) { return r[1]; });
@@ -643,6 +657,8 @@
     if (w.event) h += "<div><dt>행사</dt><dd>" + esc(w.event) + "</dd></div>";
     (e.credits || []).forEach(function (c) { h += "<div><dt>" + esc(c.role) + "</dt><dd>" + esc(c.name) + "</dd></div>"; });
     h += "</dl>";
+    // 주제: 머리에서 내린 칩을 여기 둔다. 누르면 전체 목록이 그 주제로 걸러진다
+    if ((e.topics || []).length) h += '<p class="ftopics">' + e.topics.filter(function (tp) { return topicById[tp]; }).map(function (tp) { return '<a class="chip" href="archive.html?topic=' + esc(tp) + '">' + esc(topicById[tp].name) + "</a>"; }).join("") + "</p>";
     if (e.sources && e.sources.length) h += '<div class="src">' + e.sources.map(function (s) { return '<a class="ext" href="' + esc(safe(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>"; }).join("") + "</div>";
     h += '</aside><div class="main">';
     // 요약: 무엇·왜 두 문장(lead) + 배경 문단(context, 본문 글자). 12-04 사용자 "요약설명 … 가독성이 좋지 않아. 특히 모바일에서 더"
@@ -693,7 +709,7 @@
       var s = (x.topics || []).filter(function (tp) { return (e.topics || []).indexOf(tp) > -1; }).length * 2 + (x.issue && x.issue === e.issue ? 1 : 0);
       return { x: x, s: s, d: edate(x), k: k };
     }).sort(function (a, b) { return b.s - a.s || (a.d === b.d ? a.k - b.k : (a.d < b.d ? 1 : -1)); }).slice(0, 12);
-    if (rel.length) h += '<section class="sec nextread"><div class="sh"><span class="ghost" aria-hidden="true">NEXT READ</span><h2>이어 읽기</h2><div class="rhead"><p class="rcount" aria-hidden="true"></p>' + railBtns("이어 읽을 글") + "</div></div>" +
+    if (rel.length) h += '<section class="sec nextread"><div class="sh"><small class="lab">NEXT READ</small><h2>이어 읽기</h2><div class="rhead"><p class="rcount" aria-hidden="true"></p>' + railBtns("이어 읽을 글") + "</div></div>" +
       railHTML(rel.map(function (o) { return cardHTML(o.x); }).join(""), "이어 읽을 글") + "</section>";
     h += "</div>";
     main.innerHTML = h;
@@ -784,7 +800,7 @@
       else if (st.issue && issueById[st.issue]) { g = issueById[st.issue]; en = "ISSUE"; ko = (g.date ? dot(g.date) : g.label) + " 호"; p = g.note; }
       else if (st.kind === "study") { en = "B-SIDE"; ko = "B-SIDE"; p = "주간 호 바깥에서 따로 내는 글입니다. 옛 링크 추천을 원문까지 읽고 다시 쓴 글도 여기에 모입니다."; }
       else { en = "ALL ENTRIES"; ko = "전체 목록"; p = "지금까지 실린 글을 한곳에서 찾습니다."; }
-      document.getElementById("ahead").innerHTML = '<span class="ghost" aria-hidden="true">' + esc(en) + "</span><h1>" + esc(ko) + "</h1>" + (p ? "<p>" + txt(p) + "</p>" : "");
+      document.getElementById("ahead").innerHTML = '<small class="lab">' + esc(en) + "</small><h1>" + esc(ko) + "</h1>" + (p ? "<p>" + txt(p) + "</p>" : "");
       document.title = ko + " · " + D.site.name;
     }
     function chipsBar() {
