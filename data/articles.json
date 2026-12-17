@@ -3,7 +3,7 @@
     "name": "FRAME INDEX",
     "tagline": "주간 MV 상영관 · 게임 PV 제작 노트",
     "strap": "WEEKLY MOTION JOURNAL",
-    "updated": "2026-12-14"
+    "updated": "2026-12-18"
   },
   "topics": [
     {
@@ -87,6 +87,13 @@
   ],
   "issues": [
     {
+      "cover": "himehina-vampy",
+      "hero": "F2",
+      "note": "붉은 방에서 왕관을 쓴 두 사람의 머리카락이 겹칩니다. 얼음 위를 걷는 인형을 지나 배의 둥근 창 너머로 학생들의 하루를 들여다봅니다.",
+      "id": "2026-12-18",
+      "date": "2026-12-18"
+    },
+    {
       "cover": "starlight-step-lyrics-mv",
       "hero": "F2",
       "note": "분홍빛 여백과 별자리 선, 세 사람에게 나눈 색을 따라 MV를 봅니다. 장면 사이를 잇는 GIF와 큰 글자의 배치, 낯선 Blender로 영상을 만든 과정도 들여다봅니다.",
@@ -137,6 +144,312 @@
     }
   ],
   "entries": [
+    {
+      "id": "himehina-vampy",
+      "kind": "article",
+      "issue": "2026-12-18",
+      "section": "mv",
+      "topics": [
+        "composition",
+        "color"
+      ],
+      "title": "VAMPY",
+      "deck": "두 사람을 구별하는 머리카락의 선",
+      "maker": "HIMEHINA (히메히나)",
+      "accent": "#ff5268",
+      "thumb": "yt:ZwAqe89fhiE:maxres1",
+      "hero": "F2",
+      "lead": "버추얼 듀오 히메히나의 〈VAMPY〉 MV에서는 무대마다 조명과 의상이 달라진다. 썸네일 양쪽에 보이는 분홍색 땋은 머리와 옅은 금발이 각자의 무대에서 어떻게 눈에 띄는지 살펴본다.",
+      "credits": [
+        {
+          "role": "노래·출연",
+          "name": "HIMEHINA"
+        },
+        {
+          "role": "작사·공동 작곡",
+          "name": "Gohgo"
+        },
+        {
+          "role": "작곡·편곡",
+          "name": "Hidehiro Kawai"
+        },
+        {
+          "role": "감독",
+          "name": "ChangSang, D2taiL, mizuya"
+        },
+        {
+          "role": "아트 디렉션·의상 디자인·헤어·메이크업",
+          "name": "Natsumusi"
+        },
+        {
+          "role": "장면 디자인",
+          "name": "Natsumusi, Nakajima, mizuya"
+        },
+        {
+          "role": "안무",
+          "name": "Nagisa, mizuki, ayashi, Gohgo"
+        },
+        {
+          "role": "카메라",
+          "name": "Shun Ogasawara"
+        },
+        {
+          "role": "편집",
+          "name": "Nakajima, D2taiL, mizuya, feimoe"
+        },
+        {
+          "role": "색 보정",
+          "name": "Nakajima"
+        },
+        {
+          "role": "타이포그래피",
+          "name": "Leol"
+        },
+        {
+          "role": "제작",
+          "name": "Studio LaRa"
+        }
+      ],
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:ZwAqe89fhiE:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "빨간 바탕 가운데 검은 VAMPY 로고가 있고 양쪽 가장자리에 왕관을 쓴 두 사람이 보인다. 왼쪽은 분홍 머리를 땋고 손을 입가에 댔으며 오른쪽은 긴 금발을 늘어뜨리고 검은 레이스 소매를 로고 쪽으로 뻗었다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:ZwAqe89fhiE:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "붉은 방에서 금빛 왕관을 쓴 두 사람이 겹쳐 서 있다. 왼쪽 인물이 송곳니를 드러내고 오른쪽 인물의 목 쪽으로 고개를 기울인다. 오른쪽 뒤로 금빛 촛대가 보인다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:ZwAqe89fhiE:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "분홍빛 네온 간판 앞에서 한 인물이 양팔을 들고 정면을 본다. 옅은 금발이 가슴 아래까지 내려오고 화면 오른쪽 팔에는 검은 꽃무늬 레이스 소매가 보인다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:ZwAqe89fhiE:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "흰 바탕 앞에서 한 인물이 눈을 감고 입을 벌린 채 두 팔을 머리 위로 든다. 검은 옷 위로 굵게 땋은 분홍 머리 두 갈래가 내려온다."
+        }
+      ]
+    },
+    {
+      "id": "crowning-vision-motion-capture",
+      "kind": "article",
+      "issue": "2026-12-18",
+      "section": "note",
+      "topics": [
+        "process",
+        "ai-motion"
+      ],
+      "title": "Crowning Vision",
+      "deck": "카메라 속 방해꾼은 누가 연기했을까",
+      "maker": "Jordan Klassen · Jordan Clarke",
+      "thumb": "yt:4AEgFoNtya4:maxresdefault",
+      "lead": "조던 클라센의 뮤직비디오 〈Crowning Vision〉에는 가수의 일상을 망치는 작은 방해꾼들이 나온다. 평소 몸짓은 감독이 연기했고 춤은 클라센이 직접 췄다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:4AEgFoNtya4:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "녹색 동심원 고리 안쪽 모니터에 연두색 글자 CROWNING VISION이 떠 있고, 오른쪽 앞에 분홍 점토 인물이 뒷모습으로 서 있다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:4AEgFoNtya4:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "어두운 티셔츠를 입은 인물이 파란 볼링공을 두 손으로 가슴 앞에 쥐고 카메라를 노려본다. 뒤로 흐릿한 실내 조명이 보인다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:4AEgFoNtya4:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "어두운 배경에 분홍 점토 인물 넷이 있다. 하나는 회색 기계 상자 위로 두 팔을 들고 뛰어오르고, 하나는 그 옆에서 무언가를 쥐고 있으며, 둘은 분홍 회로 무늬가 빛나는 벽 앞에 서 있다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:4AEgFoNtya4:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "헝클어진 머리의 인물을 아래에서 올려 찍은 클로즈업으로, 인물이 이를 드러내고 얼굴을 찡그린다. 오른쪽 앞에 흐린 청록색 물체가 걸쳐 있다."
+        },
+        {
+          "id": "F5",
+          "src": "media/fig/crowning-vision-motion-capture/1.webp",
+          "kind": "기사 수록 장면 스틸 · Promonews 〈Jordan Klassen 'Crowning Vision' by Jordan Clarke〉 기사",
+          "alt": "해 질 녘 물 고인 갯벌에서 주황색 윗옷을 입은 인물과 커다란 분홍 점토 인물이 뒷모습으로 나란히 서서 두 팔을 굽혀 머리 위로 올린 비슷한 자세를 취하고 있다."
+        },
+        {
+          "id": "F6",
+          "src": "media/fig/crowning-vision-motion-capture/2.webp",
+          "kind": "기사 수록 장면 스틸 · Promonews 〈Jordan Klassen 'Crowning Vision' by Jordan Clarke〉 기사",
+          "alt": "분홍 점토 인물 넷이 건반 모양 장비 위에 서서 정면의 크림색 모니터를 바라보고, 모니터 안에는 노란 윗옷을 입은 인물이 파란 하늘 앞에 서 있다. 양옆에 릴 테이프 녹음기가 놓여 있다."
+        }
+      ],
+      "credits": [
+        {
+          "role": "음악·출연",
+          "name": "Jordan Klassen"
+        },
+        {
+          "role": "감독·애니메이션·시각효과",
+          "name": "Jordan Clarke"
+        },
+        {
+          "role": "프로듀서·촬영",
+          "name": "Kasey Lum"
+        },
+        {
+          "role": "제작",
+          "name": "Bub"
+        },
+        {
+          "role": "제작 보조",
+          "name": "Garrett Owen"
+        }
+      ],
+      "accent": "#ff4fa3"
+    },
+    {
+      "id": "ayla-smor-doll",
+      "kind": "article",
+      "issue": "2026-12-18",
+      "section": "note",
+      "topics": [
+        "process"
+      ],
+      "title": "Ayla 'Smör' by Simeon Frohm",
+      "deck": "얼음 위의 인형은 어떻게 움직였나",
+      "maker": "Ayla · Simeon Frohm · Promonews",
+      "thumb": "yt:fAtw0beBfC4:maxresdefault",
+      "credits": [
+        {
+          "role": "감독",
+          "name": "Simeon Frohm"
+        },
+        {
+          "role": "노래",
+          "name": "Ayla"
+        },
+        {
+          "role": "글",
+          "name": "David Knight"
+        }
+      ],
+      "lead": "스웨덴 가수 아일라(Ayla)의 〈Smör〉 뮤직비디오에서 인형 하나가 얼음 조각을 타고 강을 떠내려간다. 시메온 프롬 감독이 인형을 3D로 스캔해 가상의 풍경 속에서 움직인 과정을 따라간다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:fAtw0beBfC4:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "위에서 내려다본 검은 물 위 얼음판에 인물이 몸을 웅크리고 누워 있다. 머리카락은 붉은 갈색으로 길다. 왼쪽 위 큰 얼음과의 사이로 물길이 갈라지고 부서진 얼음 조각이 떠 있다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:fAtw0beBfC4:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "검은 커튼 앞에서 검은 플리스 재킷을 입은 인물이 오른쪽을 향해 옆얼굴을 보인다. 붉은 갈색 머리카락이 길게 내려오고, 흰 뺨에 가는 금이 나 있으며 귀에 작은 고리 귀걸이를 했다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:fAtw0beBfC4:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "어두운 밤 넓은 검은 물 위에 흰 얼음판 하나가 떠 있고 그 위에 검은 옷의 인물이 엎드려 있다. 멀리 수평선 위로 둥근 빛이 번지고 주위에 작은 얼음 조각이 흩어져 있다."
+        }
+      ],
+      "accent": "#e08a5a"
+    },
+    {
+      "id": "blue-archive-bon-voyage",
+      "kind": "article",
+      "issue": "2026-12-18",
+      "section": "mv",
+      "topics": [
+        "composition",
+        "layout"
+      ],
+      "accent": "#59d9f5",
+      "title": "[블루 아카이브] 오디세이아 해양학원 OST - Bon Voyage MV",
+      "deck": "배의 둥근 창에 학생들이 들어올 때",
+      "maker": "블루 아카이브 한국 공식 채널",
+      "thumb": "yt:5y8sGA5awhk:maxresdefault",
+      "hero": "F1",
+      "credits": [
+        {
+          "role": "작곡·편곡",
+          "name": "KARUT"
+        }
+      ],
+      "lead": "게임 〈블루 아카이브〉의 오디세이아 해양학원 OST 〈Bon Voyage〉 뮤직비디오다. 항구를 내다보던 둥근 창이 학생 열 명을 소개하는 화면에 어떻게 쓰이는지 살펴본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:5y8sGA5awhk:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "흰 제복에 선장 모자를 쓴 미나토를 중심으로 학생 열 명이 푸른 배경에 모여 있고, 아래에는 닻 모양을 넣은 BON VOYAGE 로고가 보인다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:5y8sGA5awhk:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "파란 테두리에 볼트가 박힌 둥근 창 안에서 분홍 머리를 묶은 학생이 바위 해변에 앉아 갈색 그릇과 젓가락을 들고 있다."
+        },
+        {
+          "id": "F3",
+          "src": "yt:5y8sGA5awhk:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "위에서 빛이 드는 푸른 물속에 흰 후드를 입은 코토네가 정면을 향해 눈을 뜨고 있고, 왼쪽에는 흰 글자가 두 줄 보인다."
+        },
+        {
+          "id": "F4",
+          "src": "yt:5y8sGA5awhk:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "분홍 머리를 묶은 학생이 눈을 감고 웃으며 갈색 그릇을 입가에 대고 있다. 젓가락을 쥔 손과 얼굴이 화면을 가득 채운다."
+        }
+      ]
+    },
+    {
+      "id": "kingyo-no-sora-yagura",
+      "kind": "article",
+      "issue": "2026-12-18",
+      "section": "note",
+      "topics": [
+        "layout",
+        "process",
+        "ai-motion"
+      ],
+      "accent": "#ff6848",
+      "title": "やぐらの屋根、どこいった？ BlenderとH3で作った夜祭の2.5秒【金魚の空】",
+      "title_ko": "망루 지붕은 어디 갔지? Blender와 H3로 만든 밤 축제의 2.5초【금붕어의 하늘】",
+      "deck": "망루 너머로 다음 컷의 길이 보인다",
+      "maker": "IZM",
+      "thumb": "yt:eor4_b25e_M:maxres2",
+      "hero": "F1",
+      "credits": [
+        {
+          "role": "곡·애니메이션 MV 제작",
+          "name": "IZM"
+        }
+      ],
+      "lead": "IZM이 애니메이션 MV 〈금붕어의 하늘〉에서 밤 축제 망루를 담은 2.5초의 제작 과정을 공개했다. 3D 프로그램 Blender로 카메라 움직임을 설계한 참조 영상과 영상 생성 모델 MiniMax H3로 만든 장면을 나란히 볼 수 있다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:eor4_b25e_M:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "등불이 비치는 푸른 물 앞에서 인물이 눈물을 흘리며 입을 벌려 웃고, 화면 왼쪽에는 뺨 가까이 붉은 금붕어가 떠 있다."
+        },
+        {
+          "id": "F2",
+          "src": "yt:eor4_b25e_M:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "밝은 바다를 등진 인물이 꽃무늬 유카타를 입고 손바닥을 펼친다. 손바닥 위에 붉은 금붕어 한 마리가 떠 있다."
+        }
+      ]
+    },
     {
       "id": "lost-sagans-stable-digest",
       "kind": "article",
