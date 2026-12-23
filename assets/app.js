@@ -725,7 +725,7 @@
     }
     // 제작진 발언: 찾은 것이 있을 때만 VOICES 구역.
     // 대조 기록(checked·credit_check·maker_said_note)은 글을 쓰는 AI와 편집자용이라 독자 화면에 내지 않는다(12-04 사용자
-    // "FACT CHECK … 본문을 쓰는 LLM에게 필요한거지 … 독자들에게 필요하진 않아"). 데이터에는 그대로 두고 점검 화면이 빈칸을 잡는다
+    // "FACT CHECK … 본문을 쓰는 LLM에게 필요한거지 … 독자들에게 필요하진 않아"). 2026-12-24부터 공개 파일에도 싣지 않는다(PRIVATE_KEYS)
     var said = !!(e.maker_said && e.maker_said.length);
     // said_from: 발언 출처를 구역 머리에 한 줄로(발언마다 '(… 요약)' 꼬리표를 붙이지 않게)
     if (said) h += '<div class="h"><b>VOICES</b><span>제작진이 밝힌 것</span></div>' + (e.said_from ? '<p class="snote">' + txt(e.said_from) + "</p>" : "") + '<ul class="said">' + e.maker_said.map(function (s) { return "<li>" + txt(s.text) + "<small>" + esc(s.who || "") + "</small></li>"; }).join("") + "</ul>";
@@ -927,6 +927,8 @@
     }
     D.entries.forEach(function (e) {
       if (ids[e.id]) bad(e, "id가 겹칩니다"); ids[e.id] = 1;
+      var pk = PRIVATE_KEYS.filter(function (k) { return k in e; });
+      if (pk.length) bad(e, "작업 기록 칸 " + pk.join("·") + "이 공개 파일에 있습니다. 공개 파일에서 빼고 작업실 기록에 둡니다");
       var w = e.work || {}, mine = {};
       (e.kind === "link" ? [e.url] : [w.youtube ? "https://youtu.be/" + w.youtube : "", w.url]).forEach(function (u) {
         var k = srcKey(u);
@@ -955,7 +957,7 @@
       // 링크 추천은 2026-12-04부터 새로 만들지 않는다. 옛 링크 → 글 전환은 3편에서 멈추고 남은 것은 링크로 둔다(사용자 12-04, EDITING 4절)
       if (e.kind === "link") { links.push(e.id + (e.url ? "" : "(주소 없음)")); return; }
       if (!e.accent) out.push(["", e.id + ": accent(강조색) 없음 — 분류 기본색을 씁니다"]);
-      ["title", "deck", "maker", "lead", "thumb", "credit_check"].forEach(function (k) { if (!e[k]) bad(e, k + " 비어 있음"); });
+      ["title", "deck", "maker", "lead", "thumb"].forEach(function (k) { if (!e[k]) bad(e, k + " 비어 있음"); });
       [e.thumb].concat((e.frames || []).map(function (fr) { return fr.src; })).forEach(function (src) {
         if (src && src.charAt(0) === "/") bad(e, src + ": 그림은 앞에 / 없이 media/파일명 으로 적습니다");
       });
@@ -1014,7 +1016,6 @@
         var hap = (prose.match(/니다[.?!]/g) || []).length;
         if (hap >= 3) out.push(["", e.id + ": '-습니다' 문장이 " + hap + "개입니다. 12-06 이후 글은 '-다'체로"]);
       }
-      if (!(e.maker_said || []).length && !e.maker_said_note) bad(e, "제작진 발언도, 못 찾았다는 메모(maker_said_note)도 없습니다");
       // 이름표 칸에는 이름·값만(EDITING 6절, 사용자 12-05 "부연설명이 들어가면 좀 짜쳐지거든"): 제목 번역 뒤 ' · 풀이', 발언자 '(… 요약)' 꼬리표
       if (edate(e) > "2026-12-04" && / · /.test(e.title_ko || "")) out.push(["", e.id + ": 제목 번역(title_ko)에 덧붙임이 있습니다('" + e.title_ko + "'). 뜻을 되풀이하는 풀이면 빼고, 줄임말·말장난 같은 언어 정보면 둡니다"]);
       // 일본어 이름의 한글 표기는 국내 관행(EDITING 6절, 사용자 12-05 "하츠네 미쿠를 '하쓰네 미쿠' 라고 적는거보고 좀 충격")
@@ -1041,7 +1042,6 @@
         });
       });
       if (!(e.sources || []).length) bad(e, "sources 없음");
-      if (!e.checked || !(e.checked.done || []).length) bad(e, "checked.done(무엇을 대조했나) 없음");
     });
     if (links.length) out.push(["", "옛 링크 " + links.length + "편은 링크로 둡니다(12-04 사용자: 글 전환은 3편에서 멈춤, 다시 시키면 이어서): " + links.join(", ")]);
     var latest = D.issues.filter(function (i) { return i.date; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
@@ -1065,7 +1065,9 @@
   // 본문 칸은 글마다 data/a/<글id>.json에 따로 둔다(목록 파일이 해마다 수 MB로 커져 모든 쪽이 무거워지지 않게, 사용자 12-05 "네 추천대로").
   // 첫 화면·주제별·지난 호·전체 목록은 목록 파일만, 기사 쪽은 그 글 하나, 점검 쪽은 모든 글의 본문을 받아 목록 칸에 합친다
   // 이 줄은 제작 프로그램(작업실) 발행기가 그대로 읽는 계약이다: 이름을 바꾸거나 여러 줄로 나누지 않는다. 바꾸면 작업실에 알린다
-  var BODY_KEYS = ["context", "thesis", "work", "sources", "points", "timecodes", "maker_said", "said_from", "maker_said_note", "takeaways", "checked", "credit_check"];
+  var BODY_KEYS = ["context", "thesis", "work", "sources", "points", "timecodes", "maker_said", "said_from", "takeaways"];
+  // 작업 기록 칸: 공개 파일(목록·본문)에 싣지 않는다. 화면에 안 나와도 파일을 열면 읽힌다. 있으면 점검 쪽이 빨간 줄을 띄운다
+  var PRIVATE_KEYS = ["maker_said_note", "checked", "credit_check"];
   var BODY_MISS = [], LIST_BODY = [], PAGE_MISS = [];
   // 점검 쪽: 글마다 공유 쪽(a/<글id>.html)이 있는지. 없으면 python tools/pages.py
   function checkPages(list) {

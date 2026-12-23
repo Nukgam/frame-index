@@ -8,7 +8,6 @@
     "youtube": "II1cuT6eZjc",
     "lang": "영어 자료"
   },
-  "credit_check": "2026-12-04 공식 단편의 유튜브 설명란 크레딧을 옮기고 ArtStation 글의 크레딧과 대조했습니다. ArtStation은 Chad Greene을 Tech Artist로, Thomas De Lacroix를 'Thomas Delacroix'로 적습니다. 이 글은 유튜브 설명란을 따랐습니다.",
   "points": [
     {
       "title": "얼굴 대신 고글, 실루엣에는 색 테두리",
@@ -112,7 +111,6 @@
       "who": "Dardo Studios"
     }
   ],
-  "maker_said_note": "",
   "takeaways": [
     "양식화 룩을 만들 때 비·빛번짐 같은 효과를 원본 렌더 단계와 합성 단계에서 각각 짧은 시험 컷으로 만들어 보고, 고치기 편한 쪽을 고르세요. 정한 분담은 '앞단에서 끝낼 것'과 '합성에서 얹을 것'으로 표에 적어 둡니다.",
     "배경을 반복 소품(실외기·빨래·간판)으로 채울 때는 변형 몇 가지를 먼저 만들어 무작위로 배치하고, 최종 화면에서 눈에 걸리는 것만 손으로 고치세요.",
@@ -130,18 +128,5 @@
       "type": "공식"
     }
   ],
-  "checked": {
-    "done": [
-      "제작 방식: ArtStation 글 전문과 유튜브 설명란 대조",
-      "크레딧: 유튜브 설명란, ArtStation 크레딧과 대조",
-      "0:09–0:13, 1:23–1:27, 1:57–2:04: 소리를 끄고 재생해 장면 확인",
-      "색 구분: 2초 간격 정지 화면 76장",
-      "장면 그림(2026-12-04): 공식 영상을 멈춰 확인 구간의 화면을 직접 떠서 붙였습니다"
-    ],
-    "not": [
-      "ArtStation에 실린 브레이크다운 영상(Tech Art Breakdown, Character Rigging and Posing, Character Rim Light Shader)은 재생하지 않았습니다",
-      "ArtStation 글의 게시일은 확인하지 못했습니다. work.released는 단편 공개일입니다"
-    ]
-  },
   "said_from": "Dardo Studios의 ArtStation 글과 유튜브 설명란을 요약했습니다."
 }

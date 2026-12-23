@@ -5,7 +5,6 @@
     "released": "2026-10-17",
     "url": "https://www.blind-spot.dev/portfolio/queens-of-mischief"
   },
-  "credit_check": "2026-12-04 BLIND-SPOT 3DCG 포트폴리오 페이지와 대조했습니다. 추가 스태프와 협력 팀(GLRP) 이름은 원문 페이지에 더 있습니다.",
   "points": [
     {
       "title": "공통 바탕색과 테두리빛",
@@ -20,7 +19,6 @@
       "who": "BLIND-SPOT 3DCG 포트폴리오 설명"
     }
   ],
-  "maker_said_note": "",
   "takeaways": [
     "네 캐릭터를 각자 다른 조명으로 꾸미기 전에 공통 바탕색과 테두리빛부터 맞추세요. 그 위에 캐릭터 고유색을 남기면 통일감과 구분을 함께 얻습니다.",
     "크레딧을 보면 타이포그래피를 배경·합성 담당(Will K.)이 함께 맡았습니다. 소규모 팀이라면 글자도 합성 단계에서 화면 빛과 함께 다뤄 볼 만합니다."
@@ -31,13 +29,5 @@
       "url": "https://www.blind-spot.dev/portfolio/queens-of-mischief",
       "type": "공식"
     }
-  ],
-  "checked": {
-    "done": [
-      "클라이언트·연도·크레딧·제작 배경: 포트폴리오 페이지와 대조"
-    ],
-    "not": [
-      "MV 영상 본편 링크는 포트폴리오 페이지 본문에서 찾지 못했습니다"
-    ]
-  }
+  ]
 }
