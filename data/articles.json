@@ -3,7 +3,7 @@
     "name": "FRAME INDEX",
     "tagline": "주간 MV 상영관 · 게임 PV 제작 노트",
     "strap": "WEEKLY MOTION JOURNAL",
-    "updated": "2026-12-18"
+    "updated": "2026-12-25"
   },
   "topics": [
     {
@@ -87,6 +87,13 @@
   ],
   "issues": [
     {
+      "cover": "kuzira-christmas-anymore",
+      "hero": "F2",
+      "note": "크리스마스에 심술을 부리는 눈사람, 금빛 홀에 모인 열네 명, 아이들 방 선반의 포켓몬이 이번 호 상영관에 걸린다. 제작 노트에서는 기억 속 Xbox로 만든 South Arcade의 게임 화면과 도로헤도로 시즌 2의 3D·손그림 분담을 들여다본다.",
+      "id": "2026-12-25",
+      "date": "2026-12-25"
+    },
+    {
       "cover": "himehina-vampy",
       "hero": "F2",
       "note": "붉은 방에서 왕관을 쓴 두 사람의 머리카락이 겹칩니다. 얼음 위를 걷는 인형을 지나 배의 둥근 창 너머로 학생들의 하루를 들여다봅니다.",
@@ -144,6 +151,435 @@
     }
   ],
   "entries": [
+    {
+      "id": "kuzira-christmas-anymore",
+      "kind": "article",
+      "issue": "2026-12-25",
+      "section": "mv",
+      "topics": [
+        "texture",
+        "composition"
+      ],
+      "accent": "#ff4040",
+      "title": "I Don't Care About Christmas (Anymore)",
+      "deck": "귀여운 그림체로 부리는 크리스마스 심술",
+      "maker": "KUZIRA · ODDJOB Inc.",
+      "thumb": "yt:rHTKeaVTIJA:maxresdefault",
+      "hero": "F2",
+      "credits": [
+        {
+          "role": "아티스트",
+          "name": "KUZIRA"
+        },
+        {
+          "role": "감독·애니메이션",
+          "name": "Takeru Shibuya"
+        },
+        {
+          "role": "배경 미술",
+          "name": "Nagi Tomita"
+        },
+        {
+          "role": "배경 미술",
+          "name": "Hanae Sugi"
+        },
+        {
+          "role": "배경 미술",
+          "name": "Sota Uchiyama"
+        },
+        {
+          "role": "제작",
+          "name": "ODDJOB Inc."
+        },
+        {
+          "role": "레이블",
+          "name": "PIZZA OF DEATH RECORDS"
+        }
+      ],
+      "lead": "밴드 KUZIRA가 크리스마스를 앞두고 공개한 애니메이션 MV다. 눈사람이 커플을 덮쳐 차를 빼앗는 이야기를 진저브레드맨과 트리 장식이 가득한 그림 안에서 어떻게 보여 주는지 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:rHTKeaVTIJA:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "눈 덮인 숲에 선 눈사람 앞을 파란 모자와 빨간 외투 차림에 가방을 멘 아이가 지나가고, 위쪽에 검은 KUZIRA 글자와 끝이 뾰족한 블랙레터 서체의 빨간 제목이 놓여 있다"
+        },
+        {
+          "id": "F2",
+          "src": "yt:rHTKeaVTIJA:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "파란 모자를 쓴 눈사람이 나뭇가지 팔을 벌리고 정면을 본다. 한쪽 눈은 감겼고 빨간 입은 꿰맨 자국처럼 그려졌다"
+        },
+        {
+          "id": "F3",
+          "src": "yt:rHTKeaVTIJA:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "빨간 바탕 가운데 코가 처지고 입이 두꺼워진 눈사람 얼굴이 떠 있다. 색연필 결의 진저브레드맨과 양말, 붓질한 나뭇잎과 금색 별이 둘레를 채우고 아래에 영어와 일본어 자막이 두 줄로 놓여 있다"
+        },
+        {
+          "id": "F4",
+          "src": "yt:rHTKeaVTIJA:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "밤 눈길을 달리는 빨간 차에 선글라스를 쓴 눈사람과 흰 개가 나란히 타고 있다"
+        }
+      ]
+    },
+    {
+      "id": "south-arcade-splitscreen",
+      "kind": "article",
+      "issue": "2026-12-25",
+      "section": "note",
+      "topics": [
+        "process",
+        "color"
+      ],
+      "accent": "#ff5a4d",
+      "title": "South Arcade 'Splitscreen' by Aaron Bishop",
+      "deck": "기억 속 Xbox로 밴드의 게임을 만들다",
+      "maker": "South Arcade · Noiziac · Promonews",
+      "thumb": "yt:j94gkmLLy08:maxres3",
+      "hero": "F4",
+      "credits": [
+        {
+          "role": "아티스트",
+          "name": "South Arcade"
+        },
+        {
+          "role": "감독",
+          "name": "Aaron Bishop"
+        },
+        {
+          "role": "편집·타이틀·VFX",
+          "name": "Aaron Bishop"
+        },
+        {
+          "role": "촬영감독",
+          "name": "Harvey Davies"
+        },
+        {
+          "role": "3D 애니메이터",
+          "name": "Quill"
+        },
+        {
+          "role": "프로덕션 디자이너",
+          "name": "Elle Prudence"
+        },
+        {
+          "role": "커버 아트 디자이너",
+          "name": "Elodie Grenville"
+        },
+        {
+          "role": "컬러리스트",
+          "name": "Alyssa Medina"
+        },
+        {
+          "role": "개퍼",
+          "name": "Henry Young"
+        },
+        {
+          "role": "댄스 플로어 설치",
+          "name": "Flash Dance Floors"
+        },
+        {
+          "role": "프로듀서",
+          "name": "Luke Clifton"
+        },
+        {
+          "role": "총괄 프로듀서",
+          "name": "Will Chambers"
+        },
+        {
+          "role": "총괄 프로듀서",
+          "name": "Hugo Bright"
+        },
+        {
+          "role": "제작사",
+          "name": "Curfew"
+        }
+      ],
+      "lead": "영국 밴드 South Arcade의 'SplitScreen' MV를 두고 감독 Aaron Bishop이 Promonews에 제작 배경을 들려준다. 2000년대 게임을 떠올리게 하되 그대로 베끼지 않는 방법을 화면과 함께 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:j94gkmLLy08:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "검은 공간에서 헤드폰을 쓴 인물이 어깨 너머로 돌아보고, 푸른빛이 머리카락과 어깨선을 밝힌다"
+        },
+        {
+          "id": "F2",
+          "src": "yt:j94gkmLLy08:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "옅은 하늘색 배경 앞에서 마이크 달린 헤드폰과 검은 패딩 재킷 차림의 인물이 정면으로 몸을 숙인 클로즈업"
+        },
+        {
+          "id": "F3",
+          "src": "yt:j94gkmLLy08:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "하얗게 날아간 배경 앞에서 파란 손톱에 반지를 낀 인물이 검은 마이크를 쥐고 얼굴을 찡그리며 노래한다"
+        },
+        {
+          "id": "F4",
+          "src": "yt:j94gkmLLy08:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "높은 곳에서 내려다본 검은 군중 실루엣 사이로 South Arcade 로고 티셔츠를 입은 저폴리 3D 관객이 붉은빛 속에서 카메라 쪽을 무표정하게 본다"
+        }
+      ]
+    },
+    {
+      "id": "stellive-fanfare",
+      "kind": "article",
+      "accent": "#ff4a4f",
+      "issue": "2026-12-25",
+      "section": "mv",
+      "topics": [
+        "composition",
+        "layout"
+      ],
+      "title": "FANFARE!",
+      "deck": "열네 명의 단체 그림에 금빛 홀이 들어서기까지",
+      "maker": "스텔라이브 (STELLIVE)",
+      "thumb": "yt:FyfWg4CLLJE:maxresdefault",
+      "hero": "F3",
+      "credits": [
+        {
+          "role": "노래",
+          "name": "STELLIVE"
+        },
+        {
+          "role": "작사",
+          "name": "REQ, ChordBlend"
+        },
+        {
+          "role": "작곡·편곡",
+          "name": "ChordBlend"
+        },
+        {
+          "role": "MV 연출",
+          "name": "TEMACA"
+        },
+        {
+          "role": "MV 제작",
+          "name": "TEMACA, SHIROMASHYU"
+        },
+        {
+          "role": "MV 일러스트",
+          "name": "UGWA, AZIT"
+        },
+        {
+          "role": "타이틀 심볼 디자인",
+          "name": "TEMACA"
+        },
+        {
+          "role": "비주얼 크리에이티브 디렉터",
+          "name": "TEMACA, DUCKCHUN"
+        },
+        {
+          "role": "비주얼 프로덕션",
+          "name": "Komugiko, Myori"
+        },
+        {
+          "role": "프로듀스",
+          "name": "Accelers & STELLIVE"
+        }
+      ],
+      "lead": "버추얼 그룹 스텔라이브의 멤버 14명이 처음으로 함께 부른 캐럴 'FANFARE!'의 뮤직비디오다. 한 사람씩 소개하던 화면이 모두의 자리로 넘어가는 과정을 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:FyfWg4CLLJE:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "샹들리에가 달린 금빛 홀에서 붉은 옷을 입은 14명이 모여 잔을 들고 있고, 가운데 아래에 눈송이를 얹은 'FANFARE!' 로고가 놓인 그림"
+        },
+        {
+          "id": "F2",
+          "src": "yt:FyfWg4CLLJE:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "위아래 검은 띠 사이로 얼굴이 화면 위쪽에서 잘린 인물들이 어둡게 겹치고, 머리카락 선을 따라 주황빛이 돌며 가운데 오른쪽에 둥근 물체가 빛나는 화면"
+        },
+        {
+          "id": "F3",
+          "src": "yt:FyfWg4CLLJE:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "흰 바탕 앞에서 붉은 옷에 금색 종을 단 세 인물이 웃고 있고, 오른쪽 인물의 얼굴이 가장 크며 뒤쪽 사람들은 흐리다"
+        }
+      ]
+    },
+    {
+      "id": "dorohedoro-s2-3d-drawn-handoff",
+      "kind": "article",
+      "accent": "#a6d82b",
+      "issue": "2026-12-25",
+      "section": "note",
+      "topics": [
+        "process",
+        "texture"
+      ],
+      "title": "ドロヘドロ Season2",
+      "title_ko": "도로헤도로 시즌2",
+      "deck": "3D와 손그림은 한 컷을 어떻게 나눠 맡나",
+      "maker": "MAPPA CGI · CGWORLD",
+      "thumb": "yt:GHjCjHAKo9c:maxresdefault",
+      "hero": "F2",
+      "credits": [
+        {
+          "role": "원작",
+          "name": "林田球 (하야시다 큐)"
+        },
+        {
+          "role": "감독",
+          "name": "林祐一郎 (하야시 유이치로)"
+        },
+        {
+          "role": "시리즈 구성",
+          "name": "瀬古浩司"
+        },
+        {
+          "role": "캐릭터 디자인",
+          "name": "岸友洋"
+        },
+        {
+          "role": "제작",
+          "name": "MAPPA"
+        },
+        {
+          "role": "크리에이티브 프로듀서",
+          "name": "淡輪雄介"
+        },
+        {
+          "role": "3DCG 디렉터",
+          "name": "野本郁紀"
+        },
+        {
+          "role": "3DCG 애니메이션 디렉터",
+          "name": "金子拓磨 (카네코 타쿠마)"
+        },
+        {
+          "role": "3DCG 애니메이션 디렉터",
+          "name": "兼田美希"
+        },
+        {
+          "role": "3DCG 애니메이션 서브디렉터",
+          "name": "石﨑真穂斗"
+        },
+        {
+          "role": "3DCG 애니메이션 서브디렉터",
+          "name": "松田学透"
+        },
+        {
+          "role": "색채 설계",
+          "name": "大西慈"
+        },
+        {
+          "role": "촬영 감독",
+          "name": "朴孝圭"
+        },
+        {
+          "role": "FX 디자이너",
+          "name": "土屋颯大"
+        },
+        {
+          "role": "기사 글·편집",
+          "name": "尾形美幸"
+        }
+      ],
+      "lead": "CGWORLD가 애니메이션 '도로헤도로 시즌2'의 MAPPA 제작진을 취재한 연재 기사다. 3D와 손그림이 만나는 세 컷에서 무엇을 먼저 정하고 어디서 손을 바꾸는지 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:GHjCjHAKo9c:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "도마뱀 얼굴의 카이만이 입을 크게 벌리고 웃고, 왼쪽에서 안대를 한 인물이 함께 웃는다. 둘 다 손에 잔을 들었다. 왼쪽 위에 연두색 제목 로고, 오른쪽 아래에 'Season2 PV' 글자가 있다"
+        },
+        {
+          "id": "F2",
+          "src": "yt:GHjCjHAKo9c:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "이를 드러내고 노려보는 신의 얼굴 클로즈업. 뺨에 피가 튀어 흘러내리고 이마와 뺨에 잔 빗금이 촘촘하다. 어두운 배경 앞으로 붉은 핏방울이 흐리게 날린다"
+        }
+      ]
+    },
+    {
+      "id": "pokemon-evergreen",
+      "kind": "article",
+      "accent": "#ffd84a",
+      "issue": "2026-12-25",
+      "section": "mv",
+      "topics": [
+        "composition",
+        "color"
+      ],
+      "title": "Pokémon Special Music Video「エバーグリーン」",
+      "title_ko": "포켓몬 스페셜 뮤직비디오 「에버그린」",
+      "deck": "포켓몬 30년을 아이들 방 선반에서 꺼내다",
+      "maker": "山田尚子 (야마다 나오코) · MADHOUSE · Official髭男dism (오피셜히게단디즘)",
+      "thumb": "yt:wGbzuPMRGGU:maxresdefault",
+      "hero": "F2",
+      "credits": [
+        {
+          "role": "감독",
+          "name": "山田尚子 (야마다 나오코)"
+        },
+        {
+          "role": "연출",
+          "name": "圡屋陽平 (츠치야 요헤이)"
+        },
+        {
+          "role": "캐릭터 디자인·작화감독",
+          "name": "栁澤彼方 (야나기사와 카나타)"
+        },
+        {
+          "role": "애니메이션 제작",
+          "name": "MADHOUSE"
+        },
+        {
+          "role": "프로듀스",
+          "name": "BLUE RIGHTS"
+        },
+        {
+          "role": "프로듀서",
+          "name": "木村誠 (키무라 마코토)"
+        },
+        {
+          "role": "애니메이션 프로듀서",
+          "name": "福士裕一郎 (후쿠시 유이치로)"
+        },
+        {
+          "role": "곡·편곡",
+          "name": "Official髭男dism"
+        },
+        {
+          "role": "작사·작곡",
+          "name": "藤原聡 (후지하라 사토시)"
+        }
+      ],
+      "lead": "야마다 나오코 감독과 애니메이션 제작사 MADHOUSE가 만든 포켓몬 30주년 뮤직비디오다. 인형과 스티커로 놓여 있던 포켓몬이 어떤 장면에서 아이들 곁의 생물이 되는지 따라가며 본다.",
+      "frames": [
+        {
+          "id": "F1",
+          "src": "yt:wGbzuPMRGGU:maxresdefault",
+          "kind": "공식 썸네일",
+          "alt": "노란 후드에 붉은 가방을 멘 소년이 방에서 파란 모자를 고쳐 쓰는 뒷모습. 가방 옆에 작은 나몰빼미 인형이 달려 있고, 책장과 책상에 포켓몬 피규어와 인형, 벽에 스티커가 있다. 오른쪽 아래에 흰 EVERGREEN 글자가 놓였다"
+        },
+        {
+          "id": "F2",
+          "src": "yt:wGbzuPMRGGU:maxres1",
+          "kind": "자동 추출 프레임",
+          "alt": "초록 소매 옷을 입은 아이가 스케치북에 그림을 그리고, 크레용 선으로 된 포켓몬 둘이 떠올라 있다. 양옆에도 포켓몬이 있고, 창가에는 초록과 청록 망점이, 왼쪽 액자에는 남색 바탕의 보라 망점이 깔렸다"
+        },
+        {
+          "id": "F3",
+          "src": "yt:wGbzuPMRGGU:maxres2",
+          "kind": "자동 추출 프레임",
+          "alt": "잠옷 차림의 두 아이가 노란 소파에 붙어 앉아 책을 보며 웃고, 안경 쓴 아이 품에 파란 포켓몬 인형이 있다. 다크펫, 해골몽, 마샤도, 후파를 비롯한 포켓몬들이 남색 망점 배경에서 둘을 둘러싼다"
+        },
+        {
+          "id": "F4",
+          "src": "yt:wGbzuPMRGGU:maxres3",
+          "kind": "자동 추출 프레임",
+          "alt": "야자수가 있는 해변에서 바위 위의 노란 초로삐가 웃고, 파란 미초리가 올려다보고, 주황 털의 포뭉이가 분홍 열매를 물고 뛰어든다"
+        }
+      ]
+    },
     {
       "id": "himehina-vampy",
       "kind": "article",
